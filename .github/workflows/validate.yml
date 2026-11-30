@@ -14,10 +14,15 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+      - id: pin
+        run: |
+          sha=$(tr -d '[:space:]' < VPB_PIN)
+          echo "$sha" | grep -Eq '^[0-9a-f]{40}$' || { echo "VPB_PIN is not a commit: $sha" >&2; exit 1; }
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: xdk-amz/valkey-perf-benchmark
-          ref: b35e2d516ec8f5e846e2de900c1ba17aefb7465e
+          ref: ${{ steps.pin.outputs.sha }}
           path: vpb
           persist-credentials: false
       - name: Check schema, fingerprints, location and identifiers

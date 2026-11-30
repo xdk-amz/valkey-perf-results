@@ -1,8 +1,17 @@
 name: Pages
 
+# The site is built from the data on seed with the explorer at the commit in VPB_PIN. A push to seed builds at
+# that pin. A scheduled check, a dispatch, or a repository_dispatch of type vpb-default-line reads the head of
+# the explorer's default line on xdk-amz/valkey-perf-benchmark, commits it to VPB_PIN when it moved, and
+# rebuilds at the new pin. Every page's footer names the commit it was built with.
+
 on:
   push:
     branches: [seed]
+  schedule:
+    - cron: "17,47 * * * *"
+  repository_dispatch:
+    types: [vpb-default-line]
   workflow_dispatch:
 
 permissions:
@@ -12,17 +21,69 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  VPB_REPO: xdk-amz/valkey-perf-benchmark
+
 jobs:
+  pin:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.pin.outputs.sha }}
+      build: ${{ steps.pin.outputs.build }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: seed
+      - id: pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          pinned=$(tr -d '[:space:]' < VPB_PIN)
+          if [ "$EVENT" = push ]; then
+            sha=$pinned
+          else
+            sha=$(gh api "repos/$VPB_REPO/commits/HEAD" --jq .sha)  # HEAD is the default line
+          fi
+          if ! echo "$sha" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "not a commit: $sha" >&2
+            exit 1
+          fi
+          build=true
+          if [ "$sha" != "$pinned" ]; then
+            echo "$sha" > VPB_PIN
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -q -m "Repin the explorer to ${sha:0:9}" VPB_PIN
+            # a publish may have landed meanwhile: the pin commit goes on top of it
+            for i in 1 2 3; do
+              git pull -q --rebase origin seed && git push -q origin HEAD:refs/heads/seed && break
+              sleep 5
+            done
+            [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/seed)" ] || { echo "could not push the pin" >&2; exit 1; }
+            echo "repinned $pinned -> $sha"
+          elif [ "$EVENT" = schedule ]; then
+            build=false
+            echo "pin $sha is the default line's head"
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: pin
+    if: needs.pin.outputs.build == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
+          ref: seed
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          repository: xdk-amz/valkey-perf-benchmark
-          ref: b35e2d516ec8f5e846e2de900c1ba17aefb7465e
+          repository: ${{ env.VPB_REPO }}
+          ref: ${{ needs.pin.outputs.sha }}
           path: vpb
           persist-credentials: false
       - name: Check
