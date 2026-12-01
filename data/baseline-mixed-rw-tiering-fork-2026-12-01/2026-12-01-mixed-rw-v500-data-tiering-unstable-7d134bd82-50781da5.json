@@ -1,17 +1,17 @@
 {
  "schema": "vpb-result",
  "run": {
-  "id": "2026-12-01-mixed-rw-unstable-5804dbfa4-07964250",
-  "data_set": "curated:xdk-amz",
-  "started": "2026-12-01T02:31:25+00:00",
-  "finished": "2026-12-01T02:44:45+00:00",
+  "id": "2026-12-01-mixed-rw-v500-data-tiering-unstable-7d134bd82-50781da5",
+  "data_set": "baseline-mixed-rw-tiering-fork-2026-12-01",
+  "started": "2026-12-01T02:32:44+00:00",
+  "finished": "2026-12-01T02:42:04+00:00",
   "build": {
-   "repo": "valkey-io/valkey",
-   "ref": "unstable",
-   "sha": "5804dbfa497feede7378d69d6e549774d30d185c",
-   "time": "2026-11-30T11:39:52-08:00",
+   "repo": "dubey02/valkey-data-tiering",
+   "ref": "data-tiering-unstable",
+   "sha": "7d134bd8240f44d76821e2dc17867d9d42429e0e",
+   "time": "2026-11-25T17:43:32-08:00",
    "version": "255.255.255",
-   "source_date_epoch": 1796067592
+   "source_date_epoch": 1795657412
   },
   "harness": {
    "repo": "xdk-amz/valkey-perf-benchmark",
@@ -95,7 +95,7 @@
    }
   },
   "fingerprint": {
-   "hash": "07964250bc96eb42468e883c32a7ebb13683adbf7ed181c061eb3bffb60032a0",
+   "hash": "50781da52651168355d0bf7a337f2392fdc4f4d366e472a6d1ab0d7b7e8dc79c",
    "build": {
     "settings": {
      "malloc": "jemalloc-5.3.0",
@@ -105,9 +105,10 @@
      "monotonic_clock": "ARM CNTVCT @ 1050 ticks/us"
     },
     "args": [
-     "BUILD_TLS=no"
+     "BUILD_TLS=no",
+     "BUILD_EXT_STORAGE=yes"
     ],
-    "binary_sha256": "a63054a4bd84751aaf29fb75c0ea4185c27705c32aee84a82cafb1afd7f9d1a3"
+    "binary_sha256": "fb67a48e4740fbfa1b402749d2ae7780546419a38b99bbd051c47dc909b0de9d"
    },
    "server": {
     "instance_type": "r7gd.4xlarge",
@@ -186,7 +187,8 @@
    "io_threads": 1,
    "cores": 8
   },
-  "reproduce": "git clone https://github.com/xdk-amz/valkey-perf-benchmark vpb && cd vpb && git checkout 249208f5fe6277e11c83b7490001d8dda185ad94 && pip install -r requirements.txt && git clone https://github.com/valkey-io/valkey ../valkey && git -C ../valkey checkout 5804dbfa497feede7378d69d6e549774d30d185c && python valkey_build.py ../valkey && python scenario.py --scenario mixed-rw --config v500 --build unstable=../valkey --client <valkey-benchmark> --order rotate --reps 1 --server-cpus 0-7 --client-cpus 8-15 --results-dir results"
+  "reproduce": "git clone https://github.com/xdk-amz/valkey-perf-benchmark vpb && cd vpb && git checkout 249208f5fe6277e11c83b7490001d8dda185ad94 && pip install -r requirements.txt && git clone https://github.com/dubey02/valkey-data-tiering ../valkey && git -C ../valkey checkout 7d134bd8240f44d76821e2dc17867d9d42429e0e && python valkey_build.py ../valkey BUILD_EXT_STORAGE=yes && python scenario.py --scenario mixed-rw --config v500 --build tiering=../valkey --client <valkey-benchmark> --order rotate --reps 1 --server-cpus 0-7 --client-cpus 8-15 --results-dir results",
+  "key_names": null
  },
  "cells": [
   {
@@ -205,34 +207,34 @@
    "clients": 200,
    "metrics": {
     "ops": {
-     "median": 180083.0,
-     "min": 177907.0,
-     "max": 182620.0,
-     "cv": 0.00927634
+     "median": 180054.0,
+     "min": 175984.0,
+     "max": 183323.0,
+     "cv": 0.016698
     },
     "avg_ms": {
-     "median": 0.9685,
-     "min": 0.939,
-     "max": 0.994,
-     "cv": 0.0210622
+     "median": 0.979,
+     "min": 0.951,
+     "max": 1.037,
+     "cv": 0.0362127
     },
     "p50_ms": {
-     "median": 0.899,
+     "median": 0.911,
      "min": 0.879,
-     "max": 0.919,
-     "cv": 0.0160425
+     "max": 0.959,
+     "cv": 0.0358787
     },
     "p95_ms": {
-     "median": 1.399,
-     "min": 1.359,
-     "max": 1.439,
-     "cv": 0.0206179
+     "median": 1.439,
+     "min": 1.367,
+     "max": 1.495,
+     "cv": 0.0365438
     },
     "p99_ms": {
-     "median": 1.575,
+     "median": 1.591,
      "min": 1.551,
-     "max": 1.599,
-     "cv": 0.010775
+     "max": 1.639,
+     "cv": 0.0225739
     },
     "bytes_per_key": {
      "median": 655.3,
@@ -245,49 +247,37 @@
     {
      "rep": 1,
      "pair": "v500.0",
-     "t": "2026-12-01T02:31:25+00:00",
+     "t": "2026-12-01T02:32:44+00:00",
      "ok": true,
-     "ops": 182620.0,
-     "avg_ms": 0.939,
-     "p50_ms": 0.879,
-     "p95_ms": 1.359,
-     "p99_ms": 1.551,
+     "ops": 180054.0,
+     "avg_ms": 0.979,
+     "p50_ms": 0.911,
+     "p95_ms": 1.439,
+     "p99_ms": 1.591,
      "bytes_per_key": 655.3
     },
     {
      "rep": 2,
      "pair": "v500.1",
-     "t": "2026-12-01T02:35:26+00:00",
+     "t": "2026-12-01T02:38:07+00:00",
      "ok": true,
-     "ops": 177907.0,
-     "avg_ms": 0.994,
-     "p50_ms": 0.919,
-     "p95_ms": 1.439,
-     "p99_ms": 1.599,
+     "ops": 175984.0,
+     "avg_ms": 1.037,
+     "p50_ms": 0.959,
+     "p95_ms": 1.495,
+     "p99_ms": 1.639,
      "bytes_per_key": 655.3
     },
     {
      "rep": 3,
      "pair": "v500.2",
-     "t": "2026-12-01T02:39:27+00:00",
+     "t": "2026-12-01T02:40:46+00:00",
      "ok": true,
-     "ops": 179951.0,
-     "avg_ms": 0.977,
-     "p50_ms": 0.903,
-     "p95_ms": 1.407,
-     "p99_ms": 1.575,
-     "bytes_per_key": 655.3
-    },
-    {
-     "rep": 4,
-     "pair": "v500.2",
-     "t": "2026-12-01T02:43:27+00:00",
-     "ok": true,
-     "ops": 180215.0,
-     "avg_ms": 0.96,
-     "p50_ms": 0.895,
-     "p95_ms": 1.391,
-     "p99_ms": 1.575,
+     "ops": 183323.0,
+     "avg_ms": 0.951,
+     "p50_ms": 0.879,
+     "p95_ms": 1.367,
+     "p99_ms": 1.551,
      "bytes_per_key": 655.3
     }
    ],

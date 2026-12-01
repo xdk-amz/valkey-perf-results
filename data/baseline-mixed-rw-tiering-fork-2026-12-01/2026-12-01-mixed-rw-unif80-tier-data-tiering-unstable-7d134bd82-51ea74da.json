@@ -1,10 +1,10 @@
 {
  "schema": "vpb-result",
  "run": {
-  "id": "2026-12-01-mixed-rw-data-tiering-unstable-7d134bd82-4ed9bbba",
-  "data_set": "curated:xdk-amz",
-  "started": "2026-12-01T01:27:54+00:00",
-  "finished": "2026-12-01T01:44:42+00:00",
+  "id": "2026-12-01-mixed-rw-unif80-tier-data-tiering-unstable-7d134bd82-51ea74da",
+  "data_set": "baseline-mixed-rw-tiering-fork-2026-12-01",
+  "started": "2026-12-01T01:29:24+00:00",
+  "finished": "2026-12-01T01:43:11+00:00",
   "build": {
    "repo": "dubey02/valkey-data-tiering",
    "ref": "data-tiering-unstable",
@@ -21,7 +21,7 @@
     "test_name": "mixed-rw",
     "scenario_model": {
      "scenario": "mixed-rw",
-     "config": "unif80",
+     "config": "unif80-tier",
      "cell": "unif80"
     },
     "port": 6379,
@@ -29,18 +29,23 @@
     "tls_mode": false,
     "custom-server-configs": {
      "activedefrag": "yes",
-     "maxmemory-policy": "allkeys-lru"
+     "maxmemory": "1gb",
+     "maxmemory-policy": "allkeys-lru",
+     "ext-storage-enabled": "yes",
+     "ext-storage-engine": "flashcache",
+     "ext-storage-path": "/mnt/nvme/flashcache",
+     "ext-storage-capacity": "8gb"
     },
     "per_second_sampling": true,
     "test_groups": [
      {
       "group": 1,
-      "description": "Uniform 80/20 mixed read/write over 4M keys, in memory",
+      "description": "Uniform 80/20 mixed read/write over 4M keys under a 1gb DRAM cap with FlashCache tiering",
       "scenarios": [
        {
         "id": "unif80",
         "type": "mixed",
-        "description": "Uniform 80/20 mixed read/write over 4M keys, in memory",
+        "description": "Uniform 80/20 mixed read/write over 4M keys under a 1gb DRAM cap with FlashCache tiering",
         "restart_before": true,
         "pipeline": 1,
         "data_size": 512,
@@ -92,7 +97,7 @@
    }
   },
   "fingerprint": {
-   "hash": "4ed9bbba6d4dc1c3e11b6294490453a56f666596ed94bd46ec2dbb7b41f58150",
+   "hash": "51ea74da64c5d15709ac2c1349ea838f7151c7ab23758de5abe7331cd6d6a588",
    "build": {
     "settings": {
      "malloc": "jemalloc-5.3.0",
@@ -160,6 +165,9 @@
     "appendonly": "no",
     "cluster-enabled": "no",
     "databases": "16",
+    "ext-storage-capacity": "8589934592",
+    "ext-storage-enabled": "yes",
+    "ext-storage-engine": "flashcache",
     "hash-max-listpack-entries": "512",
     "hz": "10",
     "io-threads": "1",
@@ -170,7 +178,7 @@
     "lazyfree-lazy-user-flush": "yes",
     "list-max-listpack-size": "-2",
     "maxclients": "10000",
-    "maxmemory": "0",
+    "maxmemory": "1073741824",
     "maxmemory-policy": "allkeys-lru",
     "protected-mode": "no",
     "save": "",
@@ -184,7 +192,8 @@
    "io_threads": 1,
    "cores": 8
   },
-  "reproduce": "git clone https://github.com/xdk-amz/valkey-perf-benchmark vpb && cd vpb && git checkout 249208f5fe6277e11c83b7490001d8dda185ad94 && pip install -r requirements.txt && git clone https://github.com/dubey02/valkey-data-tiering ../valkey && git -C ../valkey checkout 7d134bd8240f44d76821e2dc17867d9d42429e0e && python valkey_build.py ../valkey BUILD_EXT_STORAGE=yes && python scenario.py --scenario mixed-rw --config unif80 --build tiering=../valkey --client <valkey-benchmark> --order rotate --reps 1 --server-cpus 0-7 --client-cpus 8-15 --results-dir results"
+  "reproduce": "git clone https://github.com/xdk-amz/valkey-perf-benchmark vpb && cd vpb && git checkout 249208f5fe6277e11c83b7490001d8dda185ad94 && pip install -r requirements.txt && git clone https://github.com/dubey02/valkey-data-tiering ../valkey && git -C ../valkey checkout 7d134bd8240f44d76821e2dc17867d9d42429e0e && python valkey_build.py ../valkey BUILD_EXT_STORAGE=yes && python scenario.py --scenario mixed-rw --config unif80-tier --build tiering=../valkey --client <valkey-benchmark> --order rotate --reps 1 --server-cpus 0-7 --client-cpus 8-15 --results-dir results",
+  "key_names": null
  },
  "cells": [
   {
@@ -203,90 +212,90 @@
    "clients": 200,
    "metrics": {
     "ops": {
-     "median": 172988.0,
-     "min": 166386.0,
-     "max": 174617.0,
-     "cv": 0.0190853
+     "median": 65792.1,
+     "min": 65177.1,
+     "max": 66153.2,
+     "cv": 0.00549212
     },
     "avg_ms": {
-     "median": 1.064,
-     "min": 1.049,
-     "max": 1.114,
-     "cv": 0.023678
+     "median": 3.049,
+     "min": 3.032,
+     "max": 3.08,
+     "cv": 0.00590363
     },
     "p50_ms": {
-     "median": 0.987,
-     "min": 0.975,
-     "max": 1.023,
-     "cv": 0.0183493
+     "median": 2.935,
+     "min": 2.911,
+     "max": 2.975,
+     "cv": 0.00805183
     },
     "p95_ms": {
-     "median": 1.527,
-     "min": 1.503,
-     "max": 1.591,
-     "cv": 0.0225005
+     "median": 4.523,
+     "min": 4.503,
+     "max": 4.543,
+     "cv": 0.00318864
     },
     "p99_ms": {
-     "median": 1.675,
-     "min": 1.655,
-     "max": 1.735,
-     "cv": 0.0185026
+     "median": 23.879,
+     "min": 23.615,
+     "max": 24.063,
+     "cv": 0.00834056
     },
     "bytes_per_key": {
-     "median": 785.5,
-     "min": 785.5,
-     "max": 785.5,
-     "cv": 0.0
+     "median": 268.1,
+     "min": 268.1,
+     "max": 269.3,
+     "cv": 0.00193597
     }
    },
    "runs": [
     {
      "rep": 1,
      "pair": "unif80.0",
-     "t": "2026-12-01T01:27:54+00:00",
+     "t": "2026-12-01T01:29:24+00:00",
      "ok": true,
-     "ops": 174617.0,
-     "avg_ms": 1.049,
-     "p50_ms": 0.975,
-     "p95_ms": 1.503,
-     "p99_ms": 1.655,
-     "bytes_per_key": 785.5
+     "ops": 65672.2,
+     "avg_ms": 3.056,
+     "p50_ms": 2.943,
+     "p95_ms": 4.543,
+     "p99_ms": 23.615,
+     "bytes_per_key": 269.3
     },
     {
      "rep": 2,
      "pair": "unif80.1",
-     "t": "2026-12-01T01:34:03+00:00",
+     "t": "2026-12-01T01:32:29+00:00",
      "ok": true,
-     "ops": 171781.0,
-     "avg_ms": 1.073,
-     "p50_ms": 0.991,
-     "p95_ms": 1.543,
-     "p99_ms": 1.687,
-     "bytes_per_key": 785.5
+     "ops": 65912.0,
+     "avg_ms": 3.042,
+     "p50_ms": 2.927,
+     "p95_ms": 4.527,
+     "p99_ms": 24.047,
+     "bytes_per_key": 268.1
     },
     {
      "rep": 3,
      "pair": "unif80.2",
-     "t": "2026-12-01T01:37:04+00:00",
+     "t": "2026-12-01T01:38:35+00:00",
      "ok": true,
-     "ops": 174196.0,
-     "avg_ms": 1.055,
-     "p50_ms": 0.983,
-     "p95_ms": 1.511,
-     "p99_ms": 1.663,
-     "bytes_per_key": 785.5
+     "ops": 66153.2,
+     "avg_ms": 3.032,
+     "p50_ms": 2.911,
+     "p95_ms": 4.519,
+     "p99_ms": 24.063,
+     "bytes_per_key": 268.1
     },
     {
      "rep": 4,
      "pair": "unif80.3",
-     "t": "2026-12-01T01:43:13+00:00",
+     "t": "2026-12-01T01:41:39+00:00",
      "ok": true,
-     "ops": 166386.0,
-     "avg_ms": 1.114,
-     "p50_ms": 1.023,
-     "p95_ms": 1.591,
-     "p99_ms": 1.735,
-     "bytes_per_key": 785.5
+     "ops": 65177.1,
+     "avg_ms": 3.08,
+     "p50_ms": 2.975,
+     "p95_ms": 4.503,
+     "p99_ms": 23.711,
+     "bytes_per_key": 268.1
     }
    ],
    "missing": null

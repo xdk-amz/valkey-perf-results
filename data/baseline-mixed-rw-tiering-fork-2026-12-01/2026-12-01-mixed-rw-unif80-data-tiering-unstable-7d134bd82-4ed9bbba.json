@@ -1,10 +1,10 @@
 {
  "schema": "vpb-result",
  "run": {
-  "id": "2026-12-01-mixed-rw-data-tiering-unstable-7d134bd82-36e72450",
-  "data_set": "curated:xdk-amz",
-  "started": "2026-12-01T02:34:03+00:00",
-  "finished": "2026-12-01T02:43:26+00:00",
+  "id": "2026-12-01-mixed-rw-unif80-data-tiering-unstable-7d134bd82-4ed9bbba",
+  "data_set": "baseline-mixed-rw-tiering-fork-2026-12-01",
+  "started": "2026-12-01T01:27:54+00:00",
+  "finished": "2026-12-01T01:44:42+00:00",
   "build": {
    "repo": "dubey02/valkey-data-tiering",
    "ref": "data-tiering-unstable",
@@ -21,42 +21,36 @@
     "test_name": "mixed-rw",
     "scenario_model": {
      "scenario": "mixed-rw",
-     "config": "v500-tier",
-     "cell": "v500"
+     "config": "unif80",
+     "cell": "unif80"
     },
     "port": 6379,
     "cluster_mode": false,
     "tls_mode": false,
     "custom-server-configs": {
      "activedefrag": "yes",
-     "maxmemory": "512mb",
-     "maxmemory-policy": "allkeys-lru",
-     "ext-storage-enabled": "yes",
-     "ext-storage-engine": "flashcache",
-     "ext-storage-path": "/mnt/nvme/flashcache",
-     "ext-storage-capacity": "10gb"
+     "maxmemory-policy": "allkeys-lru"
     },
     "per_second_sampling": true,
     "test_groups": [
      {
       "group": 1,
-      "description": "Zipfian 80/20 with 500 B values over 2410744 keys under a 512mb DRAM cap, 10% of the values fit in memory",
+      "description": "Uniform 80/20 mixed read/write over 4M keys, in memory",
       "scenarios": [
        {
-        "id": "v500",
+        "id": "unif80",
         "type": "mixed",
-        "description": "Zipfian 80/20 with 500 B values over 2410744 keys under a 512mb DRAM cap, 10% of the values fit in memory",
+        "description": "Uniform 80/20 mixed read/write over 4M keys, in memory",
         "restart_before": true,
         "pipeline": 1,
-        "data_size": 500,
-        "keyspacelen": 2410744,
+        "data_size": 512,
+        "keyspacelen": 4000000,
         "duration": 60,
         "populate_with": "SET",
         "populate_benchmark_args": [
          "--keysize 100"
         ],
         "benchmark_args": [
-         "--zipfian 1.0",
          "--keysize 100"
         ],
         "populate_clients": 50,
@@ -68,10 +62,9 @@
           "clients": 40,
           "duration": 60,
           "pipeline": 1,
-          "data_size": 500,
-          "keyspacelen": 2410744,
+          "data_size": 512,
+          "keyspacelen": 4000000,
           "benchmark_args": [
-           "--zipfian 1.0",
            "--keysize 100"
           ]
          }
@@ -83,10 +76,9 @@
           "clients": 160,
           "duration": 60,
           "pipeline": 1,
-          "data_size": 500,
-          "keyspacelen": 2410744,
+          "data_size": 512,
+          "keyspacelen": 4000000,
           "benchmark_args": [
-           "--zipfian 1.0",
            "--keysize 100"
           ]
          }
@@ -100,7 +92,7 @@
    }
   },
   "fingerprint": {
-   "hash": "36e7245071c437942ba09fe6090d9a712d3a5aea27c1ba2094fefc61211a4965",
+   "hash": "4ed9bbba6d4dc1c3e11b6294490453a56f666596ed94bd46ec2dbb7b41f58150",
    "build": {
     "settings": {
      "malloc": "jemalloc-5.3.0",
@@ -168,9 +160,6 @@
     "appendonly": "no",
     "cluster-enabled": "no",
     "databases": "16",
-    "ext-storage-capacity": "10737418240",
-    "ext-storage-enabled": "yes",
-    "ext-storage-engine": "flashcache",
     "hash-max-listpack-entries": "512",
     "hz": "10",
     "io-threads": "1",
@@ -181,7 +170,7 @@
     "lazyfree-lazy-user-flush": "yes",
     "list-max-listpack-size": "-2",
     "maxclients": "10000",
-    "maxmemory": "536870912",
+    "maxmemory": "0",
     "maxmemory-policy": "allkeys-lru",
     "protected-mode": "no",
     "save": "",
@@ -195,18 +184,19 @@
    "io_threads": 1,
    "cores": 8
   },
-  "reproduce": "git clone https://github.com/xdk-amz/valkey-perf-benchmark vpb && cd vpb && git checkout 249208f5fe6277e11c83b7490001d8dda185ad94 && pip install -r requirements.txt && git clone https://github.com/dubey02/valkey-data-tiering ../valkey && git -C ../valkey checkout 7d134bd8240f44d76821e2dc17867d9d42429e0e && python valkey_build.py ../valkey BUILD_EXT_STORAGE=yes && python scenario.py --scenario mixed-rw --config v500-tier --build tiering=../valkey --client <valkey-benchmark> --order rotate --reps 1 --server-cpus 0-7 --client-cpus 8-15 --results-dir results"
+  "reproduce": "git clone https://github.com/xdk-amz/valkey-perf-benchmark vpb && cd vpb && git checkout 249208f5fe6277e11c83b7490001d8dda185ad94 && pip install -r requirements.txt && git clone https://github.com/dubey02/valkey-data-tiering ../valkey && git -C ../valkey checkout 7d134bd8240f44d76821e2dc17867d9d42429e0e && python valkey_build.py ../valkey BUILD_EXT_STORAGE=yes && python scenario.py --scenario mixed-rw --config unif80 --build tiering=../valkey --client <valkey-benchmark> --order rotate --reps 1 --server-cpus 0-7 --client-cpus 8-15 --results-dir results",
+  "key_names": null
  },
  "cells": [
   {
-   "id": "v500",
+   "id": "unif80",
    "family": "mixed-rw",
-   "command": "v500",
+   "command": "unif80",
    "command_line": "SET | GET",
    "shape": {
     "type": "string",
     "encoding": null,
-    "size": 500,
+    "size": 512,
     "size_unit": "B"
    },
    "mix": "none",
@@ -214,78 +204,90 @@
    "clients": 200,
    "metrics": {
     "ops": {
-     "median": 125540.0,
-     "min": 124289.0,
-     "max": 125925.0,
-     "cv": 0.0055759
+     "median": 172988.0,
+     "min": 166386.0,
+     "max": 174617.0,
+     "cv": 0.0190853
     },
     "avg_ms": {
-     "median": 1.543,
-     "min": 1.537,
-     "max": 1.557,
-     "cv": 0.00542152
+     "median": 1.064,
+     "min": 1.049,
+     "max": 1.114,
+     "cv": 0.023678
     },
     "p50_ms": {
-     "median": 1.487,
-     "min": 1.487,
-     "max": 1.503,
-     "cv": 0.00505415
+     "median": 0.987,
+     "min": 0.975,
+     "max": 1.023,
+     "cv": 0.0183493
     },
     "p95_ms": {
-     "median": 2.343,
-     "min": 2.335,
-     "max": 2.351,
-     "cv": 0.00278787
+     "median": 1.527,
+     "min": 1.503,
+     "max": 1.591,
+     "cv": 0.0225005
     },
     "p99_ms": {
-     "median": 2.759,
-     "min": 2.743,
-     "max": 2.767,
-     "cv": 0.00361994
+     "median": 1.675,
+     "min": 1.655,
+     "max": 1.735,
+     "cv": 0.0185026
     },
     "bytes_per_key": {
-     "median": 222.1,
-     "min": 222.1,
-     "max": 225.3,
-     "cv": 0.0067595
+     "median": 785.5,
+     "min": 785.5,
+     "max": 785.5,
+     "cv": 0.0
     }
    },
    "runs": [
     {
      "rep": 1,
-     "pair": "v500.0",
-     "t": "2026-12-01T02:34:03+00:00",
+     "pair": "unif80.0",
+     "t": "2026-12-01T01:27:54+00:00",
      "ok": true,
-     "ops": 124289.0,
-     "avg_ms": 1.557,
-     "p50_ms": 1.503,
-     "p95_ms": 2.351,
-     "p99_ms": 2.767,
-     "bytes_per_key": 222.1
+     "ops": 174617.0,
+     "avg_ms": 1.049,
+     "p50_ms": 0.975,
+     "p95_ms": 1.503,
+     "p99_ms": 1.655,
+     "bytes_per_key": 785.5
     },
     {
      "rep": 2,
-     "pair": "v500.1",
-     "t": "2026-12-01T02:36:45+00:00",
+     "pair": "unif80.1",
+     "t": "2026-12-01T01:34:03+00:00",
      "ok": true,
-     "ops": 125925.0,
-     "avg_ms": 1.537,
-     "p50_ms": 1.487,
-     "p95_ms": 2.335,
-     "p99_ms": 2.743,
-     "bytes_per_key": 222.1
+     "ops": 171781.0,
+     "avg_ms": 1.073,
+     "p50_ms": 0.991,
+     "p95_ms": 1.543,
+     "p99_ms": 1.687,
+     "bytes_per_key": 785.5
     },
     {
      "rep": 3,
-     "pair": "v500.2",
-     "t": "2026-12-01T02:42:05+00:00",
+     "pair": "unif80.2",
+     "t": "2026-12-01T01:37:04+00:00",
      "ok": true,
-     "ops": 125540.0,
-     "avg_ms": 1.543,
-     "p50_ms": 1.487,
-     "p95_ms": 2.343,
-     "p99_ms": 2.759,
-     "bytes_per_key": 225.3
+     "ops": 174196.0,
+     "avg_ms": 1.055,
+     "p50_ms": 0.983,
+     "p95_ms": 1.511,
+     "p99_ms": 1.663,
+     "bytes_per_key": 785.5
+    },
+    {
+     "rep": 4,
+     "pair": "unif80.3",
+     "t": "2026-12-01T01:43:13+00:00",
+     "ok": true,
+     "ops": 166386.0,
+     "avg_ms": 1.114,
+     "p50_ms": 1.023,
+     "p95_ms": 1.591,
+     "p99_ms": 1.735,
+     "bytes_per_key": 785.5
     }
    ],
    "missing": null

@@ -1,8 +1,8 @@
 {
  "schema": "vpb-result",
  "run": {
-  "id": "2026-12-01-mixed-rw-data-tiering-unstable-7d134bd82-a4296922",
-  "data_set": "curated:xdk-amz",
+  "id": "2026-12-01-mixed-rw-v5k-data-tiering-unstable-7d134bd82-a4296922",
+  "data_set": "baseline-mixed-rw-tiering-fork-2026-12-01",
   "started": "2026-12-01T02:44:47+00:00",
   "finished": "2026-12-01T02:57:55+00:00",
   "build": {
@@ -187,7 +187,8 @@
    "io_threads": 1,
    "cores": 8
   },
-  "reproduce": "git clone https://github.com/xdk-amz/valkey-perf-benchmark vpb && cd vpb && git checkout 249208f5fe6277e11c83b7490001d8dda185ad94 && pip install -r requirements.txt && git clone https://github.com/dubey02/valkey-data-tiering ../valkey && git -C ../valkey checkout 7d134bd8240f44d76821e2dc17867d9d42429e0e && python valkey_build.py ../valkey BUILD_EXT_STORAGE=yes && python scenario.py --scenario mixed-rw --config v5k --build tiering=../valkey --client <valkey-benchmark> --order rotate --reps 1 --server-cpus 0-7 --client-cpus 8-15 --results-dir results"
+  "reproduce": "git clone https://github.com/xdk-amz/valkey-perf-benchmark vpb && cd vpb && git checkout 249208f5fe6277e11c83b7490001d8dda185ad94 && pip install -r requirements.txt && git clone https://github.com/dubey02/valkey-data-tiering ../valkey && git -C ../valkey checkout 7d134bd8240f44d76821e2dc17867d9d42429e0e && python valkey_build.py ../valkey BUILD_EXT_STORAGE=yes && python scenario.py --scenario mixed-rw --config v5k --build tiering=../valkey --client <valkey-benchmark> --order rotate --reps 1 --server-cpus 0-7 --client-cpus 8-15 --results-dir results",
+  "key_names": null
  },
  "cells": [
   {

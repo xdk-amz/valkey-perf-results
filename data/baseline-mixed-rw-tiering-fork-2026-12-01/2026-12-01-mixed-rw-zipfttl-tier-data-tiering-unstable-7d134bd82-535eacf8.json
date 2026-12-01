@@ -1,10 +1,10 @@
 {
  "schema": "vpb-result",
  "run": {
-  "id": "2026-12-01-mixed-rw-data-tiering-unstable-7d134bd82-1be43458",
-  "data_set": "curated:xdk-amz",
-  "started": "2026-12-01T01:14:09+00:00",
-  "finished": "2026-12-01T01:24:48+00:00",
+  "id": "2026-12-01-mixed-rw-zipfttl-tier-data-tiering-unstable-7d134bd82-535eacf8",
+  "data_set": "baseline-mixed-rw-tiering-fork-2026-12-01",
+  "started": "2026-12-01T02:03:28+00:00",
+  "finished": "2026-12-01T02:27:53+00:00",
   "build": {
    "repo": "dubey02/valkey-data-tiering",
    "ref": "data-tiering-unstable",
@@ -21,69 +21,54 @@
     "test_name": "mixed-rw",
     "scenario_model": {
      "scenario": "mixed-rw",
-     "config": "zipf80",
-     "cell": "zipf80"
+     "config": "zipfttl-tier",
+     "cell": "zipfttl"
     },
     "port": 6379,
     "cluster_mode": false,
     "tls_mode": false,
     "custom-server-configs": {
      "activedefrag": "yes",
-     "maxmemory-policy": "allkeys-lru"
+     "maxmemory": "1gb",
+     "maxmemory-policy": "allkeys-lru",
+     "ext-storage-enabled": "yes",
+     "ext-storage-engine": "flashcache",
+     "ext-storage-path": "/mnt/nvme/flashcache",
+     "ext-storage-capacity": "8gb"
     },
     "per_second_sampling": true,
     "test_groups": [
      {
       "group": 1,
-      "description": "Zipfian 80/20 mixed read/write over 4M keys, in memory",
+      "description": "Zipfian 80/20 over 4M keys that expire 120 seconds after each write, under a 1gb DRAM cap with FlashCache tiering",
       "scenarios": [
        {
-        "id": "zipf80",
+        "id": "zipfttl",
         "type": "mixed",
-        "description": "Zipfian 80/20 mixed read/write over 4M keys, in memory",
+        "description": "Zipfian 80/20 over 4M keys that expire 120 seconds after each write, under a 1gb DRAM cap with FlashCache tiering",
         "restart_before": true,
         "pipeline": 1,
         "data_size": 512,
         "keyspacelen": 4000000,
-        "duration": 60,
-        "populate_with": "SET",
-        "populate_benchmark_args": [
-         "--keysize 100"
-        ],
+        "duration": 180,
+        "populate_with": "SET aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa__rand_int__ __data__ EX 120",
         "benchmark_args": [
-         "--zipfian 1.0",
-         "--keysize 100"
+         "--zipfian 1.0"
         ],
         "populate_clients": 50,
         "populate_retries": 20,
         "writes": [
          {
           "id": "set",
-          "test": "SET",
-          "clients": 40,
-          "duration": 60,
-          "pipeline": 1,
-          "data_size": 512,
-          "keyspacelen": 4000000,
-          "benchmark_args": [
-           "--zipfian 1.0",
-           "--keysize 100"
-          ]
+          "command": "SET aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa__rand_int__ __data__ EX 120",
+          "clients": 40
          }
         ],
         "reads": [
          {
           "id": "get",
-          "test": "GET",
-          "clients": 160,
-          "duration": 60,
-          "pipeline": 1,
-          "data_size": 512,
-          "keyspacelen": 4000000,
-          "benchmark_args": [
-           "--zipfian 1.0",
-           "--keysize 100"
-          ]
+          "command": "GET aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa__rand_int__",
+          "clients": 160
          }
         ]
        }
@@ -95,7 +80,7 @@
    }
   },
   "fingerprint": {
-   "hash": "1be43458cbd05e6e178434e77617fb8df995d4543586d8849ec2f6fb2d4b96ff",
+   "hash": "535eacf8f5b5e218e0817af182eaf9034ea97e86562288c2074eb498eb308e8d",
    "build": {
     "settings": {
      "malloc": "jemalloc-5.3.0",
@@ -163,6 +148,9 @@
     "appendonly": "no",
     "cluster-enabled": "no",
     "databases": "16",
+    "ext-storage-capacity": "8589934592",
+    "ext-storage-enabled": "yes",
+    "ext-storage-engine": "flashcache",
     "hash-max-listpack-entries": "512",
     "hz": "10",
     "io-threads": "1",
@@ -173,7 +161,7 @@
     "lazyfree-lazy-user-flush": "yes",
     "list-max-listpack-size": "-2",
     "maxclients": "10000",
-    "maxmemory": "0",
+    "maxmemory": "1073741824",
     "maxmemory-policy": "allkeys-lru",
     "protected-mode": "no",
     "save": "",
@@ -187,14 +175,15 @@
    "io_threads": 1,
    "cores": 8
   },
-  "reproduce": "git clone https://github.com/xdk-amz/valkey-perf-benchmark vpb && cd vpb && git checkout 249208f5fe6277e11c83b7490001d8dda185ad94 && pip install -r requirements.txt && git clone https://github.com/dubey02/valkey-data-tiering ../valkey && git -C ../valkey checkout 7d134bd8240f44d76821e2dc17867d9d42429e0e && python valkey_build.py ../valkey BUILD_EXT_STORAGE=yes && python scenario.py --scenario mixed-rw --config zipf80 --build tiering=../valkey --client <valkey-benchmark> --order rotate --reps 1 --server-cpus 0-7 --client-cpus 8-15 --results-dir results"
+  "reproduce": "git clone https://github.com/xdk-amz/valkey-perf-benchmark vpb && cd vpb && git checkout 249208f5fe6277e11c83b7490001d8dda185ad94 && pip install -r requirements.txt && git clone https://github.com/dubey02/valkey-data-tiering ../valkey && git -C ../valkey checkout 7d134bd8240f44d76821e2dc17867d9d42429e0e && python valkey_build.py ../valkey BUILD_EXT_STORAGE=yes && python scenario.py --scenario mixed-rw --config zipfttl-tier --build tiering=../valkey --client <valkey-benchmark> --order rotate --reps 1 --server-cpus 0-7 --client-cpus 8-15 --results-dir results",
+  "key_names": null
  },
  "cells": [
   {
-   "id": "zipf80",
+   "id": "zipfttl",
    "family": "mixed-rw",
-   "command": "zipf80",
-   "command_line": "SET | GET",
+   "command": "zipfttl",
+   "command_line": "",
    "shape": {
     "type": "string",
     "encoding": null,
@@ -203,84 +192,39 @@
    },
    "mix": "none",
    "pipeline": 1,
-   "clients": 200,
-   "metrics": {
-    "ops": {
-     "median": 180383.0,
-     "min": 175723.0,
-     "max": 181849.0,
-     "cv": 0.0145651
-    },
-    "avg_ms": {
-     "median": 0.977,
-     "min": 0.968,
-     "max": 1.011,
-     "cv": 0.0187929
-    },
-    "p50_ms": {
-     "median": 0.911,
-     "min": 0.895,
-     "max": 0.935,
-     "cv": 0.0179917
-    },
-    "p95_ms": {
-     "median": 1.415,
-     "min": 1.391,
-     "max": 1.455,
-     "cv": 0.0185862
-    },
-    "p99_ms": {
-     "median": 1.575,
-     "min": 1.559,
-     "max": 1.623,
-     "cv": 0.0171504
-    },
-    "bytes_per_key": {
-     "median": 785.5,
-     "min": 785.5,
-     "max": 785.5,
-     "cv": 0.0
-    }
-   },
+   "clients": 1,
+   "metrics": {},
    "runs": [
     {
      "rep": 1,
-     "pair": "zipf80.0",
-     "t": "2026-12-01T01:14:09+00:00",
-     "ok": true,
-     "ops": 181849.0,
-     "avg_ms": 0.968,
-     "p50_ms": 0.895,
-     "p95_ms": 1.391,
-     "p99_ms": 1.559,
-     "bytes_per_key": 785.5
+     "pair": "zipfttl.0",
+     "t": "2026-12-01T02:03:28+00:00",
+     "ok": false,
+     "why": "Populate for scenario 'zipfttl' reached 1556296 keys, short of the 4000000 key target after 21 attempts"
     },
     {
      "rep": 2,
-     "pair": "zipf80.1",
-     "t": "2026-12-01T01:20:18+00:00",
-     "ok": true,
-     "ops": 175723.0,
-     "avg_ms": 1.011,
-     "p50_ms": 0.935,
-     "p95_ms": 1.455,
-     "p99_ms": 1.623,
-     "bytes_per_key": 785.5
+     "pair": "zipfttl.1",
+     "t": "2026-12-01T02:08:42+00:00",
+     "ok": false,
+     "why": "Populate for scenario 'zipfttl' reached 1556360 keys, short of the 4000000 key target after 21 attempts"
     },
     {
      "rep": 3,
-     "pair": "zipf80.2",
-     "t": "2026-12-01T01:23:19+00:00",
-     "ok": true,
-     "ops": 180383.0,
-     "avg_ms": 0.977,
-     "p50_ms": 0.911,
-     "p95_ms": 1.415,
-     "p99_ms": 1.575,
-     "bytes_per_key": 785.5
+     "pair": "zipfttl.2",
+     "t": "2026-12-01T02:20:58+00:00",
+     "ok": false,
+     "why": "Populate for scenario 'zipfttl' reached 1556315 keys, short of the 4000000 key target after 21 attempts"
+    },
+    {
+     "rep": 4,
+     "pair": "zipfttl.3",
+     "t": "2026-12-01T02:26:11+00:00",
+     "ok": false,
+     "why": "Populate for scenario 'zipfttl' reached 1556335 keys, short of the 4000000 key target after 21 attempts"
     }
    ],
-   "missing": null
+   "missing": "Populate for scenario 'zipfttl' reached 1556296 keys, short of the 4000000 key target after 21 attempts"
   }
  ]
 }

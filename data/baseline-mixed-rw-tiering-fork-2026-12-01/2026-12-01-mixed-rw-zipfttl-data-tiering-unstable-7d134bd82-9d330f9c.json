@@ -1,10 +1,10 @@
 {
  "schema": "vpb-result",
  "run": {
-  "id": "2026-12-01-mixed-rw-data-tiering-unstable-7d134bd82-51ea74da",
-  "data_set": "curated:xdk-amz",
-  "started": "2026-12-01T01:29:24+00:00",
-  "finished": "2026-12-01T01:43:11+00:00",
+  "id": "2026-12-01-mixed-rw-zipfttl-data-tiering-unstable-7d134bd82-9d330f9c",
+  "data_set": "baseline-mixed-rw-tiering-fork-2026-12-01",
+  "started": "2026-12-01T01:59:58+00:00",
+  "finished": "2026-12-01T02:31:24+00:00",
   "build": {
    "repo": "dubey02/valkey-data-tiering",
    "ref": "data-tiering-unstable",
@@ -21,70 +21,62 @@
     "test_name": "mixed-rw",
     "scenario_model": {
      "scenario": "mixed-rw",
-     "config": "unif80-tier",
-     "cell": "unif80"
+     "config": "zipfttl",
+     "cell": "zipfttl"
     },
     "port": 6379,
     "cluster_mode": false,
     "tls_mode": false,
     "custom-server-configs": {
      "activedefrag": "yes",
-     "maxmemory": "1gb",
-     "maxmemory-policy": "allkeys-lru",
-     "ext-storage-enabled": "yes",
-     "ext-storage-engine": "flashcache",
-     "ext-storage-path": "/mnt/nvme/flashcache",
-     "ext-storage-capacity": "8gb"
+     "maxmemory-policy": "allkeys-lru"
     },
     "per_second_sampling": true,
     "test_groups": [
      {
       "group": 1,
-      "description": "Uniform 80/20 mixed read/write over 4M keys under a 1gb DRAM cap with FlashCache tiering",
+      "description": "Zipfian 80/20 over 4M keys that expire 120 seconds after each write, in memory",
       "scenarios": [
        {
-        "id": "unif80",
+        "id": "zipfttl",
         "type": "mixed",
-        "description": "Uniform 80/20 mixed read/write over 4M keys under a 1gb DRAM cap with FlashCache tiering",
+        "description": "Zipfian 80/20 over 4M keys that expire 120 seconds after each write, in memory",
         "restart_before": true,
         "pipeline": 1,
         "data_size": 512,
         "keyspacelen": 4000000,
-        "duration": 60,
-        "populate_with": "SET",
-        "populate_benchmark_args": [
-         "--keysize 100"
-        ],
+        "duration": 180,
+        "populate_with": "SET aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa__rand_int__ __data__ EX 120",
         "benchmark_args": [
-         "--keysize 100"
+         "--zipfian 1.0"
         ],
         "populate_clients": 50,
         "populate_retries": 20,
         "writes": [
          {
           "id": "set",
-          "test": "SET",
+          "command": "SET aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa__rand_int__ __data__ EX 120",
           "clients": 40,
-          "duration": 60,
+          "duration": 180,
           "pipeline": 1,
           "data_size": 512,
           "keyspacelen": 4000000,
           "benchmark_args": [
-           "--keysize 100"
+           "--zipfian 1.0"
           ]
          }
         ],
         "reads": [
          {
           "id": "get",
-          "test": "GET",
+          "command": "GET aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa__rand_int__",
           "clients": 160,
-          "duration": 60,
+          "duration": 180,
           "pipeline": 1,
           "data_size": 512,
           "keyspacelen": 4000000,
           "benchmark_args": [
-           "--keysize 100"
+           "--zipfian 1.0"
           ]
          }
         ]
@@ -97,7 +89,7 @@
    }
   },
   "fingerprint": {
-   "hash": "51ea74da64c5d15709ac2c1349ea838f7151c7ab23758de5abe7331cd6d6a588",
+   "hash": "9d330f9c16c58a355e854f040f26b5b055d7127e8a67a709e2e9289278a6712b",
    "build": {
     "settings": {
      "malloc": "jemalloc-5.3.0",
@@ -165,9 +157,6 @@
     "appendonly": "no",
     "cluster-enabled": "no",
     "databases": "16",
-    "ext-storage-capacity": "8589934592",
-    "ext-storage-enabled": "yes",
-    "ext-storage-engine": "flashcache",
     "hash-max-listpack-entries": "512",
     "hz": "10",
     "io-threads": "1",
@@ -178,7 +167,7 @@
     "lazyfree-lazy-user-flush": "yes",
     "list-max-listpack-size": "-2",
     "maxclients": "10000",
-    "maxmemory": "1073741824",
+    "maxmemory": "0",
     "maxmemory-policy": "allkeys-lru",
     "protected-mode": "no",
     "save": "",
@@ -192,14 +181,15 @@
    "io_threads": 1,
    "cores": 8
   },
-  "reproduce": "git clone https://github.com/xdk-amz/valkey-perf-benchmark vpb && cd vpb && git checkout 249208f5fe6277e11c83b7490001d8dda185ad94 && pip install -r requirements.txt && git clone https://github.com/dubey02/valkey-data-tiering ../valkey && git -C ../valkey checkout 7d134bd8240f44d76821e2dc17867d9d42429e0e && python valkey_build.py ../valkey BUILD_EXT_STORAGE=yes && python scenario.py --scenario mixed-rw --config unif80-tier --build tiering=../valkey --client <valkey-benchmark> --order rotate --reps 1 --server-cpus 0-7 --client-cpus 8-15 --results-dir results"
+  "reproduce": "git clone https://github.com/xdk-amz/valkey-perf-benchmark vpb && cd vpb && git checkout 249208f5fe6277e11c83b7490001d8dda185ad94 && pip install -r requirements.txt && git clone https://github.com/dubey02/valkey-data-tiering ../valkey && git -C ../valkey checkout 7d134bd8240f44d76821e2dc17867d9d42429e0e && python valkey_build.py ../valkey BUILD_EXT_STORAGE=yes && python scenario.py --scenario mixed-rw --config zipfttl --build tiering=../valkey --client <valkey-benchmark> --order rotate --reps 1 --server-cpus 0-7 --client-cpus 8-15 --results-dir results",
+  "key_names": null
  },
  "cells": [
   {
-   "id": "unif80",
+   "id": "zipfttl",
    "family": "mixed-rw",
-   "command": "unif80",
-   "command_line": "SET | GET",
+   "command": "zipfttl",
+   "command_line": "SET aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa__rand_int__ __data__ EX 120 | GET aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa__rand_int__",
    "shape": {
     "type": "string",
     "encoding": null,
@@ -211,90 +201,90 @@
    "clients": 200,
    "metrics": {
     "ops": {
-     "median": 65792.1,
-     "min": 65177.1,
-     "max": 66153.2,
-     "cv": 0.00549212
+     "median": 166202.0,
+     "min": 165844.0,
+     "max": 167974.0,
+     "cv": 0.0050755
     },
     "avg_ms": {
-     "median": 3.049,
-     "min": 3.032,
-     "max": 3.08,
-     "cv": 0.00590363
+     "median": 1.0995,
+     "min": 1.086,
+     "max": 1.11,
+     "cv": 0.00775945
     },
     "p50_ms": {
-     "median": 2.935,
-     "min": 2.911,
-     "max": 2.975,
-     "cv": 0.00805183
+     "median": 0.983,
+     "min": 0.975,
+     "max": 0.991,
+     "cv": 0.00575468
     },
     "p95_ms": {
-     "median": 4.523,
-     "min": 4.503,
-     "max": 4.543,
-     "cv": 0.00318864
+     "median": 1.559,
+     "min": 1.551,
+     "max": 1.575,
+     "cv": 0.00665747
     },
     "p99_ms": {
-     "median": 23.879,
-     "min": 23.615,
-     "max": 24.063,
-     "cv": 0.00834056
+     "median": 2.079,
+     "min": 2.055,
+     "max": 2.103,
+     "cv": 0.00981052
     },
     "bytes_per_key": {
-     "median": 268.1,
-     "min": 268.1,
-     "max": 269.3,
-     "cv": 0.00193597
+     "median": 844.3,
+     "min": 844.3,
+     "max": 844.3,
+     "cv": 0.0
     }
    },
    "runs": [
     {
      "rep": 1,
-     "pair": "unif80.0",
-     "t": "2026-12-01T01:29:24+00:00",
+     "pair": "zipfttl.0",
+     "t": "2026-12-01T01:59:58+00:00",
      "ok": true,
-     "ops": 65672.2,
-     "avg_ms": 3.056,
-     "p50_ms": 2.943,
-     "p95_ms": 4.543,
-     "p99_ms": 23.615,
-     "bytes_per_key": 269.3
+     "ops": 165990.0,
+     "avg_ms": 1.11,
+     "p50_ms": 0.991,
+     "p95_ms": 1.567,
+     "p99_ms": 2.103,
+     "bytes_per_key": 844.3
     },
     {
      "rep": 2,
-     "pair": "unif80.1",
-     "t": "2026-12-01T01:32:29+00:00",
+     "pair": "zipfttl.1",
+     "t": "2026-12-01T02:10:27+00:00",
      "ok": true,
-     "ops": 65912.0,
-     "avg_ms": 3.042,
-     "p50_ms": 2.927,
-     "p95_ms": 4.527,
-     "p99_ms": 24.047,
-     "bytes_per_key": 268.1
+     "ops": 165844.0,
+     "avg_ms": 1.1,
+     "p50_ms": 0.983,
+     "p95_ms": 1.575,
+     "p99_ms": 2.095,
+     "bytes_per_key": 844.3
     },
     {
      "rep": 3,
-     "pair": "unif80.2",
-     "t": "2026-12-01T01:38:35+00:00",
+     "pair": "zipfttl.2",
+     "t": "2026-12-01T02:17:28+00:00",
      "ok": true,
-     "ops": 66153.2,
-     "avg_ms": 3.032,
-     "p50_ms": 2.911,
-     "p95_ms": 4.519,
-     "p99_ms": 24.063,
-     "bytes_per_key": 268.1
+     "ops": 166413.0,
+     "avg_ms": 1.099,
+     "p50_ms": 0.983,
+     "p95_ms": 1.551,
+     "p99_ms": 2.063,
+     "bytes_per_key": 844.3
     },
     {
      "rep": 4,
-     "pair": "unif80.3",
-     "t": "2026-12-01T01:41:39+00:00",
+     "pair": "zipfttl.3",
+     "t": "2026-12-01T02:27:54+00:00",
      "ok": true,
-     "ops": 65177.1,
-     "avg_ms": 3.08,
-     "p50_ms": 2.975,
-     "p95_ms": 4.503,
-     "p99_ms": 23.711,
-     "bytes_per_key": 268.1
+     "ops": 167974.0,
+     "avg_ms": 1.086,
+     "p50_ms": 0.975,
+     "p95_ms": 1.551,
+     "p99_ms": 2.055,
+     "bytes_per_key": 844.3
     }
    ],
    "missing": null
