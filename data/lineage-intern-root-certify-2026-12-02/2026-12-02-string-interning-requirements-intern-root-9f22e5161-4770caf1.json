@@ -3,6 +3,8 @@
  "run": {
   "id": "2026-12-02-string-interning-requirements-intern-root-9f22e5161-4770caf1",
   "data_set": "lineage-intern-root-certify-2026-12-02",
+  "scenario": "string interning requirements",
+  "session": "2026-12-02T10:19:33+00:00",
   "started": "2026-12-02T10:19:33+00:00",
   "finished": "2026-12-02T13:14:54+00:00",
   "build": {
@@ -15,1381 +17,1385 @@
   },
   "harness": {
    "repo": "xdk-amz/valkey-perf-benchmark",
-   "sha": "ad9e3c60eb828f6a859a35b06fde5b7e71d6f2bb",
-   "config": null,
-   "config_inline": {
-    "test_name": "String interning requirements",
-    "scenario_model": {
-     "scenario": "string-interning",
-     "config": "requirements",
-     "cell": null,
-     "path": "scenarios/string-interning/configs/requirements.json",
-     "overrides": {
-      "dataset_dir": "datasets/string-interning",
-      "datasets": {
-       "obj": {
-        "keys": 100000,
-        "encodings": [
-         "o:000000000000"
-        ],
-        "converge_duration": 38
+   "sha": "ad9e3c60eb828f6a859a35b06fde5b7e71d6f2bb"
+  },
+  "configs": {
+   "dcd6b5f2bb59": {
+    "path": null,
+    "inline": {
+     "test_name": "String interning requirements",
+     "scenario_model": {
+      "scenario": "string-interning",
+      "config": "requirements",
+      "cell": null,
+      "path": "scenarios/string-interning/configs/requirements.json",
+      "overrides": {
+       "dataset_dir": "datasets/string-interning",
+       "datasets": {
+        "obj": {
+         "keys": 100000,
+         "encodings": [
+          "o:000000000000"
+         ],
+         "converge_duration": 38
+        },
+        "wide": {
+         "keys": 50000,
+         "encodings": [
+          "w:000000000000",
+          "w:000000000002"
+         ],
+         "converge_duration": 20
+        },
+        "feat": {
+         "keys": 50000,
+         "encodings": [
+          "f:000000000000"
+         ],
+         "converge_duration": 20
+        },
+        "tag": {
+         "keys": 1000,
+         "encodings": [
+          "t:000000000678",
+          "t:000000000020"
+         ],
+         "converge_duration": 804
+        },
+        "fol": {
+         "keys": 10000,
+         "encodings": [
+          "g:000000000000",
+          "g:000000000017"
+         ],
+         "converge_duration": 346
+        },
+        "perm": {
+         "keys": 50000,
+         "encodings": [
+          "p:000000000000"
+         ],
+         "converge_duration": 497
+        },
+        "dedup": {
+         "keys": 2,
+         "encodings": [
+          "d:000000000000"
+         ],
+         "converge_duration": 722
+        },
+        "cache0": {
+         "keys": 200000,
+         "encodings": [],
+         "converge_duration": 74
+        },
+        "cache10": {
+         "keys": 200000,
+         "encodings": [],
+         "converge_duration": 74
+        }
        },
-       "wide": {
-        "keys": 50000,
-        "encodings": [
-         "w:000000000000",
-         "w:000000000002"
-        ],
-        "converge_duration": 20
-       },
-       "feat": {
-        "keys": 50000,
-        "encodings": [
-         "f:000000000000"
-        ],
-        "converge_duration": 20
-       },
-       "tag": {
-        "keys": 1000,
-        "encodings": [
-         "t:000000000678",
-         "t:000000000020"
-        ],
-        "converge_duration": 804
-       },
-       "fol": {
-        "keys": 10000,
-        "encodings": [
-         "g:000000000000",
-         "g:000000000017"
-        ],
-        "converge_duration": 346
-       },
-       "perm": {
-        "keys": 50000,
-        "encodings": [
-         "p:000000000000"
-        ],
-        "converge_duration": 497
-       },
-       "dedup": {
-        "keys": 2,
-        "encodings": [
-         "d:000000000000"
-        ],
-        "converge_duration": 722
-       },
-       "cache0": {
-        "keys": 200000,
-        "encodings": [],
-        "converge_duration": 74
-       },
-       "cache10": {
-        "keys": 200000,
-        "encodings": [],
-        "converge_duration": 74
+       "port": 47980,
+       "server_cpu_range": "12-15",
+       "client_cpu_range": "28-31",
+       "io_threads": 4,
+       "per_second_sampling": {
+        "cpu_range": "7"
        }
       },
-      "port": 47980,
-      "server_cpu_range": "12-15",
-      "client_cpu_range": "28-31",
-      "io_threads": 4,
-      "per_second_sampling": {
-       "cpu_range": "7"
+      "set": "requirements"
+     },
+     "port": 47980,
+     "cluster_mode": false,
+     "tls_mode": false,
+     "per_second_sampling": {
+      "sources": {
+       "valkey_info": {},
+       "process_cpu": {}
+      },
+      "cpu_range": "7"
+     },
+     "test_groups": [
+      {
+       "group": 1,
+       "description": "Fixed-schema objects: eight field names shared by every hash, unique 1-64 B values",
+       "scenarios": [
+        {
+         "id": "obj",
+         "description": "ON, live load of obj; 8 s read",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC"
+         ],
+         "configs": {
+          "string-interning-converge": "no",
+          "string-interning-enabled": "yes"
+         },
+         "populate_with": "HSET __field:key__ __field:name__ __field:value__",
+         "populate_dataset": "datasets/string-interning/obj.tsv",
+         "populate_clients": 16,
+         "command": "HGETALL o:__rand_int__",
+         "keyspacelen": 100000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "populate_memory_bytes": true,
+         "post_commands": [
+          "OBJECT ENCODING o:000000000000"
+         ]
+        },
+        {
+         "id": "obj-write",
+         "description": "ON, 8 s overwrite of obj with its own rows",
+         "type": "write",
+         "command": "HSET __field:key__ __field:name__ __field:value__",
+         "dataset": "datasets/string-interning/obj.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ]
+        },
+        {
+         "id": "obj-flip-off",
+         "type": "read",
+         "description": "turn OFF over the loaded obj data; 2 s read",
+         "configs": {
+          "string-interning-enabled": "no"
+         },
+         "command": "HGETALL o:__rand_int__",
+         "keyspacelen": 100000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 2,
+         "setup_commands": [
+          "CONFIG RESETSTAT"
+         ],
+         "post_commands": [
+          "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
+          "INFO all",
+          "INFO debug"
+         ],
+         "info_before_configs": [
+          "run_id",
+          "db0",
+          "intern_converge_step_max_us"
+         ]
+        },
+        {
+         "id": "obj-off",
+         "description": "OFF, live load of obj; 8 s read",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC"
+         ],
+         "configs": {
+          "string-interning-converge": "no",
+          "string-interning-enabled": "no"
+         },
+         "populate_with": "HSET __field:key__ __field:name__ __field:value__",
+         "populate_dataset": "datasets/string-interning/obj.tsv",
+         "populate_clients": 16,
+         "command": "HGETALL o:__rand_int__",
+         "keyspacelen": 100000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "populate_memory_bytes": true,
+         "post_commands": [
+          "OBJECT ENCODING o:000000000000"
+         ]
+        },
+        {
+         "id": "obj-off-write",
+         "description": "OFF, 8 s overwrite of obj with its own rows",
+         "type": "write",
+         "command": "HSET __field:key__ __field:name__ __field:value__",
+         "dataset": "datasets/string-interning/obj.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "configs": {
+          "string-interning-ramp-speed": "10",
+          "string-interning-converge": "yes"
+         }
+        },
+        {
+         "id": "obj-converge",
+         "type": "read",
+         "description": "Turn ON over obj loaded OFF and read through the convergence deadline",
+         "configs": {
+          "string-interning-enabled": "yes"
+         },
+         "command": "HGETALL o:__rand_int__",
+         "keyspacelen": 100000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 38,
+         "window": [
+          3,
+          14
+         ],
+         "info_before_configs": [
+          "run_id",
+          "server_time_usec",
+          "used_memory_dataset",
+          "db0",
+          "intern_converge_step_max_us"
+         ],
+         "setup_commands": [
+          "CONFIG RESETSTAT"
+         ],
+         "post_commands": [
+          "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
+          "INFO all",
+          "INFO debug"
+         ]
+        }
+       ]
+      },
+      {
+       "group": 2,
+       "description": "Wide settings hashes: 100 field sets of 20-50 fields, up to 25% shared values, one value over 64 B on every fifth key",
+       "scenarios": [
+        {
+         "id": "wide",
+         "description": "ON, live load of wide; 8 s read",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC"
+         ],
+         "configs": {
+          "string-interning-converge": "no",
+          "string-interning-enabled": "yes"
+         },
+         "populate_with": "HSET __field:key__ __field:name__ __field:value__",
+         "populate_dataset": "datasets/string-interning/wide.tsv",
+         "populate_clients": 16,
+         "command": "HGETALL w:__rand_int__",
+         "keyspacelen": 50000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "populate_memory_bytes": true,
+         "post_commands": [
+          "OBJECT ENCODING w:000000000000",
+          "OBJECT ENCODING w:000000000002"
+         ]
+        },
+        {
+         "id": "wide-write",
+         "description": "ON, 8 s overwrite of wide with its own rows",
+         "type": "write",
+         "command": "HSET __field:key__ __field:name__ __field:value__",
+         "dataset": "datasets/string-interning/wide.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ]
+        },
+        {
+         "id": "wide-flip-off",
+         "type": "read",
+         "description": "turn OFF over the loaded wide data; 2 s read",
+         "configs": {
+          "string-interning-enabled": "no"
+         },
+         "command": "HGETALL w:__rand_int__",
+         "keyspacelen": 50000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 2,
+         "setup_commands": [
+          "CONFIG RESETSTAT"
+         ],
+         "post_commands": [
+          "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
+          "INFO all",
+          "INFO debug"
+         ],
+         "info_before_configs": [
+          "run_id",
+          "db0",
+          "intern_converge_step_max_us"
+         ]
+        },
+        {
+         "id": "wide-off",
+         "description": "OFF, live load of wide; 8 s read",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC"
+         ],
+         "configs": {
+          "string-interning-converge": "no",
+          "string-interning-enabled": "no"
+         },
+         "populate_with": "HSET __field:key__ __field:name__ __field:value__",
+         "populate_dataset": "datasets/string-interning/wide.tsv",
+         "populate_clients": 16,
+         "command": "HGETALL w:__rand_int__",
+         "keyspacelen": 50000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "populate_memory_bytes": true,
+         "post_commands": [
+          "OBJECT ENCODING w:000000000000",
+          "OBJECT ENCODING w:000000000002"
+         ]
+        },
+        {
+         "id": "wide-off-write",
+         "description": "OFF, 8 s overwrite of wide with its own rows",
+         "type": "write",
+         "command": "HSET __field:key__ __field:name__ __field:value__",
+         "dataset": "datasets/string-interning/wide.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "configs": {
+          "string-interning-ramp-speed": "10",
+          "string-interning-converge": "yes"
+         }
+        },
+        {
+         "id": "wide-converge",
+         "type": "read",
+         "description": "Turn ON over wide loaded OFF and read through the convergence deadline",
+         "configs": {
+          "string-interning-enabled": "yes"
+         },
+         "command": "HGETALL w:__rand_int__",
+         "keyspacelen": 50000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 20,
+         "window": [
+          3,
+          14
+         ],
+         "info_before_configs": [
+          "run_id",
+          "server_time_usec",
+          "used_memory_dataset",
+          "db0",
+          "intern_converge_step_max_us"
+         ],
+         "setup_commands": [
+          "CONFIG RESETSTAT"
+         ],
+         "post_commands": [
+          "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
+          "INFO all",
+          "INFO debug"
+         ]
+        }
+       ]
+      },
+      {
+       "group": 3,
+       "description": "Hashed-name feature store: 100 field sets of 20-50 fields, 4 B names and 1-16 B values",
+       "scenarios": [
+        {
+         "id": "feat",
+         "description": "ON, live load of feat; 8 s read",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC"
+         ],
+         "configs": {
+          "string-interning-converge": "no",
+          "string-interning-enabled": "yes"
+         },
+         "populate_with": "HSET __field:key__ __field:name__ __field:value__",
+         "populate_dataset": "datasets/string-interning/feat.tsv",
+         "populate_clients": 16,
+         "command": "HGETALL f:__rand_int__",
+         "keyspacelen": 50000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "populate_memory_bytes": true,
+         "post_commands": [
+          "OBJECT ENCODING f:000000000000"
+         ]
+        },
+        {
+         "id": "feat-write",
+         "description": "ON, 8 s overwrite of feat with its own rows",
+         "type": "write",
+         "command": "HSET __field:key__ __field:name__ __field:value__",
+         "dataset": "datasets/string-interning/feat.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ]
+        },
+        {
+         "id": "feat-flip-off",
+         "type": "read",
+         "description": "turn OFF over the loaded feat data; 2 s read",
+         "configs": {
+          "string-interning-enabled": "no"
+         },
+         "command": "HGETALL f:__rand_int__",
+         "keyspacelen": 50000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 2,
+         "setup_commands": [
+          "CONFIG RESETSTAT"
+         ],
+         "post_commands": [
+          "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
+          "INFO all",
+          "INFO debug"
+         ],
+         "info_before_configs": [
+          "run_id",
+          "db0",
+          "intern_converge_step_max_us"
+         ]
+        },
+        {
+         "id": "feat-off",
+         "description": "OFF, live load of feat; 8 s read",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC"
+         ],
+         "configs": {
+          "string-interning-converge": "no",
+          "string-interning-enabled": "no"
+         },
+         "populate_with": "HSET __field:key__ __field:name__ __field:value__",
+         "populate_dataset": "datasets/string-interning/feat.tsv",
+         "populate_clients": 16,
+         "command": "HGETALL f:__rand_int__",
+         "keyspacelen": 50000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "populate_memory_bytes": true,
+         "post_commands": [
+          "OBJECT ENCODING f:000000000000"
+         ]
+        },
+        {
+         "id": "feat-off-write",
+         "description": "OFF, 8 s overwrite of feat with its own rows",
+         "type": "write",
+         "command": "HSET __field:key__ __field:name__ __field:value__",
+         "dataset": "datasets/string-interning/feat.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "configs": {
+          "string-interning-ramp-speed": "10",
+          "string-interning-converge": "yes"
+         }
+        },
+        {
+         "id": "feat-converge",
+         "type": "read",
+         "description": "Turn ON over feat loaded OFF and read through the convergence deadline",
+         "configs": {
+          "string-interning-enabled": "yes"
+         },
+         "command": "HGETALL f:__rand_int__",
+         "keyspacelen": 50000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 20,
+         "window": [
+          3,
+          14
+         ],
+         "info_before_configs": [
+          "run_id",
+          "server_time_usec",
+          "used_memory_dataset",
+          "db0",
+          "intern_converge_step_max_us"
+         ],
+         "setup_commands": [
+          "CONFIG RESETSTAT"
+         ],
+         "post_commands": [
+          "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
+          "INFO all",
+          "INFO debug"
+         ]
+        }
+       ]
+      },
+      {
+       "group": 4,
+       "description": "Tag index: 100-10k members per set, 20-40 B IDs in two or more sets",
+       "scenarios": [
+        {
+         "id": "tag",
+         "description": "ON, live load of tag; 8 s read",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC"
+         ],
+         "configs": {
+          "string-interning-converge": "no",
+          "string-interning-enabled": "yes"
+         },
+         "populate_with": "SADD __field:key__ __field:member__",
+         "populate_dataset": "datasets/string-interning/tag.tsv",
+         "populate_clients": 16,
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/tag.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "populate_memory_bytes": true,
+         "post_commands": [
+          "OBJECT ENCODING t:000000000678",
+          "OBJECT ENCODING t:000000000020"
+         ]
+        },
+        {
+         "id": "tag-write",
+         "description": "ON, 8 s SADD of existing tag members",
+         "type": "write",
+         "command": "SADD __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/tag.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ]
+        },
+        {
+         "id": "tag-flip-off",
+         "type": "read",
+         "description": "turn OFF over the loaded tag data; 2 s read",
+         "configs": {
+          "string-interning-enabled": "no"
+         },
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/tag.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 2,
+         "setup_commands": [
+          "CONFIG RESETSTAT"
+         ],
+         "post_commands": [
+          "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
+          "INFO all",
+          "INFO debug"
+         ],
+         "info_before_configs": [
+          "run_id",
+          "db0",
+          "intern_converge_step_max_us"
+         ]
+        },
+        {
+         "id": "tag-off",
+         "description": "OFF, live load of tag; 8 s read",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC"
+         ],
+         "configs": {
+          "string-interning-converge": "no",
+          "string-interning-enabled": "no"
+         },
+         "populate_with": "SADD __field:key__ __field:member__",
+         "populate_dataset": "datasets/string-interning/tag.tsv",
+         "populate_clients": 16,
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/tag.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "populate_memory_bytes": true,
+         "post_commands": [
+          "OBJECT ENCODING t:000000000678",
+          "OBJECT ENCODING t:000000000020"
+         ]
+        },
+        {
+         "id": "tag-off-write",
+         "description": "OFF, 8 s SADD of existing tag members",
+         "type": "write",
+         "command": "SADD __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/tag.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "configs": {
+          "string-interning-ramp-speed": "10",
+          "string-interning-converge": "yes"
+         }
+        },
+        {
+         "id": "tag-converge",
+         "type": "read",
+         "description": "Turn ON over tag loaded OFF and read through the convergence deadline",
+         "configs": {
+          "string-interning-enabled": "yes"
+         },
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/tag.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 804,
+         "window": [
+          3,
+          14
+         ],
+         "info_before_configs": [
+          "run_id",
+          "server_time_usec",
+          "used_memory_dataset",
+          "db0",
+          "intern_converge_step_max_us"
+         ],
+         "setup_commands": [
+          "CONFIG RESETSTAT"
+         ],
+         "post_commands": [
+          "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
+          "INFO all",
+          "INFO debug"
+         ]
+        },
+        {
+         "id": "tag-ramp",
+         "type": "read",
+         "description": "Change the ramp speed from 10 to 50 while ON over the loaded tag sets",
+         "setup_commands": [
+          "CONFIG RESETSTAT"
+         ],
+         "configs": {
+          "string-interning-ramp-speed": "50"
+         },
+         "command": "PING",
+         "clients": 1,
+         "pipeline": 1,
+         "duration": 2,
+         "post_commands": [
+          "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
+          "INFO all",
+          "INFO debug"
+         ],
+         "info_before_configs": [
+          "run_id",
+          "db0",
+          "intern_converge_step_max_us"
+         ]
+        }
+       ]
+      },
+      {
+       "group": 5,
+       "description": "Follower graph: skewed sets averaging about 100 members, 8-19 digit IDs with Zipf popularity",
+       "scenarios": [
+        {
+         "id": "fol",
+         "description": "ON, live load of fol; 8 s read",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC"
+         ],
+         "configs": {
+          "string-interning-converge": "no",
+          "string-interning-enabled": "yes"
+         },
+         "populate_with": "SADD __field:key__ __field:member__",
+         "populate_dataset": "datasets/string-interning/fol.tsv",
+         "populate_clients": 16,
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/fol.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "populate_memory_bytes": true,
+         "post_commands": [
+          "OBJECT ENCODING g:000000000000",
+          "OBJECT ENCODING g:000000000017"
+         ]
+        },
+        {
+         "id": "fol-write",
+         "description": "ON, 8 s SADD of existing fol members",
+         "type": "write",
+         "command": "SADD __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/fol.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ]
+        },
+        {
+         "id": "fol-flip-off",
+         "type": "read",
+         "description": "turn OFF over the loaded fol data; 2 s read",
+         "configs": {
+          "string-interning-enabled": "no"
+         },
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/fol.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 2,
+         "setup_commands": [
+          "CONFIG RESETSTAT"
+         ],
+         "post_commands": [
+          "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
+          "INFO all",
+          "INFO debug"
+         ],
+         "info_before_configs": [
+          "run_id",
+          "db0",
+          "intern_converge_step_max_us"
+         ]
+        },
+        {
+         "id": "fol-off",
+         "description": "OFF, live load of fol; 8 s read",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC"
+         ],
+         "configs": {
+          "string-interning-converge": "no",
+          "string-interning-enabled": "no"
+         },
+         "populate_with": "SADD __field:key__ __field:member__",
+         "populate_dataset": "datasets/string-interning/fol.tsv",
+         "populate_clients": 16,
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/fol.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "populate_memory_bytes": true,
+         "post_commands": [
+          "OBJECT ENCODING g:000000000000",
+          "OBJECT ENCODING g:000000000017"
+         ]
+        },
+        {
+         "id": "fol-off-write",
+         "description": "OFF, 8 s SADD of existing fol members",
+         "type": "write",
+         "command": "SADD __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/fol.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "configs": {
+          "string-interning-ramp-speed": "10",
+          "string-interning-converge": "yes"
+         }
+        },
+        {
+         "id": "fol-converge",
+         "type": "read",
+         "description": "Turn ON over fol loaded OFF and read through the convergence deadline",
+         "configs": {
+          "string-interning-enabled": "yes"
+         },
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/fol.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 346,
+         "window": [
+          3,
+          14
+         ],
+         "info_before_configs": [
+          "run_id",
+          "server_time_usec",
+          "used_memory_dataset",
+          "db0",
+          "intern_converge_step_max_us"
+         ],
+         "setup_commands": [
+          "CONFIG RESETSTAT"
+         ],
+         "post_commands": [
+          "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
+          "INFO all",
+          "INFO debug"
+         ]
+        }
+       ]
+      },
+      {
+       "group": 6,
+       "description": "Per-user permissions: 5-50 members per set from a shared vocabulary plus 2% custom names",
+       "scenarios": [
+        {
+         "id": "perm",
+         "description": "ON, live load of perm; 8 s read",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC"
+         ],
+         "configs": {
+          "string-interning-converge": "no",
+          "string-interning-enabled": "yes"
+         },
+         "populate_with": "SADD __field:key__ __field:member__",
+         "populate_dataset": "datasets/string-interning/perm.tsv",
+         "populate_clients": 16,
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/perm.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "populate_memory_bytes": true,
+         "post_commands": [
+          "OBJECT ENCODING p:000000000000"
+         ]
+        },
+        {
+         "id": "perm-write",
+         "description": "ON, 8 s SADD of existing perm members",
+         "type": "write",
+         "command": "SADD __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/perm.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ]
+        },
+        {
+         "id": "perm-flip-off",
+         "type": "read",
+         "description": "turn OFF over the loaded perm data; 2 s read",
+         "configs": {
+          "string-interning-enabled": "no"
+         },
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/perm.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 2,
+         "setup_commands": [
+          "CONFIG RESETSTAT"
+         ],
+         "post_commands": [
+          "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
+          "INFO all",
+          "INFO debug"
+         ],
+         "info_before_configs": [
+          "run_id",
+          "db0",
+          "intern_converge_step_max_us"
+         ]
+        },
+        {
+         "id": "perm-off",
+         "description": "OFF, live load of perm; 8 s read",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC"
+         ],
+         "configs": {
+          "string-interning-converge": "no",
+          "string-interning-enabled": "no"
+         },
+         "populate_with": "SADD __field:key__ __field:member__",
+         "populate_dataset": "datasets/string-interning/perm.tsv",
+         "populate_clients": 16,
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/perm.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "populate_memory_bytes": true,
+         "post_commands": [
+          "OBJECT ENCODING p:000000000000"
+         ]
+        },
+        {
+         "id": "perm-off-write",
+         "description": "OFF, 8 s SADD of existing perm members",
+         "type": "write",
+         "command": "SADD __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/perm.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "configs": {
+          "string-interning-ramp-speed": "10",
+          "string-interning-converge": "yes"
+         }
+        },
+        {
+         "id": "perm-converge",
+         "type": "read",
+         "description": "Turn ON over perm loaded OFF and read through the convergence deadline",
+         "configs": {
+          "string-interning-enabled": "yes"
+         },
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/perm.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 497,
+         "window": [
+          3,
+          14
+         ],
+         "info_before_configs": [
+          "run_id",
+          "server_time_usec",
+          "used_memory_dataset",
+          "db0",
+          "intern_converge_step_max_us"
+         ],
+         "setup_commands": [
+          "CONFIG RESETSTAT"
+         ],
+         "post_commands": [
+          "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
+          "INFO all",
+          "INFO debug"
+         ]
+        }
+       ]
+      },
+      {
+       "group": 7,
+       "description": "Dedup or seen sets, the 0% control: 2 sets of 1M unique 40 B hex digests or 24 B IDs",
+       "scenarios": [
+        {
+         "id": "dedup",
+         "description": "ON, live load of dedup; 8 s read",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC"
+         ],
+         "configs": {
+          "string-interning-converge": "no",
+          "string-interning-enabled": "yes"
+         },
+         "populate_with": "SADD __field:key__ __field:member__",
+         "populate_dataset": "datasets/string-interning/dedup.tsv",
+         "populate_clients": 16,
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/dedup.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "populate_memory_bytes": true,
+         "post_commands": [
+          "OBJECT ENCODING d:000000000000"
+         ]
+        },
+        {
+         "id": "dedup-write",
+         "description": "ON, 8 s SADD of existing dedup members",
+         "type": "write",
+         "command": "SADD __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/dedup.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ]
+        },
+        {
+         "id": "dedup-off",
+         "description": "OFF, live load of dedup; 8 s read",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC"
+         ],
+         "configs": {
+          "string-interning-converge": "no",
+          "string-interning-enabled": "no"
+         },
+         "populate_with": "SADD __field:key__ __field:member__",
+         "populate_dataset": "datasets/string-interning/dedup.tsv",
+         "populate_clients": 16,
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/dedup.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "populate_memory_bytes": true,
+         "post_commands": [
+          "OBJECT ENCODING d:000000000000"
+         ]
+        },
+        {
+         "id": "dedup-off-write",
+         "description": "OFF, 8 s SADD of existing dedup members",
+         "type": "write",
+         "command": "SADD __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/dedup.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "group": 8,
+       "description": "Cache strings: 32 B-4 KB values around a 230 B median, 0% and 10% repeated",
+       "scenarios": [
+        {
+         "id": "cache0",
+         "description": "ON, live load of cache0, 0% repeated; 8 s read",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC"
+         ],
+         "configs": {
+          "string-interning-converge": "no",
+          "string-interning-enabled": "yes"
+         },
+         "populate_with": "SET __field:key__ __field:value__",
+         "populate_dataset": "datasets/string-interning/cache0.tsv",
+         "populate_clients": 16,
+         "command": "GET c:__rand_int__",
+         "keyspacelen": 200000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "populate_memory_bytes": true
+        },
+        {
+         "id": "cache0-write",
+         "description": "ON, 8 s overwrite of cache0 with its own rows",
+         "type": "write",
+         "command": "SET __field:key__ __field:value__",
+         "dataset": "datasets/string-interning/cache0.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ]
+        },
+        {
+         "id": "cache0-off",
+         "description": "OFF, live load of cache0, 0% repeated; 8 s read",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC"
+         ],
+         "configs": {
+          "string-interning-converge": "no",
+          "string-interning-enabled": "no"
+         },
+         "populate_with": "SET __field:key__ __field:value__",
+         "populate_dataset": "datasets/string-interning/cache0.tsv",
+         "populate_clients": 16,
+         "command": "GET c:__rand_int__",
+         "keyspacelen": 200000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "populate_memory_bytes": true
+        },
+        {
+         "id": "cache0-off-write",
+         "description": "OFF, 8 s overwrite of cache0 with its own rows",
+         "type": "write",
+         "command": "SET __field:key__ __field:value__",
+         "dataset": "datasets/string-interning/cache0.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ]
+        },
+        {
+         "id": "cache10",
+         "description": "ON, live load of cache10; 8 s read",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC"
+         ],
+         "configs": {
+          "string-interning-converge": "no",
+          "string-interning-enabled": "yes"
+         },
+         "populate_with": "SET __field:key__ __field:value__",
+         "populate_dataset": "datasets/string-interning/cache10.tsv",
+         "populate_clients": 16,
+         "command": "GET c:__rand_int__",
+         "keyspacelen": 200000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "populate_memory_bytes": true
+        },
+        {
+         "id": "cache10-write",
+         "description": "ON, 8 s overwrite of cache10 with its own rows",
+         "type": "write",
+         "command": "SET __field:key__ __field:value__",
+         "dataset": "datasets/string-interning/cache10.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ]
+        },
+        {
+         "id": "cache10-flip-off",
+         "type": "read",
+         "description": "turn OFF over the loaded cache10 data; 2 s read",
+         "configs": {
+          "string-interning-enabled": "no"
+         },
+         "command": "GET c:__rand_int__",
+         "keyspacelen": 200000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 2,
+         "setup_commands": [
+          "CONFIG RESETSTAT"
+         ],
+         "post_commands": [
+          "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
+          "INFO all",
+          "INFO debug"
+         ],
+         "info_before_configs": [
+          "run_id",
+          "db0",
+          "intern_converge_step_max_us"
+         ]
+        },
+        {
+         "id": "cache10-off",
+         "description": "OFF, live load of cache10; 8 s read",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC"
+         ],
+         "configs": {
+          "string-interning-converge": "no",
+          "string-interning-enabled": "no"
+         },
+         "populate_with": "SET __field:key__ __field:value__",
+         "populate_dataset": "datasets/string-interning/cache10.tsv",
+         "populate_clients": 16,
+         "command": "GET c:__rand_int__",
+         "keyspacelen": 200000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "populate_memory_bytes": true
+        },
+        {
+         "id": "cache10-off-write",
+         "description": "OFF, 8 s overwrite of cache10 with its own rows",
+         "type": "write",
+         "command": "SET __field:key__ __field:value__",
+         "dataset": "datasets/string-interning/cache10.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 8,
+         "window": [
+          3,
+          7
+         ],
+         "configs": {
+          "string-interning-ramp-speed": "10",
+          "string-interning-converge": "yes"
+         }
+        },
+        {
+         "id": "cache10-converge",
+         "type": "read",
+         "description": "Turn ON over cache10 loaded OFF and read through the convergence deadline",
+         "configs": {
+          "string-interning-enabled": "yes"
+         },
+         "command": "GET c:__rand_int__",
+         "keyspacelen": 200000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 74,
+         "window": [
+          3,
+          14
+         ],
+         "info_before_configs": [
+          "run_id",
+          "server_time_usec",
+          "used_memory_dataset",
+          "db0",
+          "intern_converge_step_max_us"
+         ],
+         "setup_commands": [
+          "CONFIG RESETSTAT"
+         ],
+         "post_commands": [
+          "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
+          "INFO all",
+          "INFO debug"
+         ]
+        }
+       ]
       }
-     },
-     "set": "requirements"
-    },
-    "port": 47980,
-    "cluster_mode": false,
-    "tls_mode": false,
-    "per_second_sampling": {
-     "sources": {
-      "valkey_info": {},
-      "process_cpu": {}
-     },
-     "cpu_range": "7"
-    },
-    "test_groups": [
-     {
-      "group": 1,
-      "description": "Fixed-schema objects: eight field names shared by every hash, unique 1-64 B values",
-      "scenarios": [
-       {
-        "id": "obj",
-        "description": "ON, live load of obj; 8 s read",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC"
-        ],
-        "configs": {
-         "string-interning-converge": "no",
-         "string-interning-enabled": "yes"
-        },
-        "populate_with": "HSET __field:key__ __field:name__ __field:value__",
-        "populate_dataset": "datasets/string-interning/obj.tsv",
-        "populate_clients": 16,
-        "command": "HGETALL o:__rand_int__",
-        "keyspacelen": 100000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "populate_memory_bytes": true,
-        "post_commands": [
-         "OBJECT ENCODING o:000000000000"
-        ]
-       },
-       {
-        "id": "obj-write",
-        "description": "ON, 8 s overwrite of obj with its own rows",
-        "type": "write",
-        "command": "HSET __field:key__ __field:name__ __field:value__",
-        "dataset": "datasets/string-interning/obj.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ]
-       },
-       {
-        "id": "obj-flip-off",
-        "type": "read",
-        "description": "turn OFF over the loaded obj data; 2 s read",
-        "configs": {
-         "string-interning-enabled": "no"
-        },
-        "command": "HGETALL o:__rand_int__",
-        "keyspacelen": 100000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 2,
-        "setup_commands": [
-         "CONFIG RESETSTAT"
-        ],
-        "post_commands": [
-         "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
-         "INFO all",
-         "INFO debug"
-        ],
-        "info_before_configs": [
-         "run_id",
-         "db0",
-         "intern_converge_step_max_us"
-        ]
-       },
-       {
-        "id": "obj-off",
-        "description": "OFF, live load of obj; 8 s read",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC"
-        ],
-        "configs": {
-         "string-interning-converge": "no",
-         "string-interning-enabled": "no"
-        },
-        "populate_with": "HSET __field:key__ __field:name__ __field:value__",
-        "populate_dataset": "datasets/string-interning/obj.tsv",
-        "populate_clients": 16,
-        "command": "HGETALL o:__rand_int__",
-        "keyspacelen": 100000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "populate_memory_bytes": true,
-        "post_commands": [
-         "OBJECT ENCODING o:000000000000"
-        ]
-       },
-       {
-        "id": "obj-off-write",
-        "description": "OFF, 8 s overwrite of obj with its own rows",
-        "type": "write",
-        "command": "HSET __field:key__ __field:name__ __field:value__",
-        "dataset": "datasets/string-interning/obj.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "configs": {
-         "string-interning-ramp-speed": "10",
-         "string-interning-converge": "yes"
-        }
-       },
-       {
-        "id": "obj-converge",
-        "type": "read",
-        "description": "Turn ON over obj loaded OFF and read through the convergence deadline",
-        "configs": {
-         "string-interning-enabled": "yes"
-        },
-        "command": "HGETALL o:__rand_int__",
-        "keyspacelen": 100000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 38,
-        "window": [
-         3,
-         14
-        ],
-        "info_before_configs": [
-         "run_id",
-         "server_time_usec",
-         "used_memory_dataset",
-         "db0",
-         "intern_converge_step_max_us"
-        ],
-        "setup_commands": [
-         "CONFIG RESETSTAT"
-        ],
-        "post_commands": [
-         "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
-         "INFO all",
-         "INFO debug"
-        ]
-       }
-      ]
-     },
-     {
-      "group": 2,
-      "description": "Wide settings hashes: 100 field sets of 20-50 fields, up to 25% shared values, one value over 64 B on every fifth key",
-      "scenarios": [
-       {
-        "id": "wide",
-        "description": "ON, live load of wide; 8 s read",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC"
-        ],
-        "configs": {
-         "string-interning-converge": "no",
-         "string-interning-enabled": "yes"
-        },
-        "populate_with": "HSET __field:key__ __field:name__ __field:value__",
-        "populate_dataset": "datasets/string-interning/wide.tsv",
-        "populate_clients": 16,
-        "command": "HGETALL w:__rand_int__",
-        "keyspacelen": 50000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "populate_memory_bytes": true,
-        "post_commands": [
-         "OBJECT ENCODING w:000000000000",
-         "OBJECT ENCODING w:000000000002"
-        ]
-       },
-       {
-        "id": "wide-write",
-        "description": "ON, 8 s overwrite of wide with its own rows",
-        "type": "write",
-        "command": "HSET __field:key__ __field:name__ __field:value__",
-        "dataset": "datasets/string-interning/wide.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ]
-       },
-       {
-        "id": "wide-flip-off",
-        "type": "read",
-        "description": "turn OFF over the loaded wide data; 2 s read",
-        "configs": {
-         "string-interning-enabled": "no"
-        },
-        "command": "HGETALL w:__rand_int__",
-        "keyspacelen": 50000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 2,
-        "setup_commands": [
-         "CONFIG RESETSTAT"
-        ],
-        "post_commands": [
-         "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
-         "INFO all",
-         "INFO debug"
-        ],
-        "info_before_configs": [
-         "run_id",
-         "db0",
-         "intern_converge_step_max_us"
-        ]
-       },
-       {
-        "id": "wide-off",
-        "description": "OFF, live load of wide; 8 s read",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC"
-        ],
-        "configs": {
-         "string-interning-converge": "no",
-         "string-interning-enabled": "no"
-        },
-        "populate_with": "HSET __field:key__ __field:name__ __field:value__",
-        "populate_dataset": "datasets/string-interning/wide.tsv",
-        "populate_clients": 16,
-        "command": "HGETALL w:__rand_int__",
-        "keyspacelen": 50000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "populate_memory_bytes": true,
-        "post_commands": [
-         "OBJECT ENCODING w:000000000000",
-         "OBJECT ENCODING w:000000000002"
-        ]
-       },
-       {
-        "id": "wide-off-write",
-        "description": "OFF, 8 s overwrite of wide with its own rows",
-        "type": "write",
-        "command": "HSET __field:key__ __field:name__ __field:value__",
-        "dataset": "datasets/string-interning/wide.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "configs": {
-         "string-interning-ramp-speed": "10",
-         "string-interning-converge": "yes"
-        }
-       },
-       {
-        "id": "wide-converge",
-        "type": "read",
-        "description": "Turn ON over wide loaded OFF and read through the convergence deadline",
-        "configs": {
-         "string-interning-enabled": "yes"
-        },
-        "command": "HGETALL w:__rand_int__",
-        "keyspacelen": 50000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 20,
-        "window": [
-         3,
-         14
-        ],
-        "info_before_configs": [
-         "run_id",
-         "server_time_usec",
-         "used_memory_dataset",
-         "db0",
-         "intern_converge_step_max_us"
-        ],
-        "setup_commands": [
-         "CONFIG RESETSTAT"
-        ],
-        "post_commands": [
-         "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
-         "INFO all",
-         "INFO debug"
-        ]
-       }
-      ]
-     },
-     {
-      "group": 3,
-      "description": "Hashed-name feature store: 100 field sets of 20-50 fields, 4 B names and 1-16 B values",
-      "scenarios": [
-       {
-        "id": "feat",
-        "description": "ON, live load of feat; 8 s read",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC"
-        ],
-        "configs": {
-         "string-interning-converge": "no",
-         "string-interning-enabled": "yes"
-        },
-        "populate_with": "HSET __field:key__ __field:name__ __field:value__",
-        "populate_dataset": "datasets/string-interning/feat.tsv",
-        "populate_clients": 16,
-        "command": "HGETALL f:__rand_int__",
-        "keyspacelen": 50000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "populate_memory_bytes": true,
-        "post_commands": [
-         "OBJECT ENCODING f:000000000000"
-        ]
-       },
-       {
-        "id": "feat-write",
-        "description": "ON, 8 s overwrite of feat with its own rows",
-        "type": "write",
-        "command": "HSET __field:key__ __field:name__ __field:value__",
-        "dataset": "datasets/string-interning/feat.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ]
-       },
-       {
-        "id": "feat-flip-off",
-        "type": "read",
-        "description": "turn OFF over the loaded feat data; 2 s read",
-        "configs": {
-         "string-interning-enabled": "no"
-        },
-        "command": "HGETALL f:__rand_int__",
-        "keyspacelen": 50000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 2,
-        "setup_commands": [
-         "CONFIG RESETSTAT"
-        ],
-        "post_commands": [
-         "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
-         "INFO all",
-         "INFO debug"
-        ],
-        "info_before_configs": [
-         "run_id",
-         "db0",
-         "intern_converge_step_max_us"
-        ]
-       },
-       {
-        "id": "feat-off",
-        "description": "OFF, live load of feat; 8 s read",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC"
-        ],
-        "configs": {
-         "string-interning-converge": "no",
-         "string-interning-enabled": "no"
-        },
-        "populate_with": "HSET __field:key__ __field:name__ __field:value__",
-        "populate_dataset": "datasets/string-interning/feat.tsv",
-        "populate_clients": 16,
-        "command": "HGETALL f:__rand_int__",
-        "keyspacelen": 50000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "populate_memory_bytes": true,
-        "post_commands": [
-         "OBJECT ENCODING f:000000000000"
-        ]
-       },
-       {
-        "id": "feat-off-write",
-        "description": "OFF, 8 s overwrite of feat with its own rows",
-        "type": "write",
-        "command": "HSET __field:key__ __field:name__ __field:value__",
-        "dataset": "datasets/string-interning/feat.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "configs": {
-         "string-interning-ramp-speed": "10",
-         "string-interning-converge": "yes"
-        }
-       },
-       {
-        "id": "feat-converge",
-        "type": "read",
-        "description": "Turn ON over feat loaded OFF and read through the convergence deadline",
-        "configs": {
-         "string-interning-enabled": "yes"
-        },
-        "command": "HGETALL f:__rand_int__",
-        "keyspacelen": 50000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 20,
-        "window": [
-         3,
-         14
-        ],
-        "info_before_configs": [
-         "run_id",
-         "server_time_usec",
-         "used_memory_dataset",
-         "db0",
-         "intern_converge_step_max_us"
-        ],
-        "setup_commands": [
-         "CONFIG RESETSTAT"
-        ],
-        "post_commands": [
-         "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
-         "INFO all",
-         "INFO debug"
-        ]
-       }
-      ]
-     },
-     {
-      "group": 4,
-      "description": "Tag index: 100-10k members per set, 20-40 B IDs in two or more sets",
-      "scenarios": [
-       {
-        "id": "tag",
-        "description": "ON, live load of tag; 8 s read",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC"
-        ],
-        "configs": {
-         "string-interning-converge": "no",
-         "string-interning-enabled": "yes"
-        },
-        "populate_with": "SADD __field:key__ __field:member__",
-        "populate_dataset": "datasets/string-interning/tag.tsv",
-        "populate_clients": 16,
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/tag.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "populate_memory_bytes": true,
-        "post_commands": [
-         "OBJECT ENCODING t:000000000678",
-         "OBJECT ENCODING t:000000000020"
-        ]
-       },
-       {
-        "id": "tag-write",
-        "description": "ON, 8 s SADD of existing tag members",
-        "type": "write",
-        "command": "SADD __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/tag.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ]
-       },
-       {
-        "id": "tag-flip-off",
-        "type": "read",
-        "description": "turn OFF over the loaded tag data; 2 s read",
-        "configs": {
-         "string-interning-enabled": "no"
-        },
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/tag.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 2,
-        "setup_commands": [
-         "CONFIG RESETSTAT"
-        ],
-        "post_commands": [
-         "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
-         "INFO all",
-         "INFO debug"
-        ],
-        "info_before_configs": [
-         "run_id",
-         "db0",
-         "intern_converge_step_max_us"
-        ]
-       },
-       {
-        "id": "tag-off",
-        "description": "OFF, live load of tag; 8 s read",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC"
-        ],
-        "configs": {
-         "string-interning-converge": "no",
-         "string-interning-enabled": "no"
-        },
-        "populate_with": "SADD __field:key__ __field:member__",
-        "populate_dataset": "datasets/string-interning/tag.tsv",
-        "populate_clients": 16,
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/tag.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "populate_memory_bytes": true,
-        "post_commands": [
-         "OBJECT ENCODING t:000000000678",
-         "OBJECT ENCODING t:000000000020"
-        ]
-       },
-       {
-        "id": "tag-off-write",
-        "description": "OFF, 8 s SADD of existing tag members",
-        "type": "write",
-        "command": "SADD __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/tag.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "configs": {
-         "string-interning-ramp-speed": "10",
-         "string-interning-converge": "yes"
-        }
-       },
-       {
-        "id": "tag-converge",
-        "type": "read",
-        "description": "Turn ON over tag loaded OFF and read through the convergence deadline",
-        "configs": {
-         "string-interning-enabled": "yes"
-        },
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/tag.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 804,
-        "window": [
-         3,
-         14
-        ],
-        "info_before_configs": [
-         "run_id",
-         "server_time_usec",
-         "used_memory_dataset",
-         "db0",
-         "intern_converge_step_max_us"
-        ],
-        "setup_commands": [
-         "CONFIG RESETSTAT"
-        ],
-        "post_commands": [
-         "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
-         "INFO all",
-         "INFO debug"
-        ]
-       },
-       {
-        "id": "tag-ramp",
-        "type": "read",
-        "description": "Change the ramp speed from 10 to 50 while ON over the loaded tag sets",
-        "setup_commands": [
-         "CONFIG RESETSTAT"
-        ],
-        "configs": {
-         "string-interning-ramp-speed": "50"
-        },
-        "command": "PING",
-        "clients": 1,
-        "pipeline": 1,
-        "duration": 2,
-        "post_commands": [
-         "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
-         "INFO all",
-         "INFO debug"
-        ],
-        "info_before_configs": [
-         "run_id",
-         "db0",
-         "intern_converge_step_max_us"
-        ]
-       }
-      ]
-     },
-     {
-      "group": 5,
-      "description": "Follower graph: skewed sets averaging about 100 members, 8-19 digit IDs with Zipf popularity",
-      "scenarios": [
-       {
-        "id": "fol",
-        "description": "ON, live load of fol; 8 s read",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC"
-        ],
-        "configs": {
-         "string-interning-converge": "no",
-         "string-interning-enabled": "yes"
-        },
-        "populate_with": "SADD __field:key__ __field:member__",
-        "populate_dataset": "datasets/string-interning/fol.tsv",
-        "populate_clients": 16,
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/fol.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "populate_memory_bytes": true,
-        "post_commands": [
-         "OBJECT ENCODING g:000000000000",
-         "OBJECT ENCODING g:000000000017"
-        ]
-       },
-       {
-        "id": "fol-write",
-        "description": "ON, 8 s SADD of existing fol members",
-        "type": "write",
-        "command": "SADD __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/fol.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ]
-       },
-       {
-        "id": "fol-flip-off",
-        "type": "read",
-        "description": "turn OFF over the loaded fol data; 2 s read",
-        "configs": {
-         "string-interning-enabled": "no"
-        },
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/fol.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 2,
-        "setup_commands": [
-         "CONFIG RESETSTAT"
-        ],
-        "post_commands": [
-         "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
-         "INFO all",
-         "INFO debug"
-        ],
-        "info_before_configs": [
-         "run_id",
-         "db0",
-         "intern_converge_step_max_us"
-        ]
-       },
-       {
-        "id": "fol-off",
-        "description": "OFF, live load of fol; 8 s read",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC"
-        ],
-        "configs": {
-         "string-interning-converge": "no",
-         "string-interning-enabled": "no"
-        },
-        "populate_with": "SADD __field:key__ __field:member__",
-        "populate_dataset": "datasets/string-interning/fol.tsv",
-        "populate_clients": 16,
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/fol.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "populate_memory_bytes": true,
-        "post_commands": [
-         "OBJECT ENCODING g:000000000000",
-         "OBJECT ENCODING g:000000000017"
-        ]
-       },
-       {
-        "id": "fol-off-write",
-        "description": "OFF, 8 s SADD of existing fol members",
-        "type": "write",
-        "command": "SADD __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/fol.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "configs": {
-         "string-interning-ramp-speed": "10",
-         "string-interning-converge": "yes"
-        }
-       },
-       {
-        "id": "fol-converge",
-        "type": "read",
-        "description": "Turn ON over fol loaded OFF and read through the convergence deadline",
-        "configs": {
-         "string-interning-enabled": "yes"
-        },
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/fol.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 346,
-        "window": [
-         3,
-         14
-        ],
-        "info_before_configs": [
-         "run_id",
-         "server_time_usec",
-         "used_memory_dataset",
-         "db0",
-         "intern_converge_step_max_us"
-        ],
-        "setup_commands": [
-         "CONFIG RESETSTAT"
-        ],
-        "post_commands": [
-         "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
-         "INFO all",
-         "INFO debug"
-        ]
-       }
-      ]
-     },
-     {
-      "group": 6,
-      "description": "Per-user permissions: 5-50 members per set from a shared vocabulary plus 2% custom names",
-      "scenarios": [
-       {
-        "id": "perm",
-        "description": "ON, live load of perm; 8 s read",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC"
-        ],
-        "configs": {
-         "string-interning-converge": "no",
-         "string-interning-enabled": "yes"
-        },
-        "populate_with": "SADD __field:key__ __field:member__",
-        "populate_dataset": "datasets/string-interning/perm.tsv",
-        "populate_clients": 16,
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/perm.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "populate_memory_bytes": true,
-        "post_commands": [
-         "OBJECT ENCODING p:000000000000"
-        ]
-       },
-       {
-        "id": "perm-write",
-        "description": "ON, 8 s SADD of existing perm members",
-        "type": "write",
-        "command": "SADD __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/perm.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ]
-       },
-       {
-        "id": "perm-flip-off",
-        "type": "read",
-        "description": "turn OFF over the loaded perm data; 2 s read",
-        "configs": {
-         "string-interning-enabled": "no"
-        },
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/perm.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 2,
-        "setup_commands": [
-         "CONFIG RESETSTAT"
-        ],
-        "post_commands": [
-         "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
-         "INFO all",
-         "INFO debug"
-        ],
-        "info_before_configs": [
-         "run_id",
-         "db0",
-         "intern_converge_step_max_us"
-        ]
-       },
-       {
-        "id": "perm-off",
-        "description": "OFF, live load of perm; 8 s read",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC"
-        ],
-        "configs": {
-         "string-interning-converge": "no",
-         "string-interning-enabled": "no"
-        },
-        "populate_with": "SADD __field:key__ __field:member__",
-        "populate_dataset": "datasets/string-interning/perm.tsv",
-        "populate_clients": 16,
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/perm.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "populate_memory_bytes": true,
-        "post_commands": [
-         "OBJECT ENCODING p:000000000000"
-        ]
-       },
-       {
-        "id": "perm-off-write",
-        "description": "OFF, 8 s SADD of existing perm members",
-        "type": "write",
-        "command": "SADD __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/perm.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "configs": {
-         "string-interning-ramp-speed": "10",
-         "string-interning-converge": "yes"
-        }
-       },
-       {
-        "id": "perm-converge",
-        "type": "read",
-        "description": "Turn ON over perm loaded OFF and read through the convergence deadline",
-        "configs": {
-         "string-interning-enabled": "yes"
-        },
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/perm.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 497,
-        "window": [
-         3,
-         14
-        ],
-        "info_before_configs": [
-         "run_id",
-         "server_time_usec",
-         "used_memory_dataset",
-         "db0",
-         "intern_converge_step_max_us"
-        ],
-        "setup_commands": [
-         "CONFIG RESETSTAT"
-        ],
-        "post_commands": [
-         "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
-         "INFO all",
-         "INFO debug"
-        ]
-       }
-      ]
-     },
-     {
-      "group": 7,
-      "description": "Dedup or seen sets, the 0% control: 2 sets of 1M unique 40 B hex digests or 24 B IDs",
-      "scenarios": [
-       {
-        "id": "dedup",
-        "description": "ON, live load of dedup; 8 s read",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC"
-        ],
-        "configs": {
-         "string-interning-converge": "no",
-         "string-interning-enabled": "yes"
-        },
-        "populate_with": "SADD __field:key__ __field:member__",
-        "populate_dataset": "datasets/string-interning/dedup.tsv",
-        "populate_clients": 16,
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/dedup.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "populate_memory_bytes": true,
-        "post_commands": [
-         "OBJECT ENCODING d:000000000000"
-        ]
-       },
-       {
-        "id": "dedup-write",
-        "description": "ON, 8 s SADD of existing dedup members",
-        "type": "write",
-        "command": "SADD __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/dedup.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ]
-       },
-       {
-        "id": "dedup-off",
-        "description": "OFF, live load of dedup; 8 s read",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC"
-        ],
-        "configs": {
-         "string-interning-converge": "no",
-         "string-interning-enabled": "no"
-        },
-        "populate_with": "SADD __field:key__ __field:member__",
-        "populate_dataset": "datasets/string-interning/dedup.tsv",
-        "populate_clients": 16,
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/dedup.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "populate_memory_bytes": true,
-        "post_commands": [
-         "OBJECT ENCODING d:000000000000"
-        ]
-       },
-       {
-        "id": "dedup-off-write",
-        "description": "OFF, 8 s SADD of existing dedup members",
-        "type": "write",
-        "command": "SADD __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/dedup.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ]
-       }
-      ]
-     },
-     {
-      "group": 8,
-      "description": "Cache strings: 32 B-4 KB values around a 230 B median, 0% and 10% repeated",
-      "scenarios": [
-       {
-        "id": "cache0",
-        "description": "ON, live load of cache0, 0% repeated; 8 s read",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC"
-        ],
-        "configs": {
-         "string-interning-converge": "no",
-         "string-interning-enabled": "yes"
-        },
-        "populate_with": "SET __field:key__ __field:value__",
-        "populate_dataset": "datasets/string-interning/cache0.tsv",
-        "populate_clients": 16,
-        "command": "GET c:__rand_int__",
-        "keyspacelen": 200000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "populate_memory_bytes": true
-       },
-       {
-        "id": "cache0-write",
-        "description": "ON, 8 s overwrite of cache0 with its own rows",
-        "type": "write",
-        "command": "SET __field:key__ __field:value__",
-        "dataset": "datasets/string-interning/cache0.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ]
-       },
-       {
-        "id": "cache0-off",
-        "description": "OFF, live load of cache0, 0% repeated; 8 s read",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC"
-        ],
-        "configs": {
-         "string-interning-converge": "no",
-         "string-interning-enabled": "no"
-        },
-        "populate_with": "SET __field:key__ __field:value__",
-        "populate_dataset": "datasets/string-interning/cache0.tsv",
-        "populate_clients": 16,
-        "command": "GET c:__rand_int__",
-        "keyspacelen": 200000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "populate_memory_bytes": true
-       },
-       {
-        "id": "cache0-off-write",
-        "description": "OFF, 8 s overwrite of cache0 with its own rows",
-        "type": "write",
-        "command": "SET __field:key__ __field:value__",
-        "dataset": "datasets/string-interning/cache0.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ]
-       },
-       {
-        "id": "cache10",
-        "description": "ON, live load of cache10; 8 s read",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC"
-        ],
-        "configs": {
-         "string-interning-converge": "no",
-         "string-interning-enabled": "yes"
-        },
-        "populate_with": "SET __field:key__ __field:value__",
-        "populate_dataset": "datasets/string-interning/cache10.tsv",
-        "populate_clients": 16,
-        "command": "GET c:__rand_int__",
-        "keyspacelen": 200000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "populate_memory_bytes": true
-       },
-       {
-        "id": "cache10-write",
-        "description": "ON, 8 s overwrite of cache10 with its own rows",
-        "type": "write",
-        "command": "SET __field:key__ __field:value__",
-        "dataset": "datasets/string-interning/cache10.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ]
-       },
-       {
-        "id": "cache10-flip-off",
-        "type": "read",
-        "description": "turn OFF over the loaded cache10 data; 2 s read",
-        "configs": {
-         "string-interning-enabled": "no"
-        },
-        "command": "GET c:__rand_int__",
-        "keyspacelen": 200000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 2,
-        "setup_commands": [
-         "CONFIG RESETSTAT"
-        ],
-        "post_commands": [
-         "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
-         "INFO all",
-         "INFO debug"
-        ],
-        "info_before_configs": [
-         "run_id",
-         "db0",
-         "intern_converge_step_max_us"
-        ]
-       },
-       {
-        "id": "cache10-off",
-        "description": "OFF, live load of cache10; 8 s read",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC"
-        ],
-        "configs": {
-         "string-interning-converge": "no",
-         "string-interning-enabled": "no"
-        },
-        "populate_with": "SET __field:key__ __field:value__",
-        "populate_dataset": "datasets/string-interning/cache10.tsv",
-        "populate_clients": 16,
-        "command": "GET c:__rand_int__",
-        "keyspacelen": 200000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "populate_memory_bytes": true
-       },
-       {
-        "id": "cache10-off-write",
-        "description": "OFF, 8 s overwrite of cache10 with its own rows",
-        "type": "write",
-        "command": "SET __field:key__ __field:value__",
-        "dataset": "datasets/string-interning/cache10.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 8,
-        "window": [
-         3,
-         7
-        ],
-        "configs": {
-         "string-interning-ramp-speed": "10",
-         "string-interning-converge": "yes"
-        }
-       },
-       {
-        "id": "cache10-converge",
-        "type": "read",
-        "description": "Turn ON over cache10 loaded OFF and read through the convergence deadline",
-        "configs": {
-         "string-interning-enabled": "yes"
-        },
-        "command": "GET c:__rand_int__",
-        "keyspacelen": 200000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 74,
-        "window": [
-         3,
-         14
-        ],
-        "info_before_configs": [
-         "run_id",
-         "server_time_usec",
-         "used_memory_dataset",
-         "db0",
-         "intern_converge_step_max_us"
-        ],
-        "setup_commands": [
-         "CONFIG RESETSTAT"
-        ],
-        "post_commands": [
-         "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
-         "INFO all",
-         "INFO debug"
-        ]
-       }
-      ]
-     }
-    ],
-    "io-threads": 4,
-    "server_cpu_range": "12-15",
-    "client_cpu_range": "28-31",
-    "benchmark-threads": 4,
-    "key_names": {
-     "prefixes": [
-      "c:",
-      "d:",
-      "f:",
-      "g:",
-      "o:",
-      "p:",
-      "t:",
-      "w:"
      ],
-     "index_digits": 12
+     "io-threads": 4,
+     "server_cpu_range": "12-15",
+     "client_cpu_range": "28-31",
+     "benchmark-threads": 4,
+     "key_names": {
+      "prefixes": [
+       "c:",
+       "d:",
+       "f:",
+       "g:",
+       "o:",
+       "p:",
+       "t:",
+       "w:"
+      ],
+      "index_digits": 12
+     }
     }
    }
   },
   "fingerprint": {
-   "hash": "4770caf1ecf75b9ad45366ac5a1060bc136321e7c6d497d09e869ebc70696076",
+   "hash": "5aa25bf18f03affb726c528750cae5cc9130664e0a937000ae128b4afffe59a2",
    "build": {
     "settings": {
      "malloc": "jemalloc-5.3.0",
@@ -1510,6 +1516,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 50000,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 604837.0,
@@ -1724,6 +1733,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1584090.0,
@@ -1928,6 +1940,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 50000,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 604788.0,
@@ -2122,6 +2137,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 50000,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 586951.0,
@@ -2336,6 +2354,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1435620.0,
@@ -2540,6 +2561,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 50000,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 595800.0,
@@ -2744,6 +2768,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1602920.0,
@@ -2981,6 +3008,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1627850.0,
@@ -3207,6 +3237,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1593940.0,
@@ -3422,6 +3455,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2275950.0,
@@ -3659,6 +3695,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2100450.0,
@@ -3885,6 +3924,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1303830.0,
@@ -4111,6 +4153,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 1,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 81075.9,
@@ -4242,6 +4287,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1764420.0,
@@ -4446,6 +4494,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1789010.0,
@@ -4650,6 +4701,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2429760.0,
@@ -4854,6 +4908,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2171480.0,
@@ -4992,6 +5049,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 200000,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2409600.0,
@@ -5229,6 +5289,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1527020.0,
@@ -5455,6 +5518,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 200000,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2423460.0,
@@ -5600,6 +5666,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1995340.0,
@@ -5738,6 +5807,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 200000,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2448270.0,
@@ -5975,6 +6047,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1500330.0,
@@ -6201,6 +6276,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 200000,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2446350.0,
@@ -6332,6 +6410,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 200000,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2430200.0,
@@ -6477,6 +6558,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1993700.0,
@@ -6615,6 +6699,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 200000,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2445120.0,
@@ -6753,6 +6840,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 100000,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1635430.0,
@@ -6967,6 +7057,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2317250.0,
@@ -7171,6 +7264,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 100000,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1661600.0,
@@ -7365,6 +7461,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 100000,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1356580.0,
@@ -7579,6 +7678,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2158340.0,
@@ -7783,6 +7885,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 100000,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1628320.0,
@@ -7987,6 +8092,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 50000,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 612870.0,
@@ -8224,6 +8332,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1732760.0,
@@ -8450,6 +8561,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 50000,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 607408.0,
@@ -8665,6 +8779,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 50000,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 595846.0,
@@ -8902,6 +9019,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1416950.0,
@@ -9128,6 +9248,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 50000,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 608218.0,
@@ -9354,6 +9477,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2290010.0,
@@ -9568,6 +9694,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2205250.0,
@@ -9772,6 +9901,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2295850.0,
@@ -9966,6 +10098,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2328000.0,
@@ -10180,6 +10315,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2409380.0,
@@ -10384,6 +10522,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2244640.0,
@@ -10588,6 +10729,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2232340.0,
@@ -10825,6 +10969,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2329340.0,
@@ -11051,6 +11198,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2343660.0,
@@ -11266,6 +11416,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2001250.0,
@@ -11503,6 +11656,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1997540.0,
@@ -11729,6 +11885,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "dcd6b5f2bb59",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 2382650.0,

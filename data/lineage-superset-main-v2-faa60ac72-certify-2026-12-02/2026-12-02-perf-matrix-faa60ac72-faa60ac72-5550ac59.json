@@ -3,6 +3,8 @@
  "run": {
   "id": "2026-12-02-perf-matrix-faa60ac72-faa60ac72-5550ac59",
   "data_set": "lineage-superset-main-v2-faa60ac72-certify-2026-12-02",
+  "scenario": "perf matrix",
+  "session": "2026-12-02T21:16:48.506603+00:00",
   "started": "2026-12-02T21:16:48.506603+00:00",
   "finished": "2026-12-02T21:24:49.902883+00:00",
   "build": {
@@ -15,12 +17,16 @@
   },
   "harness": {
    "repo": "valkey-io/valkey-perf-benchmark",
-   "sha": null,
-   "config": "scenarios/command-throughput",
-   "config_inline": null
+   "sha": null
+  },
+  "configs": {
+   "a8aa6b97023a": {
+    "path": "scenarios/command-throughput",
+    "inline": null
+   }
   },
   "fingerprint": {
-   "hash": "5550ac59966c6839642d576e1790b163b29c2c92b6138f28dd76b2770a3282a8",
+   "hash": "15d7a3440eaffb64bf45a0c1504e3042e05435cbbf3d2388fbab70616d80be6a",
    "build": {
     "settings": {
      "malloc": "jemalloc-5.3.0",
@@ -111,7 +117,11 @@
    "cores": 77
   },
   "reproduce": "git clone https://github.com/valkey-io/valkey-perf-benchmark vpb && cd vpb && git checkout <harness commit> && git clone https://github.com/valkey-io/valkey ../valkey && git -C ../valkey checkout faa60ac72d1cf2a4315242284884e5674059a5ef && make -C ../valkey -j && python matrix_runner.py --scenario command-throughput --config t1-r80w20-p1-iot64,t1-r80w20-p16-iot64,t1-r50w50-p64-iot64 --build faa60ac72=faa60ac72d1cf2a4315242284884e5674059a5ef:../valkey/src/valkey-server --results-dir results --server-host <ssh target> --server-bind <server-ip> --target-ip <server-ip> --generator-hosts <ssh targets>",
-  "key_names": null
+  "key_names": null,
+  "order": {
+   "scheme": "aba",
+   "rounds": 3
+  }
  },
  "cells": [
   {
@@ -128,6 +138,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 9600,
+   "keyspace": null,
+   "config": "a8aa6b97023a",
+   "server_config": {},
    "metrics": {
     "server_ops": {
      "median": 2812930.0,
@@ -221,10 +234,10 @@
     }
    },
    "missing": null,
-   "runs": [
+   "reps": [
     {
      "rep": 1,
-     "pair": "r1",
+     "pair": "t1-get-p1-iot64.0",
      "t": "2026-12-02T21:23:21.200480+00:00",
      "ok": true,
      "server_ops": 2761580.0,
@@ -245,7 +258,7 @@
     },
     {
      "rep": 2,
-     "pair": "r2",
+     "pair": "t1-get-p1-iot64.1",
      "t": "2026-12-02T21:23:58.941112+00:00",
      "ok": true,
      "server_ops": 2815770.0,
@@ -266,7 +279,7 @@
     },
     {
      "rep": 3,
-     "pair": "r3",
+     "pair": "t1-get-p1-iot64.2",
      "t": "2026-12-02T21:24:36.701891+00:00",
      "ok": true,
      "server_ops": 2812930.0,
@@ -301,6 +314,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 2400,
+   "keyspace": null,
+   "config": "a8aa6b97023a",
+   "server_config": {},
    "metrics": {
     "server_ops": {
      "median": 30602300.0,
@@ -394,10 +410,10 @@
     }
    },
    "missing": null,
-   "runs": [
+   "reps": [
     {
      "rep": 1,
-     "pair": "r1",
+     "pair": "t1-r50w50-p16-iot64.0",
      "t": "2026-12-02T21:20:55.736388+00:00",
      "ok": true,
      "server_ops": 30468000.0,
@@ -418,7 +434,7 @@
     },
     {
      "rep": 2,
-     "pair": "r2",
+     "pair": "t1-r50w50-p16-iot64.1",
      "t": "2026-12-02T21:21:32.790774+00:00",
      "ok": true,
      "server_ops": 30645200.0,
@@ -439,7 +455,7 @@
     },
     {
      "rep": 3,
-     "pair": "r3",
+     "pair": "t1-r50w50-p16-iot64.2",
      "t": "2026-12-02T21:22:09.854386+00:00",
      "ok": true,
      "server_ops": 30729800.0,
@@ -460,7 +476,7 @@
     },
     {
      "rep": 4,
-     "pair": "r4",
+     "pair": "t1-r50w50-p16-iot64.3",
      "t": "2026-12-02T21:22:45.964890+00:00",
      "ok": true,
      "server_ops": 30559400.0,
@@ -495,6 +511,9 @@
    "mix": "none",
    "pipeline": 64,
    "clients": 960,
+   "keyspace": null,
+   "config": "a8aa6b97023a",
+   "server_config": {},
    "metrics": {
     "server_ops": {
      "median": 36021900.0,
@@ -588,10 +607,10 @@
     }
    },
    "missing": null,
-   "runs": [
+   "reps": [
     {
      "rep": 1,
-     "pair": "r1",
+     "pair": "t1-get-p64-iot64.0",
      "t": "2026-12-02T21:19:06.439650+00:00",
      "ok": true,
      "server_ops": 36020900.0,
@@ -612,7 +631,7 @@
     },
     {
      "rep": 2,
-     "pair": "r2",
+     "pair": "t1-get-p64-iot64.1",
      "t": "2026-12-02T21:19:43.377543+00:00",
      "ok": true,
      "server_ops": 36021900.0,
@@ -633,7 +652,7 @@
     },
     {
      "rep": 3,
-     "pair": "r3",
+     "pair": "t1-get-p64-iot64.2",
      "t": "2026-12-02T21:20:20.321925+00:00",
      "ok": true,
      "server_ops": 36030800.0,
@@ -668,6 +687,9 @@
    "mix": "none",
    "pipeline": 64,
    "clients": 960,
+   "keyspace": null,
+   "config": "a8aa6b97023a",
+   "server_config": {},
    "metrics": {
     "server_ops": {
      "median": 28434400.0,
@@ -761,10 +783,10 @@
     }
    },
    "missing": null,
-   "runs": [
+   "reps": [
     {
      "rep": 1,
-     "pair": "r1",
+     "pair": "t1-set-p64-iot64.0",
      "t": "2026-12-02T21:20:57.281359+00:00",
      "ok": true,
      "server_ops": 28444900.0,
@@ -785,7 +807,7 @@
     },
     {
      "rep": 2,
-     "pair": "r2",
+     "pair": "t1-set-p64-iot64.1",
      "t": "2026-12-02T21:21:34.245020+00:00",
      "ok": true,
      "server_ops": 28434500.0,
@@ -806,7 +828,7 @@
     },
     {
      "rep": 3,
-     "pair": "r3",
+     "pair": "t1-set-p64-iot64.2",
      "t": "2026-12-02T21:22:11.211298+00:00",
      "ok": true,
      "server_ops": 28434300.0,
@@ -827,7 +849,7 @@
     },
     {
      "rep": 4,
-     "pair": "r4",
+     "pair": "t1-set-p64-iot64.3",
      "t": "2026-12-02T21:22:48.175697+00:00",
      "ok": true,
      "server_ops": 28431800.0,
@@ -862,6 +884,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 2400,
+   "keyspace": null,
+   "config": "a8aa6b97023a",
+   "server_config": {},
    "metrics": {
     "server_ops": {
      "median": 35573000.0,
@@ -955,10 +980,10 @@
     }
    },
    "missing": null,
-   "runs": [
+   "reps": [
     {
      "rep": 1,
-     "pair": "r1",
+     "pair": "t1-get-p16-iot64.0",
      "t": "2026-12-02T21:19:14.515225+00:00",
      "ok": true,
      "server_ops": 35569300.0,
@@ -979,7 +1004,7 @@
     },
     {
      "rep": 2,
-     "pair": "r2",
+     "pair": "t1-get-p16-iot64.1",
      "t": "2026-12-02T21:19:51.580541+00:00",
      "ok": true,
      "server_ops": 35573000.0,
@@ -1000,7 +1025,7 @@
     },
     {
      "rep": 3,
-     "pair": "r3",
+     "pair": "t1-get-p16-iot64.2",
      "t": "2026-12-02T21:20:28.658352+00:00",
      "ok": true,
      "server_ops": 35579400.0,
@@ -1035,6 +1060,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 2400,
+   "keyspace": null,
+   "config": "a8aa6b97023a",
+   "server_config": {},
    "metrics": {
     "server_ops": {
      "median": 25346600.0,
@@ -1128,10 +1156,10 @@
     }
    },
    "missing": null,
-   "runs": [
+   "reps": [
     {
      "rep": 1,
-     "pair": "r1",
+     "pair": "t1-set-p16-iot64.0",
      "t": "2026-12-02T21:21:05.728542+00:00",
      "ok": true,
      "server_ops": 25442000.0,
@@ -1152,7 +1180,7 @@
     },
     {
      "rep": 2,
-     "pair": "r2",
+     "pair": "t1-set-p16-iot64.1",
      "t": "2026-12-02T21:21:42.792256+00:00",
      "ok": true,
      "server_ops": 25357600.0,
@@ -1173,7 +1201,7 @@
     },
     {
      "rep": 3,
-     "pair": "r3",
+     "pair": "t1-set-p16-iot64.2",
      "t": "2026-12-02T21:22:19.836705+00:00",
      "ok": true,
      "server_ops": 25335700.0,
@@ -1194,7 +1222,7 @@
     },
     {
      "rep": 4,
-     "pair": "r4",
+     "pair": "t1-set-p16-iot64.3",
      "t": "2026-12-02T21:22:56.882117+00:00",
      "ok": true,
      "server_ops": 25193700.0,
@@ -1229,6 +1257,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 9600,
+   "keyspace": null,
+   "config": "a8aa6b97023a",
+   "server_config": {},
    "metrics": {
     "server_ops": {
      "median": 2335520.0,
@@ -1322,10 +1353,10 @@
     }
    },
    "missing": null,
-   "runs": [
+   "reps": [
     {
      "rep": 1,
-     "pair": "r1",
+     "pair": "t1-set-p1-iot64.0",
      "t": "2026-12-02T21:16:48.506603+00:00",
      "ok": true,
      "server_ops": 2320580.0,
@@ -1346,7 +1377,7 @@
     },
     {
      "rep": 2,
-     "pair": "r2",
+     "pair": "t1-set-p1-iot64.1",
      "t": "2026-12-02T21:17:26.205369+00:00",
      "ok": true,
      "server_ops": 2335890.0,
@@ -1367,7 +1398,7 @@
     },
     {
      "rep": 3,
-     "pair": "r3",
+     "pair": "t1-set-p1-iot64.2",
      "t": "2026-12-02T21:18:03.894671+00:00",
      "ok": true,
      "server_ops": 2356280.0,
@@ -1388,7 +1419,7 @@
     },
     {
      "rep": 4,
-     "pair": "r4",
+     "pair": "t1-set-p1-iot64.3",
      "t": "2026-12-02T21:18:41.591906+00:00",
      "ok": true,
      "server_ops": 2335160.0,
@@ -1423,6 +1454,9 @@
    "mix": "none",
    "pipeline": 64,
    "clients": 960,
+   "keyspace": null,
+   "config": "a8aa6b97023a",
+   "server_config": {},
    "metrics": {
     "server_ops": {
      "median": 44222900.0,
@@ -1516,10 +1550,10 @@
     }
    },
    "missing": null,
-   "runs": [
+   "reps": [
     {
      "rep": 1,
-     "pair": "r1",
+     "pair": "t1-r80w20-p64-iot64.0",
      "t": "2026-12-02T21:19:18.897398+00:00",
      "ok": true,
      "server_ops": 44189400.0,
@@ -1540,7 +1574,7 @@
     },
     {
      "rep": 2,
-     "pair": "r2",
+     "pair": "t1-r80w20-p64-iot64.1",
      "t": "2026-12-02T21:19:55.826304+00:00",
      "ok": true,
      "server_ops": 44222900.0,
@@ -1561,7 +1595,7 @@
     },
     {
      "rep": 3,
-     "pair": "r3",
+     "pair": "t1-r80w20-p64-iot64.2",
      "t": "2026-12-02T21:20:32.776573+00:00",
      "ok": true,
      "server_ops": 44242400.0,
@@ -1596,6 +1630,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 9600,
+   "keyspace": null,
+   "config": "a8aa6b97023a",
+   "server_config": {},
    "metrics": {
     "server_ops": {
      "median": 2542830.0,
@@ -1689,10 +1726,10 @@
     }
    },
    "missing": null,
-   "runs": [
+   "reps": [
     {
      "rep": 1,
-     "pair": "r1",
+     "pair": "t1-r50w50-p1-iot64.0",
      "t": "2026-12-02T21:23:34.356552+00:00",
      "ok": true,
      "server_ops": 2560820.0,
@@ -1713,7 +1750,7 @@
     },
     {
      "rep": 2,
-     "pair": "r2",
+     "pair": "t1-r50w50-p1-iot64.1",
      "t": "2026-12-02T21:24:12.121311+00:00",
      "ok": true,
      "server_ops": 2535110.0,
@@ -1734,7 +1771,7 @@
     },
     {
      "rep": 3,
-     "pair": "r3",
+     "pair": "t1-r50w50-p1-iot64.2",
      "t": "2026-12-02T21:24:49.902883+00:00",
      "ok": true,
      "server_ops": 2542830.0,
@@ -1769,6 +1806,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 9600,
+   "keyspace": null,
+   "config": "a8aa6b97023a",
+   "server_config": {},
    "metrics": {
     "server_ops": {
      "median": 2634780.0,
@@ -1862,10 +1902,10 @@
     }
    },
    "missing": null,
-   "runs": [
+   "reps": [
     {
      "rep": 1,
-     "pair": "r1",
+     "pair": "t1-r80w20-p1-iot64.0",
      "t": "2026-12-02T21:19:15.025293+00:00",
      "ok": true,
      "server_ops": 2631120.0,
@@ -1886,7 +1926,7 @@
     },
     {
      "rep": 2,
-     "pair": "r2",
+     "pair": "t1-r80w20-p1-iot64.1",
      "t": "2026-12-02T21:19:52.780237+00:00",
      "ok": true,
      "server_ops": 2646590.0,
@@ -1907,7 +1947,7 @@
     },
     {
      "rep": 3,
-     "pair": "r3",
+     "pair": "t1-r80w20-p1-iot64.2",
      "t": "2026-12-02T21:20:30.543442+00:00",
      "ok": true,
      "server_ops": 2634780.0,
@@ -1942,6 +1982,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 2400,
+   "keyspace": null,
+   "config": "a8aa6b97023a",
+   "server_config": {},
    "metrics": {
     "server_ops": {
      "median": 35895300.0,
@@ -2035,10 +2078,10 @@
     }
    },
    "missing": null,
-   "runs": [
+   "reps": [
     {
      "rep": 1,
-     "pair": "r1",
+     "pair": "t1-r80w20-p16-iot64.0",
      "t": "2026-12-02T21:21:08.283647+00:00",
      "ok": true,
      "server_ops": 35867600.0,
@@ -2059,7 +2102,7 @@
     },
     {
      "rep": 2,
-     "pair": "r2",
+     "pair": "t1-r80w20-p16-iot64.1",
      "t": "2026-12-02T21:21:45.342067+00:00",
      "ok": true,
      "server_ops": 35773600.0,
@@ -2080,7 +2123,7 @@
     },
     {
      "rep": 3,
-     "pair": "r3",
+     "pair": "t1-r80w20-p16-iot64.2",
      "t": "2026-12-02T21:22:22.403431+00:00",
      "ok": true,
      "server_ops": 36169800.0,
@@ -2101,7 +2144,7 @@
     },
     {
      "rep": 4,
-     "pair": "r4",
+     "pair": "t1-r80w20-p16-iot64.3",
      "t": "2026-12-02T21:22:58.488368+00:00",
      "ok": true,
      "server_ops": 35923000.0,
@@ -2136,6 +2179,9 @@
    "mix": "none",
    "pipeline": 64,
    "clients": 960,
+   "keyspace": null,
+   "config": "a8aa6b97023a",
+   "server_config": {},
    "metrics": {
     "server_ops": {
      "median": 45054300.0,
@@ -2229,10 +2275,10 @@
     }
    },
    "missing": null,
-   "runs": [
+   "reps": [
     {
      "rep": 1,
-     "pair": "r1",
+     "pair": "t1-r50w50-p64-iot64.0",
      "t": "2026-12-02T21:23:35.509756+00:00",
      "ok": true,
      "server_ops": 45346500.0,
@@ -2253,7 +2299,7 @@
     },
     {
      "rep": 2,
-     "pair": "r2",
+     "pair": "t1-r50w50-p64-iot64.1",
      "t": "2026-12-02T21:24:11.495587+00:00",
      "ok": true,
      "server_ops": 44464600.0,
@@ -2274,7 +2320,7 @@
     },
     {
      "rep": 3,
-     "pair": "r3",
+     "pair": "t1-r50w50-p64-iot64.2",
      "t": "2026-12-02T21:24:48.447694+00:00",
      "ok": true,
      "server_ops": 45054300.0,

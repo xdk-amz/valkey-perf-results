@@ -3,6 +3,8 @@
  "run": {
   "id": "2026-11-25-set-commands-7.2.16-46b59e91b-7c2b72c8",
   "data_set": "curated:xdk-amz",
+  "scenario": "set commands",
+  "session": "2026-11-25T01:35:55+00:00",
   "started": "2026-11-25T01:35:55+00:00",
   "finished": "2026-11-25T02:15:49+00:00",
   "build": {
@@ -15,316 +17,320 @@
   },
   "harness": {
    "repo": "xdk-amz/valkey-perf-benchmark",
-   "sha": "1435c5285c14de6be76c81f92ebec224c3e8be86",
-   "config": null,
-   "config_inline": {
-    "test_name": "Set commands",
-    "set_matrix": {
-     "duration": 16,
-     "window": [
-      3,
-      13
-     ],
-     "clients": 50,
-     "pipelines": [
-      1
-     ],
-     "ttl_seconds": 100000000,
-     "shapes": {
-      "listpack16": {
-       "members": 16,
-       "member_size": 16,
-       "encoding": "listpack",
-       "encoding_with_ttl": "listpack",
-       "toggles": 8,
-       "population": 4000000
+   "sha": "1435c5285c14de6be76c81f92ebec224c3e8be86"
+  },
+  "configs": {
+   "1aed9fb3c50d": {
+    "path": null,
+    "inline": {
+     "test_name": "Set commands",
+     "set_matrix": {
+      "duration": 16,
+      "window": [
+       3,
+       13
+      ],
+      "clients": 50,
+      "pipelines": [
+       1
+      ],
+      "ttl_seconds": 100000000,
+      "shapes": {
+       "listpack16": {
+        "members": 16,
+        "member_size": 16,
+        "encoding": "listpack",
+        "encoding_with_ttl": "listpack",
+        "toggles": 8,
+        "population": 4000000
+       },
+       "listpack128": {
+        "members": 128,
+        "member_size": 16,
+        "encoding": "listpack",
+        "encoding_with_ttl": "listpack",
+        "toggles": 8,
+        "grow_headroom": 64,
+        "population": 400000,
+        "only_mixes": [
+         "none",
+         "exp_all_but_1",
+         "exp_half",
+         "exp_10pct",
+         "exp_one"
+        ]
+       },
+       "intset512": {
+        "members": 512,
+        "integer": true,
+        "encoding": "intset",
+        "encoding_with_ttl": "hashtable",
+        "toggles": 16,
+        "population": 400000,
+        "grow_headroom": 64
+       },
+       "hashtable100k": {
+        "members": 100000,
+        "member_size": 16,
+        "encoding": "hashtable",
+        "encoding_with_ttl": "hashtable",
+        "toggles": 1000,
+        "population": 1000
+       }
       },
-      "listpack128": {
-       "members": 128,
-       "member_size": 16,
-       "encoding": "listpack",
-       "encoding_with_ttl": "listpack",
-       "toggles": 8,
-       "grow_headroom": 64,
-       "population": 400000,
-       "only_mixes": [
-        "none",
-        "exp_all_but_1",
-        "exp_half",
-        "exp_10pct",
-        "exp_one"
-       ]
+      "ttl_mixes": {
+       "none": {},
+       "one": {
+        "count": 1
+       },
+       "10pct": {
+        "fraction": 0.1
+       },
+       "half": {
+        "fraction": 0.5
+       },
+       "all": {
+        "fraction": 1.0
+       },
+       "exp_all_but_1": {
+        "expired": true,
+        "live": 1,
+        "skip_commands": [
+         "spop"
+        ]
+       },
+       "exp_half": {
+        "expired": true,
+        "fraction": 0.5
+       },
+       "exp_10pct": {
+        "expired": true,
+        "fraction": 0.1
+       },
+       "exp_one": {
+        "expired": true,
+        "count": 1
+       }
       },
-      "intset512": {
-       "members": 512,
-       "integer": true,
-       "encoding": "intset",
-       "encoding_with_ttl": "hashtable",
-       "toggles": 16,
-       "population": 400000,
-       "grow_headroom": 64
+      "commands": {
+       "sadd_existing": {
+        "command": "SADD {key} {member}"
+       },
+       "sadd_new": {
+        "command": "SADD {rand_key} {new_member}",
+        "layout": "population",
+        "grows": true
+       },
+       "srem_sadd": {
+        "writes": [
+         "SREM {key} {toggle}",
+         "SADD {key} {toggle}"
+        ],
+        "layout": "toggle"
+       },
+       "sismember": {
+        "command": "SISMEMBER {key} {member}",
+        "on_expired": true
+       },
+       "sismember_expired": {
+        "command": "SISMEMBER {key} {expired_member}",
+        "layout": "expired",
+        "on_expired": true,
+        "expired_only": true
+       },
+       "smismember": {
+        "command": "SMISMEMBER {key} {member} {member} {member} {member}",
+        "on_expired": true
+       },
+       "scard": {
+        "command": "SCARD {key}",
+        "on_expired": true
+       },
+       "smembers": {
+        "command": "SMEMBERS {key}",
+        "on_expired": true
+       },
+       "srandmember": {
+        "command": "SRANDMEMBER {key}",
+        "on_expired": true
+       },
+       "spop": {
+        "command": "SPOP {rand_key} 1",
+        "layout": "population",
+        "on_expired": true
+       },
+       "smove": {
+        "writes": [
+         "SMOVE {key} {key2} {toggle}",
+         "SMOVE {key2} {key} {toggle}"
+        ],
+        "layout": "two_toggle"
+       },
+       "sinter": {
+        "command": "SINTER {key} {key2}",
+        "layout": "overlap",
+        "on_expired": true
+       },
+       "sintercard": {
+        "command": "SINTERCARD 2 {key} {key2}",
+        "layout": "overlap"
+       },
+       "sinterstore": {
+        "command": "SINTERSTORE {dest} {key} {key2}",
+        "layout": "overlap",
+        "on_expired": true
+       },
+       "sunion": {
+        "command": "SUNION {key} {key2}",
+        "layout": "overlap",
+        "on_expired": true
+       },
+       "sunionstore": {
+        "command": "SUNIONSTORE {dest} {key} {key2}",
+        "layout": "overlap",
+        "on_expired": true
+       },
+       "sdiff": {
+        "command": "SDIFF {key} {key2}",
+        "layout": "overlap",
+        "on_expired": true
+       },
+       "sdiffstore": {
+        "command": "SDIFFSTORE {dest} {key} {key2}",
+        "layout": "overlap",
+        "on_expired": true
+       },
+       "sscan": {
+        "command": "SSCAN {key} 0 COUNT 10",
+        "on_expired": true
+       },
+       "saddex_new": {
+        "command": "SADDEX {rand_key} EX {ttl} MEMBERS 1 {new_member}",
+        "layout": "population",
+        "grows": true,
+        "adds_ttl": true,
+        "requires": [
+         "SADDEX"
+        ]
+       },
+       "saddex_existing": {
+        "command": "SADDEX {key} EX {ttl} MEMBERS 1 {toggle}",
+        "layout": "toggle",
+        "toggle_ttl": true,
+        "requires": [
+         "SADDEX"
+        ]
+       },
+       "sexpire": {
+        "command": "SEXPIRE {key} {ttl} MEMBERS 1 {toggle}",
+        "layout": "toggle",
+        "toggle_ttl": true,
+        "requires": [
+         "SEXPIRE"
+        ]
+       },
+       "spexpire": {
+        "command": "SPEXPIRE {key} {ttl_ms} MEMBERS 1 {toggle}",
+        "layout": "toggle",
+        "toggle_ttl": true,
+        "requires": [
+         "SPEXPIRE"
+        ]
+       },
+       "sexpireat": {
+        "command": "SEXPIREAT {key} {ttl_at} MEMBERS 1 {toggle}",
+        "layout": "toggle",
+        "toggle_ttl": true,
+        "requires": [
+         "SEXPIREAT"
+        ]
+       },
+       "spexpireat": {
+        "command": "SPEXPIREAT {key} {ttl_at_ms} MEMBERS 1 {toggle}",
+        "layout": "toggle",
+        "toggle_ttl": true,
+        "requires": [
+         "SPEXPIREAT"
+        ]
+       },
+       "spersist_sexpire": {
+        "writes": [
+         "SPERSIST {key} MEMBERS 1 {toggle}",
+         "SEXPIRE {key} {ttl} MEMBERS 1 {toggle}"
+        ],
+        "layout": "toggle",
+        "toggle_ttl": true,
+        "requires": [
+         "SPERSIST",
+         "SEXPIRE"
+        ]
+       },
+       "sttl": {
+        "command": "STTL {key} MEMBERS 1 {member}",
+        "requires": [
+         "STTL"
+        ]
+       },
+       "spttl": {
+        "command": "SPTTL {key} MEMBERS 1 {member}",
+        "requires": [
+         "SPTTL"
+        ]
+       },
+       "sexpiretime": {
+        "command": "SEXPIRETIME {key} MEMBERS 1 {member}",
+        "requires": [
+         "SEXPIRETIME"
+        ]
+       },
+       "spexpiretime": {
+        "command": "SPEXPIRETIME {key} MEMBERS 1 {member}",
+        "requires": [
+         "SPEXPIRETIME"
+        ]
+       }
       },
-      "hashtable100k": {
-       "members": 100000,
-       "member_size": 16,
-       "encoding": "hashtable",
-       "encoding_with_ttl": "hashtable",
-       "toggles": 1000,
-       "population": 1000
+      "run_ttl_mixes": [
+       "none"
+      ],
+      "run_commands": [
+       "sadd_existing",
+       "sadd_new",
+       "srem_sadd",
+       "sismember",
+       "smismember",
+       "scard",
+       "smembers",
+       "srandmember",
+       "spop",
+       "smove",
+       "sinter",
+       "sintercard",
+       "sinterstore",
+       "sunion",
+       "sunionstore",
+       "sdiff",
+       "sdiffstore",
+       "sscan"
+      ]
+     },
+     "per_second_sampling": {
+      "sources": {
+       "valkey_info": {}
       }
      },
-     "ttl_mixes": {
-      "none": {},
-      "one": {
-       "count": 1
-      },
-      "10pct": {
-       "fraction": 0.1
-      },
-      "half": {
-       "fraction": 0.5
-      },
-      "all": {
-       "fraction": 1.0
-      },
-      "exp_all_but_1": {
-       "expired": true,
-       "live": 1,
-       "skip_commands": [
-        "spop"
-       ]
-      },
-      "exp_half": {
-       "expired": true,
-       "fraction": 0.5
-      },
-      "exp_10pct": {
-       "expired": true,
-       "fraction": 0.1
-      },
-      "exp_one": {
-       "expired": true,
-       "count": 1
-      }
+     "custom-server-configs": {
+      "maxmemory-policy": "noeviction",
+      "enable-debug-command": "local"
      },
-     "commands": {
-      "sadd_existing": {
-       "command": "SADD {key} {member}"
-      },
-      "sadd_new": {
-       "command": "SADD {rand_key} {new_member}",
-       "layout": "population",
-       "grows": true
-      },
-      "srem_sadd": {
-       "writes": [
-        "SREM {key} {toggle}",
-        "SADD {key} {toggle}"
-       ],
-       "layout": "toggle"
-      },
-      "sismember": {
-       "command": "SISMEMBER {key} {member}",
-       "on_expired": true
-      },
-      "sismember_expired": {
-       "command": "SISMEMBER {key} {expired_member}",
-       "layout": "expired",
-       "on_expired": true,
-       "expired_only": true
-      },
-      "smismember": {
-       "command": "SMISMEMBER {key} {member} {member} {member} {member}",
-       "on_expired": true
-      },
-      "scard": {
-       "command": "SCARD {key}",
-       "on_expired": true
-      },
-      "smembers": {
-       "command": "SMEMBERS {key}",
-       "on_expired": true
-      },
-      "srandmember": {
-       "command": "SRANDMEMBER {key}",
-       "on_expired": true
-      },
-      "spop": {
-       "command": "SPOP {rand_key} 1",
-       "layout": "population",
-       "on_expired": true
-      },
-      "smove": {
-       "writes": [
-        "SMOVE {key} {key2} {toggle}",
-        "SMOVE {key2} {key} {toggle}"
-       ],
-       "layout": "two_toggle"
-      },
-      "sinter": {
-       "command": "SINTER {key} {key2}",
-       "layout": "overlap",
-       "on_expired": true
-      },
-      "sintercard": {
-       "command": "SINTERCARD 2 {key} {key2}",
-       "layout": "overlap"
-      },
-      "sinterstore": {
-       "command": "SINTERSTORE {dest} {key} {key2}",
-       "layout": "overlap",
-       "on_expired": true
-      },
-      "sunion": {
-       "command": "SUNION {key} {key2}",
-       "layout": "overlap",
-       "on_expired": true
-      },
-      "sunionstore": {
-       "command": "SUNIONSTORE {dest} {key} {key2}",
-       "layout": "overlap",
-       "on_expired": true
-      },
-      "sdiff": {
-       "command": "SDIFF {key} {key2}",
-       "layout": "overlap",
-       "on_expired": true
-      },
-      "sdiffstore": {
-       "command": "SDIFFSTORE {dest} {key} {key2}",
-       "layout": "overlap",
-       "on_expired": true
-      },
-      "sscan": {
-       "command": "SSCAN {key} 0 COUNT 10",
-       "on_expired": true
-      },
-      "saddex_new": {
-       "command": "SADDEX {rand_key} EX {ttl} MEMBERS 1 {new_member}",
-       "layout": "population",
-       "grows": true,
-       "adds_ttl": true,
-       "requires": [
-        "SADDEX"
-       ]
-      },
-      "saddex_existing": {
-       "command": "SADDEX {key} EX {ttl} MEMBERS 1 {toggle}",
-       "layout": "toggle",
-       "toggle_ttl": true,
-       "requires": [
-        "SADDEX"
-       ]
-      },
-      "sexpire": {
-       "command": "SEXPIRE {key} {ttl} MEMBERS 1 {toggle}",
-       "layout": "toggle",
-       "toggle_ttl": true,
-       "requires": [
-        "SEXPIRE"
-       ]
-      },
-      "spexpire": {
-       "command": "SPEXPIRE {key} {ttl_ms} MEMBERS 1 {toggle}",
-       "layout": "toggle",
-       "toggle_ttl": true,
-       "requires": [
-        "SPEXPIRE"
-       ]
-      },
-      "sexpireat": {
-       "command": "SEXPIREAT {key} {ttl_at} MEMBERS 1 {toggle}",
-       "layout": "toggle",
-       "toggle_ttl": true,
-       "requires": [
-        "SEXPIREAT"
-       ]
-      },
-      "spexpireat": {
-       "command": "SPEXPIREAT {key} {ttl_at_ms} MEMBERS 1 {toggle}",
-       "layout": "toggle",
-       "toggle_ttl": true,
-       "requires": [
-        "SPEXPIREAT"
-       ]
-      },
-      "spersist_sexpire": {
-       "writes": [
-        "SPERSIST {key} MEMBERS 1 {toggle}",
-        "SEXPIRE {key} {ttl} MEMBERS 1 {toggle}"
-       ],
-       "layout": "toggle",
-       "toggle_ttl": true,
-       "requires": [
-        "SPERSIST",
-        "SEXPIRE"
-       ]
-      },
-      "sttl": {
-       "command": "STTL {key} MEMBERS 1 {member}",
-       "requires": [
-        "STTL"
-       ]
-      },
-      "spttl": {
-       "command": "SPTTL {key} MEMBERS 1 {member}",
-       "requires": [
-        "SPTTL"
-       ]
-      },
-      "sexpiretime": {
-       "command": "SEXPIRETIME {key} MEMBERS 1 {member}",
-       "requires": [
-        "SEXPIRETIME"
-       ]
-      },
-      "spexpiretime": {
-       "command": "SPEXPIRETIME {key} MEMBERS 1 {member}",
-       "requires": [
-        "SPEXPIRETIME"
-       ]
-      }
-     },
-     "run_ttl_mixes": [
-      "none"
-     ],
-     "run_commands": [
-      "sadd_existing",
-      "sadd_new",
-      "srem_sadd",
-      "sismember",
-      "smismember",
-      "scard",
-      "smembers",
-      "srandmember",
-      "spop",
-      "smove",
-      "sinter",
-      "sintercard",
-      "sinterstore",
-      "sunion",
-      "sunionstore",
-      "sdiff",
-      "sdiffstore",
-      "sscan"
-     ]
-    },
-    "per_second_sampling": {
-     "sources": {
-      "valkey_info": {}
-     }
-    },
-    "custom-server-configs": {
-     "maxmemory-policy": "noeviction",
-     "enable-debug-command": "local"
-    },
-    "port": 6379,
-    "cluster_mode": false,
-    "tls_mode": false
+     "port": 6379,
+     "cluster_mode": false,
+     "tls_mode": false
+    }
    }
   },
   "fingerprint": {
-   "hash": "7c2b72c83365956a0ba4116f76cc187bc7cf3af5e5f54dd5658e0d694260c7d8",
+   "hash": "e6e04da7bc32b2872f65338437399e95bdcb821ff0ab38f9af71344ead267a01",
    "build": {
     "settings": {
      "malloc": "jemalloc-5.3.0",
@@ -417,7 +423,8 @@
    "io_threads": 4,
    "cores": 4
   },
-  "reproduce": "git clone https://github.com/xdk-amz/valkey-perf-benchmark vpb && cd vpb && git checkout 1435c5285c14de6be76c81f92ebec224c3e8be86 && pip install -r requirements.txt && git clone https://github.com/valkey-io/valkey ../valkey && git -C ../valkey checkout 46b59e91b90b1690f36277916c2fc7d5fb134319 && python benchmark.py --commits 46b59e91b90b1690f36277916c2fc7d5fb134319 --repository valkey-io/valkey --valkey-path ../valkey --config config.json --runs 1 --mode client --use-running-server --target-ip <server-ip> (harness.config_inline saved as config.json)"
+  "reproduce": "git clone https://github.com/xdk-amz/valkey-perf-benchmark vpb && cd vpb && git checkout 1435c5285c14de6be76c81f92ebec224c3e8be86 && pip install -r requirements.txt && git clone https://github.com/valkey-io/valkey ../valkey && git -C ../valkey checkout 46b59e91b90b1690f36277916c2fc7d5fb134319 && python benchmark.py --commits 46b59e91b90b1690f36277916c2fc7d5fb134319 --repository valkey-io/valkey --valkey-path ../valkey --config config.json --runs 1 --mode client --use-running-server --target-ip <server-ip> (harness.config_inline saved as config.json)",
+  "key_names": null
  },
  "cells": [
   {
@@ -434,6 +441,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 4000000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 200662.0,
@@ -561,6 +571,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 200092.0,
@@ -688,6 +701,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 198204.0,
@@ -815,6 +831,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 183938.0,
@@ -942,6 +961,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 1000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 112.73,
@@ -1058,6 +1080,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 4000000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 204530.0,
@@ -1174,6 +1199,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 1000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 324132.0,
@@ -1290,6 +1318,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 18089.2,
@@ -1406,6 +1437,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 1000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 50.85,
@@ -1522,6 +1556,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 10218.6,
@@ -1638,6 +1675,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 1000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 41.2,
@@ -1754,6 +1794,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 274706.0,
@@ -1870,6 +1913,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 1000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 15.72,
@@ -1986,6 +2032,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 203338.0,
@@ -2102,6 +2151,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 1000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 25.22,
@@ -2218,6 +2270,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 204449.0,
@@ -2334,6 +2389,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 1000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 46.89,
@@ -2450,6 +2508,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 4000000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 163700.0,
@@ -2566,6 +2627,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 1000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 54.91,
@@ -2682,6 +2746,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 68104.1,
@@ -2798,6 +2865,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 1000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 64.97,
@@ -2914,6 +2984,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 48499.6,
@@ -3030,6 +3103,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 1000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 202485.0,
@@ -3146,6 +3222,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 7383.66,
@@ -3262,6 +3341,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 1000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 343306.0,
@@ -3378,6 +3460,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 38806.0,
@@ -3494,6 +3579,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 1000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 200661.0,
@@ -3610,6 +3698,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 125939.0,
@@ -3726,6 +3817,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 1000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 173545.0,
@@ -3842,6 +3936,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 32034.2,
@@ -3958,6 +4055,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 1000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 198495.0,
@@ -4074,6 +4174,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 45378.2,
@@ -4190,6 +4293,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 1000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 201256.0,
@@ -4306,6 +4412,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 9623.38,
@@ -4422,6 +4531,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 1000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 202497.0,
@@ -4538,6 +4650,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 331960.0,
@@ -4654,6 +4769,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 4000000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 336500.0,
@@ -4770,6 +4888,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 204034.0,
@@ -4886,6 +5007,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 4000000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 199286.0,
@@ -5002,6 +5126,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 73375.8,
@@ -5118,6 +5245,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 4000000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 208174.0,
@@ -5234,6 +5364,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 196781.0,
@@ -5350,6 +5483,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 4000000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 315495.0,
@@ -5466,6 +5602,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 12854.9,
@@ -5582,6 +5721,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 4000000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 197357.0,
@@ -5698,6 +5840,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 12425.9,
@@ -5814,6 +5959,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 4000000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 185002.0,
@@ -5930,6 +6078,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 10643.8,
@@ -6046,6 +6197,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 4000000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 167769.0,
@@ -6162,6 +6316,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 341249.0,
@@ -6278,6 +6435,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 4000000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 125060.0,
@@ -6394,6 +6554,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 10407.9,
@@ -6510,6 +6673,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 204353.0,
@@ -6626,6 +6792,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 24017.7,
@@ -6742,6 +6911,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 4000000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 116321.0,
@@ -6858,6 +7030,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 7840.06,
@@ -6974,6 +7149,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 4000000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 163715.0,
@@ -7090,6 +7268,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 196753.0,
@@ -7206,6 +7387,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 4000000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 171118.0,
@@ -7322,6 +7506,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 200414.0,
@@ -7438,6 +7625,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 4000000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 192296.0,
@@ -7554,6 +7744,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 7381.37,
@@ -7670,6 +7863,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 202317.0,
@@ -7786,6 +7982,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 400000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 200212.0,
@@ -7902,6 +8101,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 1000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 160683.0,
@@ -8029,6 +8231,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 50,
+   "keyspace": 1000,
+   "config": "1aed9fb3c50d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 202203.0,

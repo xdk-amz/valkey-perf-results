@@ -3,6 +3,8 @@
  "run": {
   "id": "2026-12-02-string-interning-step-bar-unstable-5804dbfa4-5c2c1f7e",
   "data_set": "lineage-intern-root-certify-2026-12-02",
+  "scenario": "string interning step bar",
+  "session": "2026-12-02T10:18:43+00:00",
   "started": "2026-12-02T10:18:43+00:00",
   "finished": "2026-12-02T10:28:25+00:00",
   "build": {
@@ -15,456 +17,460 @@
   },
   "harness": {
    "repo": "xdk-amz/valkey-perf-benchmark",
-   "sha": "ad9e3c60eb828f6a859a35b06fde5b7e71d6f2bb",
-   "config": null,
-   "config_inline": {
-    "test_name": "String interning step bar",
-    "scenario_model": {
-     "scenario": "string-interning",
-     "config": "step",
-     "cell": null,
-     "path": "scenarios/string-interning/configs/step.json",
-     "overrides": {
-      "dataset_dir": "datasets/string-interning",
-      "datasets": {
-       "obj": {
-        "keys": 100000,
-        "encodings": [
-         "o:000000000000"
-        ],
-        "converge_duration": 38
+   "sha": "ad9e3c60eb828f6a859a35b06fde5b7e71d6f2bb"
+  },
+  "configs": {
+   "c54f1093d18d": {
+    "path": null,
+    "inline": {
+     "test_name": "String interning step bar",
+     "scenario_model": {
+      "scenario": "string-interning",
+      "config": "step",
+      "cell": null,
+      "path": "scenarios/string-interning/configs/step.json",
+      "overrides": {
+       "dataset_dir": "datasets/string-interning",
+       "datasets": {
+        "obj": {
+         "keys": 100000,
+         "encodings": [
+          "o:000000000000"
+         ],
+         "converge_duration": 38
+        },
+        "wide": {
+         "keys": 50000,
+         "encodings": [
+          "w:000000000000",
+          "w:000000000002"
+         ],
+         "converge_duration": 20
+        },
+        "feat": {
+         "keys": 50000,
+         "encodings": [
+          "f:000000000000"
+         ],
+         "converge_duration": 20
+        },
+        "tag": {
+         "keys": 1000,
+         "encodings": [
+          "t:000000000678",
+          "t:000000000020"
+         ],
+         "converge_duration": 804
+        },
+        "fol": {
+         "keys": 10000,
+         "encodings": [
+          "g:000000000000",
+          "g:000000000017"
+         ],
+         "converge_duration": 346
+        },
+        "perm": {
+         "keys": 50000,
+         "encodings": [
+          "p:000000000000"
+         ],
+         "converge_duration": 497
+        },
+        "dedup": {
+         "keys": 2,
+         "encodings": [
+          "d:000000000000"
+         ],
+         "converge_duration": 722
+        },
+        "cache0": {
+         "keys": 200000,
+         "encodings": [],
+         "converge_duration": 74
+        },
+        "cache10": {
+         "keys": 200000,
+         "encodings": [],
+         "converge_duration": 74
+        }
        },
-       "wide": {
-        "keys": 50000,
-        "encodings": [
-         "w:000000000000",
-         "w:000000000002"
-        ],
-        "converge_duration": 20
-       },
-       "feat": {
-        "keys": 50000,
-        "encodings": [
-         "f:000000000000"
-        ],
-        "converge_duration": 20
-       },
-       "tag": {
-        "keys": 1000,
-        "encodings": [
-         "t:000000000678",
-         "t:000000000020"
-        ],
-        "converge_duration": 804
-       },
-       "fol": {
-        "keys": 10000,
-        "encodings": [
-         "g:000000000000",
-         "g:000000000017"
-        ],
-        "converge_duration": 346
-       },
-       "perm": {
-        "keys": 50000,
-        "encodings": [
-         "p:000000000000"
-        ],
-        "converge_duration": 497
-       },
-       "dedup": {
-        "keys": 2,
-        "encodings": [
-         "d:000000000000"
-        ],
-        "converge_duration": 722
-       },
-       "cache0": {
-        "keys": 200000,
-        "encodings": [],
-        "converge_duration": 74
-       },
-       "cache10": {
-        "keys": 200000,
-        "encodings": [],
-        "converge_duration": 74
+       "port": 47970,
+       "server_cpu_range": "8-11",
+       "client_cpu_range": "24-27",
+       "io_threads": 1,
+       "per_second_sampling": {
+        "cpu_range": "6"
        }
       },
-      "port": 47970,
-      "server_cpu_range": "8-11",
-      "client_cpu_range": "24-27",
-      "io_threads": 1,
-      "per_second_sampling": {
-       "cpu_range": "6"
+      "set": "step"
+     },
+     "port": 47970,
+     "cluster_mode": false,
+     "tls_mode": false,
+     "per_second_sampling": {
+      "sources": {
+       "valkey_info": {},
+       "process_cpu": {}
+      },
+      "cpu_range": "6"
+     },
+     "test_groups": [
+      {
+       "group": 1,
+       "description": "Step bar, hash: load obj, wide and feat with HSET, FLUSHALL SYNC, load them again",
+       "scenarios": [
+        {
+         "id": "step-hash-obj",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC",
+          "LATENCY RESET",
+          "CONFIG RESETSTAT"
+         ],
+         "configs": {
+          "latency-monitor-threshold": "1",
+          "string-interning-enabled": "yes"
+         },
+         "populate_with": "HSET __field:key__ __field:name__ __field:value__",
+         "populate_dataset": "datasets/string-interning/obj.tsv",
+         "populate_clients": 16,
+         "command": "HGETALL o:__rand_int__",
+         "keyspacelen": 100000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 1
+        },
+        {
+         "id": "step-hash-wide",
+         "type": "read",
+         "populate_with": "HSET __field:key__ __field:name__ __field:value__",
+         "populate_dataset": "datasets/string-interning/wide.tsv",
+         "populate_clients": 16,
+         "command": "HGETALL w:__rand_int__",
+         "keyspacelen": 50000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 1
+        },
+        {
+         "id": "step-hash-feat",
+         "type": "read",
+         "populate_with": "HSET __field:key__ __field:name__ __field:value__",
+         "populate_dataset": "datasets/string-interning/feat.tsv",
+         "populate_clients": 16,
+         "command": "HGETALL f:__rand_int__",
+         "keyspacelen": 50000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 1
+        },
+        {
+         "id": "step-hash-reload-obj",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC"
+         ],
+         "populate_with": "HSET __field:key__ __field:name__ __field:value__",
+         "populate_dataset": "datasets/string-interning/obj.tsv",
+         "populate_clients": 16,
+         "command": "HGETALL o:__rand_int__",
+         "keyspacelen": 100000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 1
+        },
+        {
+         "id": "step-hash-reload-wide",
+         "type": "read",
+         "populate_with": "HSET __field:key__ __field:name__ __field:value__",
+         "populate_dataset": "datasets/string-interning/wide.tsv",
+         "populate_clients": 16,
+         "command": "HGETALL w:__rand_int__",
+         "keyspacelen": 50000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 1
+        },
+        {
+         "id": "step-hash-reload-feat",
+         "type": "read",
+         "populate_with": "HSET __field:key__ __field:name__ __field:value__",
+         "populate_dataset": "datasets/string-interning/feat.tsv",
+         "populate_clients": 16,
+         "command": "HGETALL f:__rand_int__",
+         "keyspacelen": 50000,
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 1,
+         "post_commands": [
+          "LATENCY LATEST",
+          "INFO latencystats",
+          "INFO all",
+          "INFO debug"
+         ]
+        }
+       ]
+      },
+      {
+       "group": 2,
+       "description": "Step bar, set: load perm and tag with SADD, DEL every key, load perm and FLUSHALL SYNC twice, FLUSHALL ASYNC",
+       "scenarios": [
+        {
+         "id": "step-set-perm",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC",
+          "LATENCY RESET",
+          "CONFIG RESETSTAT"
+         ],
+         "configs": {
+          "latency-monitor-threshold": "1",
+          "string-interning-enabled": "yes"
+         },
+         "populate_with": "SADD __field:key__ __field:member__",
+         "populate_dataset": "datasets/string-interning/perm.tsv",
+         "populate_clients": 16,
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/perm.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 1
+        },
+        {
+         "id": "step-set-tag",
+         "type": "read",
+         "populate_with": "SADD __field:key__ __field:member__",
+         "populate_dataset": "datasets/string-interning/tag.tsv",
+         "populate_clients": 16,
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/tag.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 1
+        },
+        {
+         "id": "step-set-del-perm",
+         "type": "read",
+         "populate_with": "DEL __field:key__",
+         "populate_dataset": "datasets/string-interning/perm.tsv",
+         "populate_clients": 16,
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/perm.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 1
+        },
+        {
+         "id": "step-set-del-tag",
+         "type": "read",
+         "populate_with": "DEL __field:key__",
+         "populate_dataset": "datasets/string-interning/tag.tsv",
+         "populate_clients": 16,
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/tag.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 1
+        },
+        {
+         "id": "step-set-reload-perm",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC"
+         ],
+         "populate_with": "SADD __field:key__ __field:member__",
+         "populate_dataset": "datasets/string-interning/perm.tsv",
+         "populate_clients": 16,
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/perm.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 1
+        },
+        {
+         "id": "step-set-reload-perm-2",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC"
+         ],
+         "populate_with": "SADD __field:key__ __field:member__",
+         "populate_dataset": "datasets/string-interning/perm.tsv",
+         "populate_clients": 16,
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/perm.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 1
+        },
+        {
+         "id": "step-set-flush-async",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL ASYNC"
+         ],
+         "command": "PING",
+         "clients": 4,
+         "pipeline": 1,
+         "duration": 5,
+         "post_commands": [
+          "LATENCY LATEST",
+          "INFO latencystats",
+          "INFO all",
+          "INFO debug"
+         ]
+        }
+       ]
+      },
+      {
+       "group": 3,
+       "description": "Step bar, converge: load tag and fol OFF, turn ON at speed 1, change to 50 during reads, then turn OFF",
+       "scenarios": [
+        {
+         "id": "step-converge-tag",
+         "type": "read",
+         "setup_commands": [
+          "FLUSHALL SYNC",
+          "LATENCY RESET",
+          "CONFIG RESETSTAT"
+         ],
+         "configs": {
+          "latency-monitor-threshold": "1",
+          "string-interning-enabled": "no",
+          "string-interning-ramp-speed": "1",
+          "string-interning-converge": "yes"
+         },
+         "populate_with": "SADD __field:key__ __field:member__",
+         "populate_dataset": "datasets/string-interning/tag.tsv",
+         "populate_clients": 16,
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/tag.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 1
+        },
+        {
+         "id": "step-converge-fol",
+         "type": "read",
+         "populate_with": "SADD __field:key__ __field:member__",
+         "populate_dataset": "datasets/string-interning/fol.tsv",
+         "populate_clients": 16,
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/fol.tsv",
+         "clients": 16,
+         "pipeline": 16,
+         "duration": 1
+        },
+        {
+         "id": "step-converge-on",
+         "type": "read",
+         "setup_commands": [
+          "LATENCY RESET",
+          "CONFIG RESETSTAT"
+         ],
+         "configs": {
+          "string-interning-enabled": "yes"
+         },
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/tag.tsv",
+         "clients": 4,
+         "pipeline": 1,
+         "duration": 15,
+         "post_commands": [
+          "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
+          "INFO debug",
+          "LATENCY LATEST",
+          "INFO latencystats",
+          "INFO all"
+         ],
+         "info_before_configs": [
+          "run_id",
+          "server_time_usec",
+          "used_memory_dataset",
+          "db0",
+          "intern_converge_step_max_us"
+         ]
+        },
+        {
+         "id": "step-converge-ramp",
+         "type": "read",
+         "setup_commands": [
+          "LATENCY RESET",
+          "CONFIG RESETSTAT"
+         ],
+         "configs": {
+          "string-interning-ramp-speed": "50"
+         },
+         "command": "SISMEMBER __field:key__ __field:member__",
+         "dataset": "datasets/string-interning/tag.tsv",
+         "clients": 4,
+         "pipeline": 1,
+         "duration": 120,
+         "post_commands": [
+          "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
+          "INFO debug",
+          "LATENCY LATEST",
+          "INFO latencystats",
+          "INFO all"
+         ],
+         "info_before_configs": [
+          "run_id",
+          "server_time_usec",
+          "used_memory_dataset",
+          "db0",
+          "intern_converge_step_max_us"
+         ]
+        },
+        {
+         "id": "step-converge-off",
+         "type": "read",
+         "setup_commands": [
+          "LATENCY RESET",
+          "CONFIG RESETSTAT"
+         ],
+         "configs": {
+          "string-interning-enabled": "no"
+         },
+         "command": "PING",
+         "clients": 1,
+         "pipeline": 1,
+         "duration": 2,
+         "post_commands": [
+          "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
+          "INFO debug",
+          "LATENCY LATEST",
+          "INFO latencystats",
+          "INFO all"
+         ],
+         "info_before_configs": [
+          "run_id",
+          "db0",
+          "intern_converge_step_max_us"
+         ]
+        }
+       ]
       }
-     },
-     "set": "step"
-    },
-    "port": 47970,
-    "cluster_mode": false,
-    "tls_mode": false,
-    "per_second_sampling": {
-     "sources": {
-      "valkey_info": {},
-      "process_cpu": {}
-     },
-     "cpu_range": "6"
-    },
-    "test_groups": [
-     {
-      "group": 1,
-      "description": "Step bar, hash: load obj, wide and feat with HSET, FLUSHALL SYNC, load them again",
-      "scenarios": [
-       {
-        "id": "step-hash-obj",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC",
-         "LATENCY RESET",
-         "CONFIG RESETSTAT"
-        ],
-        "configs": {
-         "latency-monitor-threshold": "1",
-         "string-interning-enabled": "yes"
-        },
-        "populate_with": "HSET __field:key__ __field:name__ __field:value__",
-        "populate_dataset": "datasets/string-interning/obj.tsv",
-        "populate_clients": 16,
-        "command": "HGETALL o:__rand_int__",
-        "keyspacelen": 100000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 1
-       },
-       {
-        "id": "step-hash-wide",
-        "type": "read",
-        "populate_with": "HSET __field:key__ __field:name__ __field:value__",
-        "populate_dataset": "datasets/string-interning/wide.tsv",
-        "populate_clients": 16,
-        "command": "HGETALL w:__rand_int__",
-        "keyspacelen": 50000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 1
-       },
-       {
-        "id": "step-hash-feat",
-        "type": "read",
-        "populate_with": "HSET __field:key__ __field:name__ __field:value__",
-        "populate_dataset": "datasets/string-interning/feat.tsv",
-        "populate_clients": 16,
-        "command": "HGETALL f:__rand_int__",
-        "keyspacelen": 50000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 1
-       },
-       {
-        "id": "step-hash-reload-obj",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC"
-        ],
-        "populate_with": "HSET __field:key__ __field:name__ __field:value__",
-        "populate_dataset": "datasets/string-interning/obj.tsv",
-        "populate_clients": 16,
-        "command": "HGETALL o:__rand_int__",
-        "keyspacelen": 100000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 1
-       },
-       {
-        "id": "step-hash-reload-wide",
-        "type": "read",
-        "populate_with": "HSET __field:key__ __field:name__ __field:value__",
-        "populate_dataset": "datasets/string-interning/wide.tsv",
-        "populate_clients": 16,
-        "command": "HGETALL w:__rand_int__",
-        "keyspacelen": 50000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 1
-       },
-       {
-        "id": "step-hash-reload-feat",
-        "type": "read",
-        "populate_with": "HSET __field:key__ __field:name__ __field:value__",
-        "populate_dataset": "datasets/string-interning/feat.tsv",
-        "populate_clients": 16,
-        "command": "HGETALL f:__rand_int__",
-        "keyspacelen": 50000,
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 1,
-        "post_commands": [
-         "LATENCY LATEST",
-         "INFO latencystats",
-         "INFO all",
-         "INFO debug"
-        ]
-       }
-      ]
-     },
-     {
-      "group": 2,
-      "description": "Step bar, set: load perm and tag with SADD, DEL every key, load perm and FLUSHALL SYNC twice, FLUSHALL ASYNC",
-      "scenarios": [
-       {
-        "id": "step-set-perm",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC",
-         "LATENCY RESET",
-         "CONFIG RESETSTAT"
-        ],
-        "configs": {
-         "latency-monitor-threshold": "1",
-         "string-interning-enabled": "yes"
-        },
-        "populate_with": "SADD __field:key__ __field:member__",
-        "populate_dataset": "datasets/string-interning/perm.tsv",
-        "populate_clients": 16,
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/perm.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 1
-       },
-       {
-        "id": "step-set-tag",
-        "type": "read",
-        "populate_with": "SADD __field:key__ __field:member__",
-        "populate_dataset": "datasets/string-interning/tag.tsv",
-        "populate_clients": 16,
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/tag.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 1
-       },
-       {
-        "id": "step-set-del-perm",
-        "type": "read",
-        "populate_with": "DEL __field:key__",
-        "populate_dataset": "datasets/string-interning/perm.tsv",
-        "populate_clients": 16,
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/perm.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 1
-       },
-       {
-        "id": "step-set-del-tag",
-        "type": "read",
-        "populate_with": "DEL __field:key__",
-        "populate_dataset": "datasets/string-interning/tag.tsv",
-        "populate_clients": 16,
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/tag.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 1
-       },
-       {
-        "id": "step-set-reload-perm",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC"
-        ],
-        "populate_with": "SADD __field:key__ __field:member__",
-        "populate_dataset": "datasets/string-interning/perm.tsv",
-        "populate_clients": 16,
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/perm.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 1
-       },
-       {
-        "id": "step-set-reload-perm-2",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC"
-        ],
-        "populate_with": "SADD __field:key__ __field:member__",
-        "populate_dataset": "datasets/string-interning/perm.tsv",
-        "populate_clients": 16,
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/perm.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 1
-       },
-       {
-        "id": "step-set-flush-async",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL ASYNC"
-        ],
-        "command": "PING",
-        "clients": 4,
-        "pipeline": 1,
-        "duration": 5,
-        "post_commands": [
-         "LATENCY LATEST",
-         "INFO latencystats",
-         "INFO all",
-         "INFO debug"
-        ]
-       }
-      ]
-     },
-     {
-      "group": 3,
-      "description": "Step bar, converge: load tag and fol OFF, turn ON at speed 1, change to 50 during reads, then turn OFF",
-      "scenarios": [
-       {
-        "id": "step-converge-tag",
-        "type": "read",
-        "setup_commands": [
-         "FLUSHALL SYNC",
-         "LATENCY RESET",
-         "CONFIG RESETSTAT"
-        ],
-        "configs": {
-         "latency-monitor-threshold": "1",
-         "string-interning-enabled": "no",
-         "string-interning-ramp-speed": "1",
-         "string-interning-converge": "yes"
-        },
-        "populate_with": "SADD __field:key__ __field:member__",
-        "populate_dataset": "datasets/string-interning/tag.tsv",
-        "populate_clients": 16,
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/tag.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 1
-       },
-       {
-        "id": "step-converge-fol",
-        "type": "read",
-        "populate_with": "SADD __field:key__ __field:member__",
-        "populate_dataset": "datasets/string-interning/fol.tsv",
-        "populate_clients": 16,
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/fol.tsv",
-        "clients": 16,
-        "pipeline": 16,
-        "duration": 1
-       },
-       {
-        "id": "step-converge-on",
-        "type": "read",
-        "setup_commands": [
-         "LATENCY RESET",
-         "CONFIG RESETSTAT"
-        ],
-        "configs": {
-         "string-interning-enabled": "yes"
-        },
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/tag.tsv",
-        "clients": 4,
-        "pipeline": 1,
-        "duration": 15,
-        "post_commands": [
-         "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
-         "INFO debug",
-         "LATENCY LATEST",
-         "INFO latencystats",
-         "INFO all"
-        ],
-        "info_before_configs": [
-         "run_id",
-         "server_time_usec",
-         "used_memory_dataset",
-         "db0",
-         "intern_converge_step_max_us"
-        ]
-       },
-       {
-        "id": "step-converge-ramp",
-        "type": "read",
-        "setup_commands": [
-         "LATENCY RESET",
-         "CONFIG RESETSTAT"
-        ],
-        "configs": {
-         "string-interning-ramp-speed": "50"
-        },
-        "command": "SISMEMBER __field:key__ __field:member__",
-        "dataset": "datasets/string-interning/tag.tsv",
-        "clients": 4,
-        "pipeline": 1,
-        "duration": 120,
-        "post_commands": [
-         "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
-         "INFO debug",
-         "LATENCY LATEST",
-         "INFO latencystats",
-         "INFO all"
-        ],
-        "info_before_configs": [
-         "run_id",
-         "server_time_usec",
-         "used_memory_dataset",
-         "db0",
-         "intern_converge_step_max_us"
-        ]
-       },
-       {
-        "id": "step-converge-off",
-        "type": "read",
-        "setup_commands": [
-         "LATENCY RESET",
-         "CONFIG RESETSTAT"
-        ],
-        "configs": {
-         "string-interning-enabled": "no"
-        },
-        "command": "PING",
-        "clients": 1,
-        "pipeline": 1,
-        "duration": 2,
-        "post_commands": [
-         "CONFIG GET string-interning-enabled string-interning-ramp-speed string-interning-converge",
-         "INFO debug",
-         "LATENCY LATEST",
-         "INFO latencystats",
-         "INFO all"
-        ],
-        "info_before_configs": [
-         "run_id",
-         "db0",
-         "intern_converge_step_max_us"
-        ]
-       }
-      ]
-     }
-    ],
-    "io-threads": 1,
-    "server_cpu_range": "8-11",
-    "client_cpu_range": "24-27",
-    "benchmark-threads": 4,
-    "key_names": {
-     "prefixes": [
-      "f:",
-      "g:",
-      "o:",
-      "p:",
-      "t:",
-      "w:"
      ],
-     "index_digits": 12
+     "io-threads": 1,
+     "server_cpu_range": "8-11",
+     "client_cpu_range": "24-27",
+     "benchmark-threads": 4,
+     "key_names": {
+      "prefixes": [
+       "f:",
+       "g:",
+       "o:",
+       "p:",
+       "t:",
+       "w:"
+      ],
+      "index_digits": 12
+     }
     }
    }
   },
   "fingerprint": {
-   "hash": "5c2c1f7e56443c1aeeaf3c364351bc6c41574d85f839b18495def6f7ec983a93",
+   "hash": "c975662b29ac5c136113c48cee1363a13b9fbaf05ca4afe9534876e4a5539a79",
    "build": {
     "settings": {
      "malloc": "jemalloc-5.3.0",
@@ -583,6 +589,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 100000,
+   "config": "c54f1093d18d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 925392.0,
@@ -743,6 +752,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 50000,
+   "config": "c54f1093d18d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 458408.0,
@@ -903,6 +915,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 50000,
+   "config": "c54f1093d18d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 480736.0,
@@ -1063,6 +1078,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 100000,
+   "config": "c54f1093d18d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 926376.0,
@@ -1223,6 +1241,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 50000,
+   "config": "c54f1093d18d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 459000.0,
@@ -1383,6 +1404,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": 50000,
+   "config": "c54f1093d18d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 479280.0,
@@ -1543,6 +1567,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "c54f1093d18d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1095360.0,
@@ -1703,6 +1730,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "c54f1093d18d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1102020.0,
@@ -1863,6 +1893,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "c54f1093d18d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1395220.0,
@@ -2015,6 +2048,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "c54f1093d18d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1543460.0,
@@ -2167,6 +2203,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "c54f1093d18d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1102180.0,
@@ -2327,6 +2366,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "c54f1093d18d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 959968.0,
@@ -2487,6 +2529,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 4,
+   "keyspace": null,
+   "config": "c54f1093d18d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 227574.0,
@@ -2639,6 +2684,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "c54f1093d18d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1167190.0,
@@ -2799,6 +2847,9 @@
    "mix": "none",
    "pipeline": 16,
    "clients": 16,
+   "keyspace": null,
+   "config": "c54f1093d18d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 1363590.0,
@@ -2959,6 +3010,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 4,
+   "keyspace": null,
+   "config": "c54f1093d18d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 210500.0,
@@ -3111,6 +3165,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 4,
+   "keyspace": null,
+   "config": "c54f1093d18d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 210197.0,
@@ -3263,6 +3320,9 @@
    "mix": "none",
    "pipeline": 1,
    "clients": 1,
+   "keyspace": null,
+   "config": "c54f1093d18d",
+   "server_config": {},
    "metrics": {
     "ops": {
      "median": 79816.4,
