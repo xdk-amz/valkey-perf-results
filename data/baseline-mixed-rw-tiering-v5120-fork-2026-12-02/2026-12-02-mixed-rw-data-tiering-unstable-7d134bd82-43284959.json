@@ -20,7 +20,7 @@
    "sha": "77002e3f70e783ec0816b13bea522d489b5600bb"
   },
   "configs": {
-   "2684303fd8e6": {
+   "25ed6a21048f": {
     "path": null,
     "inline": {
      "test_name": "mixed-rw",
@@ -40,12 +40,12 @@
      "test_groups": [
       {
        "group": 1,
-       "description": "Zipfian 80/20 mixed read/write, 5120 B values, keys sized so 20% of the values fit in 1023 MiB, in memory",
+       "description": "Zipfian 80/20 mixed read/write, 785K keys x 5120 B values, all in memory",
        "scenarios": [
         {
          "id": "zipf80-v5120",
          "type": "mixed",
-         "description": "Zipfian 80/20 mixed read/write, 5120 B values, keys sized so 20% of the values fit in 1023 MiB, in memory",
+         "description": "Zipfian 80/20 mixed read/write, 785K keys x 5120 B values, all in memory",
          "restart_before": true,
          "pipeline": 1,
          "data_size": 5120,
@@ -100,13 +100,13 @@
      "client_cpu_range": "8-15"
     }
    },
-   "a9262bbaf39c": {
+   "ec8fab6c1309": {
     "path": null,
     "inline": {
      "test_name": "mixed-rw",
      "scenario_model": {
       "scenario": "mixed-rw",
-      "config": "zipf80-v5120-hot20",
+      "config": "zipf80-v5120-tiering",
       "cell": "zipf80-v5120"
      },
      "port": 6379,
@@ -126,12 +126,12 @@
      "test_groups": [
       {
        "group": 1,
-       "description": "Zipfian 80/20 mixed read/write, 5120 B values, 20% of the values in DRAM and the rest on FlashCache",
+       "description": "Zipfian 80/20 mixed read/write, 785K keys x 5120 B values, maxmemory 1023 MiB, about 20% of values in DRAM and the rest on FlashCache",
        "scenarios": [
         {
          "id": "zipf80-v5120",
          "type": "mixed",
-         "description": "Zipfian 80/20 mixed read/write, 5120 B values, 20% of the values in DRAM and the rest on FlashCache",
+         "description": "Zipfian 80/20 mixed read/write, 785K keys x 5120 B values, maxmemory 1023 MiB, about 20% of values in DRAM and the rest on FlashCache",
          "restart_before": true,
          "pipeline": 1,
          "data_size": 5120,
@@ -230,14 +230,15 @@
          ],
          "phase_times": true
         }
-       ]
+       ],
+       "notes": "Keys sized so about 20% of the values fit in maxmemory: (1023 MiB - 1 MiB overhead) / (136 B per key + 20% of 6144 B per value)."
       }
      ],
      "server_cpu_range": "0-7",
      "client_cpu_range": "8-15"
     }
    },
-   "813b7c73f744": {
+   "a54fd9d942b2": {
     "path": null,
     "inline": {
      "test_name": "mixed-rw",
@@ -257,12 +258,12 @@
      "test_groups": [
       {
        "group": 1,
-       "description": "Uniform 80/20 mixed read/write, 5120 B values, keys sized so 20% of the values fit in 1023 MiB, in memory",
+       "description": "Uniform 80/20 mixed read/write, 785K keys x 5120 B values, all in memory",
        "scenarios": [
         {
          "id": "unif80-v5120",
          "type": "mixed",
-         "description": "Uniform 80/20 mixed read/write, 5120 B values, keys sized so 20% of the values fit in 1023 MiB, in memory",
+         "description": "Uniform 80/20 mixed read/write, 785K keys x 5120 B values, all in memory",
          "restart_before": true,
          "pipeline": 1,
          "data_size": 5120,
@@ -314,13 +315,13 @@
      "client_cpu_range": "8-15"
     }
    },
-   "dc26892df879": {
+   "4efe66c7eb40": {
     "path": null,
     "inline": {
      "test_name": "mixed-rw",
      "scenario_model": {
       "scenario": "mixed-rw",
-      "config": "unif80-v5120-hot20",
+      "config": "unif80-v5120-tiering",
       "cell": "unif80-v5120"
      },
      "port": 6379,
@@ -340,12 +341,12 @@
      "test_groups": [
       {
        "group": 1,
-       "description": "Uniform 80/20 mixed read/write, 5120 B values, 20% of the values in DRAM and the rest on FlashCache",
+       "description": "Uniform 80/20 mixed read/write, 785K keys x 5120 B values, maxmemory 1023 MiB, about 20% of values in DRAM and the rest on FlashCache",
        "scenarios": [
         {
          "id": "unif80-v5120",
          "type": "mixed",
-         "description": "Uniform 80/20 mixed read/write, 5120 B values, 20% of the values in DRAM and the rest on FlashCache",
+         "description": "Uniform 80/20 mixed read/write, 785K keys x 5120 B values, maxmemory 1023 MiB, about 20% of values in DRAM and the rest on FlashCache",
          "restart_before": true,
          "pipeline": 1,
          "data_size": 5120,
@@ -441,7 +442,8 @@
          ],
          "phase_times": true
         }
-       ]
+       ],
+       "notes": "Keys sized so about 20% of the values fit in maxmemory: (1023 MiB - 1 MiB overhead) / (136 B per key + 20% of 6144 B per value)."
       }
      ],
      "server_cpu_range": "0-7",
@@ -560,7 +562,7 @@
    "pipeline": 1,
    "clients": 200,
    "keyspace": 785202,
-   "config": "2684303fd8e6",
+   "config": "25ed6a21048f",
    "server_config": {
     "maxmemory": "0"
    },
@@ -1953,7 +1955,7 @@
    "pipeline": 1,
    "clients": 200,
    "keyspace": null,
-   "config": "a9262bbaf39c",
+   "config": "ec8fab6c1309",
    "server_config": {
     "enable-debug-command": "local",
     "ext-storage-capacity": "8589934592",
@@ -3783,7 +3785,7 @@
    "pipeline": 1,
    "clients": 200,
    "keyspace": 785202,
-   "config": "813b7c73f744",
+   "config": "a54fd9d942b2",
    "server_config": {
     "maxmemory": "0"
    },
@@ -5588,7 +5590,7 @@
    "pipeline": 1,
    "clients": 200,
    "keyspace": null,
-   "config": "dc26892df879",
+   "config": "4efe66c7eb40",
    "server_config": {
     "enable-debug-command": "local",
     "ext-storage-capacity": "8589934592",
