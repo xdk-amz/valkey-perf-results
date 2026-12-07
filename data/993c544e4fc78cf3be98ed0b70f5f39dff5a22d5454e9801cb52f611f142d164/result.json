@@ -1,0 +1,162 @@
+{
+ "schema": "vpb-result/2",
+ "cell": {
+  "scenario": "mixed-rw",
+  "identity": {
+   "workload": "zipf80-v128",
+   "command": "SET | GET",
+   "data_size": 128,
+   "key_size": 100,
+   "keyspace": 6378837,
+   "pipeline": 1,
+   "clients": 200,
+   "rw_mix": 80,
+   "zipfian": "zipfian",
+   "ttl": "none",
+   "io_threads": 1
+  },
+  "key": "31ce1591c9b0",
+  "label": "zipf80-v128 · SET | GET · size 128 · key size 100 · keyspace 6378837 · pipeline 1 · clients 200 · read share 80 · access zipfian · ttl none · io-threads 1"
+ },
+ "rundef": {
+  "cell": "31ce1591c9b0",
+  "binary": "eb1a4b3c7e65",
+  "host": "8c8f4f909888",
+  "inputs": {
+   "server_config": {
+    "active-expire-effort": "1",
+    "activedefrag": "yes",
+    "appendfsync": "everysec",
+    "appendonly": "no",
+    "cluster-enabled": "no",
+    "databases": "16",
+    "hash-max-listpack-entries": "512",
+    "hz": "10",
+    "io-threads": "1",
+    "lazyfree-lazy-eviction": "yes",
+    "lazyfree-lazy-expire": "yes",
+    "lazyfree-lazy-server-del": "yes",
+    "lazyfree-lazy-user-del": "yes",
+    "lazyfree-lazy-user-flush": "yes",
+    "list-max-listpack-size": "-2",
+    "maxclients": "10000",
+    "maxmemory-policy": "allkeys-lru",
+    "protected-mode": "no",
+    "save": "",
+    "set-max-intset-entries": "512",
+    "set-max-listpack-entries": "128",
+    "zset-max-listpack-entries": "128",
+    "maxmemory": "0"
+   },
+   "setup": {
+    "pinning": "server CPUs 0-7, client CPUs 8-15",
+    "cores": 8
+   },
+   "config": "fe4625377973",
+   "load_generator": "valkey-benchmark 255.255.255 (git:7d134bd8)",
+   "network_path": "loopback",
+   "harness": "5d7f9c29be03e44b12efbaf5572574aef5087f19"
+  },
+  "fingerprint": "993c544e4fc78cf3be98ed0b70f5f39dff5a22d5454e9801cb52f611f142d164"
+ },
+ "metrics": {
+  "ops": {
+   "n": 3,
+   "median": 181564.0,
+   "min": 175833.0,
+   "max": 184312.0,
+   "cv": 0.0195615,
+   "spread_pct": 4.66998
+  },
+  "avg_ms": {
+   "n": 3,
+   "median": 0.962,
+   "min": 0.961,
+   "max": 1.047,
+   "cv": 0.0407143,
+   "spread_pct": 8.93971
+  },
+  "p50_ms": {
+   "n": 3,
+   "median": 0.895,
+   "min": 0.895,
+   "max": 0.967,
+   "cv": 0.0369327,
+   "spread_pct": 8.04469
+  },
+  "p95_ms": {
+   "n": 3,
+   "median": 1.391,
+   "min": 1.391,
+   "max": 1.503,
+   "cv": 0.0369643,
+   "spread_pct": 8.05176
+  },
+  "p99_ms": {
+   "n": 3,
+   "median": 1.559,
+   "min": 1.543,
+   "max": 1.647,
+   "cv": 0.0288843,
+   "spread_pct": 6.67094
+  },
+  "bytes_per_key": {
+   "n": 3,
+   "median": 301.4,
+   "min": 301.4,
+   "max": 301.4,
+   "cv": 0.0,
+   "spread_pct": 0.0
+  }
+ },
+ "missing": null,
+ "reps": [
+  {
+   "rep": 1,
+   "t": "2026-12-01T21:39:24+00:00",
+   "ok": true,
+   "data_set": "baseline-mixed-rw-tiering-sizes-fork-2026-12-01",
+   "ops": 175833.0,
+   "avg_ms": 1.047,
+   "p50_ms": 0.967,
+   "p95_ms": 1.503,
+   "p99_ms": 1.647,
+   "bytes_per_key": 301.4,
+   "series": true
+  },
+  {
+   "rep": 2,
+   "t": "2026-12-01T21:52:01+00:00",
+   "ok": true,
+   "data_set": "baseline-mixed-rw-tiering-sizes-fork-2026-12-01",
+   "ops": 181564.0,
+   "avg_ms": 0.961,
+   "p50_ms": 0.895,
+   "p95_ms": 1.391,
+   "p99_ms": 1.559,
+   "bytes_per_key": 301.4,
+   "series": true
+  },
+  {
+   "rep": 3,
+   "t": "2026-12-01T21:55:34+00:00",
+   "ok": true,
+   "data_set": "baseline-mixed-rw-tiering-sizes-fork-2026-12-01",
+   "ops": 184312.0,
+   "avg_ms": 0.962,
+   "p50_ms": 0.895,
+   "p95_ms": 1.391,
+   "p99_ms": 1.543,
+   "bytes_per_key": 301.4,
+   "series": true
+  }
+ ],
+ "reproduce": "git clone https://github.com/xdk-amz/valkey-perf-benchmark vpb && cd vpb && git checkout 5d7f9c29be03e44b12efbaf5572574aef5087f19 && pip install -r requirements.txt && git clone https://github.com/dubey02/valkey-data-tiering ../valkey && git -C ../valkey checkout 7d134bd8240f44d76821e2dc17867d9d42429e0e && python valkey_build.py ../valkey BUILD_EXT_STORAGE=yes && python scenario.py --scenario mixed-rw --config zipf80-v128,zipf80-v128-hot20,unif80-v128,unif80-v128-hot20,zipf80-v256,zipf80-v256-hot20,unif80-v256,unif80-v256-hot20,zipf80-v512,zipf80-v512-hot20,unif80-v512,unif80-v512-hot20,zipf80-v1024,zipf80-v1024-hot20,unif80-v1024,unif80-v1024-hot20 --build tiering=../valkey --client <valkey-benchmark> --order rotate --reps 1 --server-cpus 0-7 --client-cpus 8-15 --results-dir results",
+ "key_names": null,
+ "derived": {
+  "key_size": "config@5d7f9c29be03e44b12efbaf5572574aef5087f19",
+  "rw_mix": "config@5d7f9c29be03e44b12efbaf5572574aef5087f19",
+  "zipfian": "config@5d7f9c29be03e44b12efbaf5572574aef5087f19"
+ },
+ "series_file": "series.json"
+}

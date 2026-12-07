@@ -1,0 +1,141 @@
+{
+ "schema": "vpb-config/1",
+ "key": "da7c0feb6722",
+ "config": {
+  "path": null,
+  "inline": {
+   "test_name": "mixed-rw",
+   "scenario_model": {
+    "scenario": "mixed-rw",
+    "config": "zipf80-v256-tiering",
+    "cell": "zipf80-v256"
+   },
+   "port": 6379,
+   "cluster_mode": false,
+   "tls_mode": false,
+   "custom-server-configs": {
+    "activedefrag": "yes",
+    "enable-debug-command": "local",
+    "maxmemory": "1072693248",
+    "maxmemory-policy": "allkeys-lru",
+    "ext-storage-enabled": "yes",
+    "ext-storage-engine": "flashcache",
+    "ext-storage-path": "/mnt/nvme/flashcache",
+    "ext-storage-capacity": "8gb"
+   },
+   "per_second_sampling": true,
+   "test_groups": [
+    {
+     "group": 1,
+     "description": "Zipfian 80/20 mixed read/write, 5.33M keys x 256 B values, maxmemory 1023 MiB, about 20% of values in DRAM and the rest on FlashCache",
+     "scenarios": [
+      {
+       "id": "zipf80-v256",
+       "type": "mixed",
+       "description": "Zipfian 80/20 mixed read/write, 5.33M keys x 256 B values, maxmemory 1023 MiB, about 20% of values in DRAM and the rest on FlashCache",
+       "restart_before": true,
+       "pipeline": 1,
+       "data_size": 256,
+       "keyspacelen": 5331565,
+       "duration": 60,
+       "populate_with": "SET",
+       "populate_benchmark_args": [
+        "--keysize 100"
+       ],
+       "benchmark_args": [
+        "--zipfian 1.0",
+        "--keysize 100"
+       ],
+       "populate_clients": 50,
+       "populate_retries": 20,
+       "writes": [
+        {
+         "id": "set",
+         "test": "SET",
+         "clients": 40,
+         "duration": 60,
+         "pipeline": 1,
+         "data_size": 256,
+         "keyspacelen": 5331565,
+         "benchmark_args": [
+          "--zipfian 1.0",
+          "--keysize 100"
+         ]
+        }
+       ],
+       "reads": [
+        {
+         "id": "get",
+         "test": "GET",
+         "clients": 160,
+         "duration": 60,
+         "pipeline": 1,
+         "data_size": 256,
+         "keyspacelen": 5331565,
+         "benchmark_args": [
+          "--zipfian 1.0",
+          "--keysize 100"
+         ]
+        }
+       ],
+       "after_populate": [
+        {
+         "wait_info": {
+          "section": "ext_storage",
+          "field": "ext_storage_num_items_spilling_to_storage",
+          "value": 0,
+          "timeout": 300
+         }
+        },
+        {
+         "key_states": {
+          "command": "DEBUG OBJECT",
+          "args": [
+           "fast"
+          ],
+          "field": "storage_state",
+          "in_memory": [
+           0,
+           1
+          ],
+          "as": "mem_values_pct"
+         }
+        }
+       ],
+       "after_run": [
+        {
+         "wait_info": {
+          "section": "ext_storage",
+          "field": "ext_storage_num_items_spilling_to_storage",
+          "value": 0,
+          "timeout": 300
+         }
+        },
+        {
+         "key_states": {
+          "command": "DEBUG OBJECT",
+          "args": [
+           "fast"
+          ],
+          "field": "storage_state",
+          "in_memory": [
+           0,
+           1
+          ],
+          "as": "mem_values_pct_end"
+         }
+        }
+       ],
+       "post_commands": [
+        "INFO storage_engine"
+       ]
+      }
+     ],
+     "notes": "Keys sized so about 20% of the values fit in maxmemory: (1023 MiB - 1 MiB overhead) / (137 B per key + 20% of 320 B per value)."
+    }
+   ],
+   "server_cpu_range": "0-7",
+   "client_cpu_range": "8-15"
+  }
+ }
+}

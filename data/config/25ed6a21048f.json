@@ -1,0 +1,84 @@
+{
+ "schema": "vpb-config/1",
+ "key": "25ed6a21048f",
+ "config": {
+  "path": null,
+  "inline": {
+   "test_name": "mixed-rw",
+   "scenario_model": {
+    "scenario": "mixed-rw",
+    "config": "zipf80-v5120",
+    "cell": "zipf80-v5120"
+   },
+   "port": 6379,
+   "cluster_mode": false,
+   "tls_mode": false,
+   "custom-server-configs": {
+    "activedefrag": "yes",
+    "maxmemory-policy": "allkeys-lru"
+   },
+   "per_second_sampling": true,
+   "test_groups": [
+    {
+     "group": 1,
+     "description": "Zipfian 80/20 mixed read/write, 785K keys x 5120 B values, all in memory",
+     "scenarios": [
+      {
+       "id": "zipf80-v5120",
+       "type": "mixed",
+       "description": "Zipfian 80/20 mixed read/write, 785K keys x 5120 B values, all in memory",
+       "restart_before": true,
+       "pipeline": 1,
+       "data_size": 5120,
+       "keyspacelen": 785202,
+       "duration": 60,
+       "populate_with": "SET",
+       "populate_benchmark_args": [
+        "--keysize 100"
+       ],
+       "benchmark_args": [
+        "--zipfian 1.0",
+        "--keysize 100"
+       ],
+       "populate_clients": 50,
+       "populate_retries": 20,
+       "writes": [
+        {
+         "id": "set",
+         "test": "SET",
+         "clients": 40,
+         "duration": 60,
+         "pipeline": 1,
+         "data_size": 5120,
+         "keyspacelen": 785202,
+         "benchmark_args": [
+          "--zipfian 1.0",
+          "--keysize 100"
+         ]
+        }
+       ],
+       "reads": [
+        {
+         "id": "get",
+         "test": "GET",
+         "clients": 160,
+         "duration": 60,
+         "pipeline": 1,
+         "data_size": 5120,
+         "keyspacelen": 785202,
+         "benchmark_args": [
+          "--zipfian 1.0",
+          "--keysize 100"
+         ]
+        }
+       ],
+       "phase_times": true
+      }
+     ]
+    }
+   ],
+   "server_cpu_range": "0-7",
+   "client_cpu_range": "8-15"
+  }
+ }
+}
