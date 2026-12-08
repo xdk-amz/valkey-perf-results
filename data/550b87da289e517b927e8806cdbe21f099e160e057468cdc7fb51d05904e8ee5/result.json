@@ -1,0 +1,172 @@
+{
+ "schema": "vpb-result/2",
+ "cell": {
+  "scenario": "continuous",
+  "identity": {
+   "workload": "get-cache10-d64-p1-c50",
+   "command": "GET __field:key__",
+   "data_size": 64,
+   "keyspace": 1000000,
+   "pipeline": 1,
+   "clients": 50,
+   "io_threads": 1
+  },
+  "key": "f8d4f13ae36b",
+  "label": "get-cache10-d64-p1-c50 · GET __field:key__ · size 64 · keyspace 1000000 · pipeline 1 · clients 50 · io-threads 1"
+ },
+ "rundef": {
+  "cell": "f8d4f13ae36b",
+  "binary": "55d5f1f69146",
+  "host": "eb018e639f61",
+  "inputs": {
+   "server_config": {
+    "active-expire-effort": "1",
+    "activedefrag": "no",
+    "appendfsync": "everysec",
+    "appendonly": "no",
+    "cluster-enabled": "no",
+    "databases": "16",
+    "hash-max-listpack-entries": "512",
+    "hz": "10",
+    "io-threads": "1",
+    "lazyfree-lazy-eviction": "yes",
+    "lazyfree-lazy-expire": "yes",
+    "lazyfree-lazy-server-del": "yes",
+    "lazyfree-lazy-user-del": "yes",
+    "lazyfree-lazy-user-flush": "yes",
+    "list-max-listpack-size": "-2",
+    "maxclients": "10000",
+    "maxmemory": "0",
+    "maxmemory-policy": "noeviction",
+    "protected-mode": "no",
+    "save": "",
+    "set-max-intset-entries": "512",
+    "set-max-listpack-entries": "128",
+    "string-interning-enabled": "no",
+    "zset-max-listpack-entries": "128"
+   },
+   "setup": {
+    "pinning": "server CPUs 0,80-95, client CPUs 0-15",
+    "cores": 17
+   },
+   "config": "beeccdef8f06",
+   "load_generator": "valkey-benchmark 255.255.255 (git:9f22e516)",
+   "network_path": "network, separate hosts",
+   "harness": "0632df4ac82bf9c67d800c8d9d7108f557fc631a"
+  },
+  "fingerprint": "550b87da289e517b927e8806cdbe21f099e160e057468cdc7fb51d05904e8ee5"
+ },
+ "metrics": {
+  "ops": {
+   "n": 3,
+   "median": 302840.0,
+   "min": 299313.0,
+   "max": 304012.0,
+   "cv": 0.00661155,
+   "spread_pct": 1.55164
+  },
+  "avg_ms": {
+   "n": 3,
+   "median": 0.134,
+   "min": 0.131,
+   "max": 0.142,
+   "cv": 0.0342221,
+   "spread_pct": 8.20896
+  },
+  "p50_ms": {
+   "n": 3,
+   "median": 0.127,
+   "min": 0.119,
+   "max": 0.135,
+   "cv": 0.0514329,
+   "spread_pct": 12.5984
+  },
+  "p95_ms": {
+   "n": 3,
+   "median": 0.215,
+   "min": 0.207,
+   "max": 0.223,
+   "cv": 0.0303813,
+   "spread_pct": 7.44186
+  },
+  "p99_ms": {
+   "n": 3,
+   "median": 0.287,
+   "min": 0.271,
+   "max": 0.311,
+   "cv": 0.0567495,
+   "spread_pct": 13.9373
+  },
+  "server_ops": {
+   "n": 3,
+   "median": 302764.0,
+   "min": 299402.0,
+   "max": 303820.0,
+   "cv": 0.00623771,
+   "spread_pct": 1.45922
+  },
+  "intern_saved_bytes": {
+   "n": 3,
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0,
+   "cv": null,
+   "spread_pct": 0.0
+  },
+  "populate_intern_saved_bytes": {
+   "n": 3,
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0,
+   "cv": null,
+   "spread_pct": 0.0
+  }
+ },
+ "missing": null,
+ "reps": [
+  {
+   "rep": 1,
+   "t": "2026-12-08T02:18:16.713+00:00",
+   "ok": true,
+   "data_set": "baseline-continuous-intern-bench-datasets-2026-12-08",
+   "ops": 302840.0,
+   "avg_ms": 0.131,
+   "p50_ms": 0.119,
+   "p95_ms": 0.207,
+   "p99_ms": 0.271,
+   "server_ops": 302764.0,
+   "intern_saved_bytes": 0.0,
+   "populate_intern_saved_bytes": 0.0
+  },
+  {
+   "rep": 2,
+   "t": "2026-12-08T02:18:38.905+00:00",
+   "ok": true,
+   "data_set": "baseline-continuous-intern-bench-datasets-2026-12-08",
+   "ops": 299313.0,
+   "avg_ms": 0.142,
+   "p50_ms": 0.135,
+   "p95_ms": 0.223,
+   "p99_ms": 0.311,
+   "server_ops": 299402.0,
+   "intern_saved_bytes": 0.0,
+   "populate_intern_saved_bytes": 0.0
+  },
+  {
+   "rep": 3,
+   "t": "2026-12-08T02:19:01.097+00:00",
+   "ok": true,
+   "data_set": "baseline-continuous-intern-bench-datasets-2026-12-08",
+   "ops": 304012.0,
+   "avg_ms": 0.134,
+   "p50_ms": 0.127,
+   "p95_ms": 0.215,
+   "p99_ms": 0.287,
+   "server_ops": 303820.0,
+   "intern_saved_bytes": 0.0,
+   "populate_intern_saved_bytes": 0.0
+  }
+ ],
+ "reproduce": "git clone https://github.com/xdk-amz/valkey-perf-benchmark vpb && cd vpb && git checkout <harness commit> && pip install -r requirements.txt && git clone https://github.com/xdk-amz/valkey ../valkey && git -C ../valkey checkout 9f22e516162852370c492081f1a772a4cfdfb09f && python benchmark.py --commits 9f22e516162852370c492081f1a772a4cfdfb09f --repository xdk-amz/valkey --valkey-path ../valkey --config scenarios/commands/configs/intern-datasets-off.json --runs 1",
+ "key_names": null
+}
