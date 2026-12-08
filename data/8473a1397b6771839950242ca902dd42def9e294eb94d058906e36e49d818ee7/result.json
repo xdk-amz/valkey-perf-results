@@ -1,0 +1,272 @@
+{
+ "schema": "vpb-result/2",
+ "cell": {
+  "scenario": "perf matrix",
+  "identity": {
+   "workload": "t1-get",
+   "data_size": 128,
+   "pipeline": 64,
+   "clients": 960,
+   "keyspace": 1000000,
+   "io_threads": 8
+  },
+  "key": "dad89e1dcf96",
+  "label": "t1-get · size 128 · pipeline 64 · clients 960 · keyspace 1000000 · io-threads 8"
+ },
+ "rundef": {
+  "cell": "dad89e1dcf96",
+  "binary": "bbe6525afad9",
+  "host": "eb018e639f61",
+  "inputs": {
+   "server_config": {
+    "active-expire-effort": "1",
+    "activedefrag": "no",
+    "appendfsync": "everysec",
+    "appendonly": "no",
+    "databases": "16",
+    "hash-max-listpack-entries": "512",
+    "hz": "10",
+    "io-threads": "8",
+    "lazyfree-lazy-eviction": "yes",
+    "lazyfree-lazy-expire": "yes",
+    "lazyfree-lazy-server-del": "yes",
+    "lazyfree-lazy-user-del": "yes",
+    "lazyfree-lazy-user-flush": "yes",
+    "list-max-listpack-size": "-2",
+    "max-new-connections-per-cycle": "1000",
+    "maxclients": "60000",
+    "protected-mode": "yes",
+    "save": "",
+    "set-max-intset-entries": "512",
+    "set-max-listpack-entries": "128",
+    "zset-max-listpack-entries": "128",
+    "cluster-enabled": "no",
+    "maxmemory": "0",
+    "maxmemory-policy": "noeviction"
+   },
+   "setup": {
+    "pinning": "server CPUs 1-8,67-79, client CPUs 16-95",
+    "cores": 21
+   },
+   "config": "a8aa6b97023a",
+   "load_generator": "memtier_benchmark v=2.5.2 sha=f3ff1793:0 bits=64 libevent=2.1.12-stable openssl=OpenSSL 3.5.7 9 Jun 2026 prometheus=yes",
+   "network_path": "network, separate hosts",
+   "harness": "dd5187a94f0fd77b190f2dca0ff453cce7d90a79"
+  },
+  "fingerprint": "8473a1397b6771839950242ca902dd42def9e294eb94d058906e36e49d818ee7"
+ },
+ "metrics": {
+  "server_ops": {
+   "n": 4,
+   "median": 20746700.0,
+   "min": 20667800.0,
+   "max": 20835900.0,
+   "cv": 0.00304041,
+   "spread_pct": 0.810249
+  },
+  "ops": {
+   "n": 4,
+   "median": 20452200.0,
+   "min": 20407100.0,
+   "max": 20505900.0,
+   "cv": 0.00206711,
+   "spread_pct": 0.483079
+  },
+  "p50_ms": {
+   "n": 4,
+   "median": 2.947,
+   "min": 2.935,
+   "max": 2.959,
+   "cv": 0.00303504,
+   "spread_pct": 0.814388
+  },
+  "p99_ms": {
+   "n": 4,
+   "median": 3.319,
+   "min": 3.295,
+   "max": 3.327,
+   "cv": 0.00400196,
+   "spread_pct": 0.964146
+  },
+  "p999_ms": {
+   "n": 4,
+   "median": 3.527,
+   "min": 3.487,
+   "max": 3.711,
+   "cv": 0.0256741,
+   "spread_pct": 6.35101
+  },
+  "mem_load_used_memory": {
+   "n": 4,
+   "median": 231004000.0,
+   "min": 230761000.0,
+   "max": 232084000.0,
+   "cv": 0.00232514,
+   "spread_pct": 0.572719
+  },
+  "mem_load_used_memory_rss": {
+   "n": 4,
+   "median": 208349000.0,
+   "min": 202707000.0,
+   "max": 244879000.0,
+   "cv": 0.0777262,
+   "spread_pct": 20.241
+  },
+  "mem_load_allocator_allocated": {
+   "n": 4,
+   "median": 204480000.0,
+   "min": 199387000.0,
+   "max": 236985000.0,
+   "cv": 0.0707773,
+   "spread_pct": 18.3871
+  },
+  "mem_load_allocator_resident": {
+   "n": 4,
+   "median": 218926000.0,
+   "min": 214622000.0,
+   "max": 256573000.0,
+   "cv": 0.0748756,
+   "spread_pct": 19.1622
+  },
+  "mem_load_mem_fragmentation_ratio": {
+   "n": 4,
+   "median": 1.03,
+   "min": 1.02,
+   "max": 1.06,
+   "cv": 0.0144928,
+   "spread_pct": 3.8835
+  },
+  "mem_run_used_memory": {
+   "n": 4,
+   "median": 230408000.0,
+   "min": 229516000.0,
+   "max": 230839000.0,
+   "cv": 0.00245963,
+   "spread_pct": 0.5742
+  },
+  "mem_run_used_memory_rss": {
+   "n": 4,
+   "median": 245307000.0,
+   "min": 243905000.0,
+   "max": 245965000.0,
+   "cv": 0.00315162,
+   "spread_pct": 0.839764
+  },
+  "mem_run_allocator_allocated": {
+   "n": 4,
+   "median": 231092000.0,
+   "min": 230219000.0,
+   "max": 231565000.0,
+   "cv": 0.00247313,
+   "spread_pct": 0.582452
+  },
+  "mem_run_allocator_resident": {
+   "n": 4,
+   "median": 257776000.0,
+   "min": 256397000.0,
+   "max": 258281000.0,
+   "cv": 0.00273657,
+   "spread_pct": 0.730869
+  },
+  "mem_run_mem_fragmentation_ratio": {
+   "n": 4,
+   "median": 1.065,
+   "min": 1.06,
+   "max": 1.07,
+   "cv": 0.00469484,
+   "spread_pct": 0.938967
+  }
+ },
+ "missing": null,
+ "reps": [
+  {
+   "rep": 1,
+   "t": "2026-12-02T21:08:08.842342+00:00",
+   "ok": true,
+   "data_set": "lineage-superset-main-v2-faa60ac72-certify-2026-12-02",
+   "server_ops": 20717000.0,
+   "ops": 20418600.0,
+   "p50_ms": 2.951,
+   "p99_ms": 3.327,
+   "p999_ms": 3.711,
+   "mem_load_used_memory": 230761000.0,
+   "mem_load_used_memory_rss": 208822000.0,
+   "mem_load_allocator_allocated": 204850000.0,
+   "mem_load_allocator_resident": 219329000.0,
+   "mem_load_mem_fragmentation_ratio": 1.03,
+   "mem_run_used_memory": 229516000.0,
+   "mem_run_used_memory_rss": 245965000.0,
+   "mem_run_allocator_allocated": 230219000.0,
+   "mem_run_allocator_resident": 258281000.0,
+   "mem_run_mem_fragmentation_ratio": 1.07
+  },
+  {
+   "rep": 2,
+   "t": "2026-12-02T21:08:45.351813+00:00",
+   "ok": true,
+   "data_set": "lineage-superset-main-v2-faa60ac72-certify-2026-12-02",
+   "server_ops": 20667800.0,
+   "ops": 20407100.0,
+   "p50_ms": 2.959,
+   "p99_ms": 3.327,
+   "p999_ms": 3.567,
+   "mem_load_used_memory": 231233000.0,
+   "mem_load_used_memory_rss": 207876000.0,
+   "mem_load_allocator_allocated": 204111000.0,
+   "mem_load_allocator_resident": 218522000.0,
+   "mem_load_mem_fragmentation_ratio": 1.03,
+   "mem_run_used_memory": 229986000.0,
+   "mem_run_used_memory_rss": 245559000.0,
+   "mem_run_allocator_allocated": 230668000.0,
+   "mem_run_allocator_resident": 257671000.0,
+   "mem_run_mem_fragmentation_ratio": 1.07
+  },
+  {
+   "rep": 3,
+   "t": "2026-12-02T21:09:21.872757+00:00",
+   "ok": true,
+   "data_set": "lineage-superset-main-v2-faa60ac72-certify-2026-12-02",
+   "server_ops": 20776400.0,
+   "ops": 20505900.0,
+   "p50_ms": 2.943,
+   "p99_ms": 3.311,
+   "p999_ms": 3.487,
+   "mem_load_used_memory": 232084000.0,
+   "mem_load_used_memory_rss": 202707000.0,
+   "mem_load_allocator_allocated": 199387000.0,
+   "mem_load_allocator_resident": 214622000.0,
+   "mem_load_mem_fragmentation_ratio": 1.02,
+   "mem_run_used_memory": 230839000.0,
+   "mem_run_used_memory_rss": 245055000.0,
+   "mem_run_allocator_allocated": 231565000.0,
+   "mem_run_allocator_resident": 257880000.0,
+   "mem_run_mem_fragmentation_ratio": 1.06
+  },
+  {
+   "rep": 4,
+   "t": "2026-12-02T21:09:58.406598+00:00",
+   "ok": true,
+   "data_set": "lineage-superset-main-v2-faa60ac72-certify-2026-12-02",
+   "server_ops": 20835900.0,
+   "ops": 20485700.0,
+   "p50_ms": 2.935,
+   "p99_ms": 3.295,
+   "p999_ms": 3.487,
+   "mem_load_used_memory": 230774000.0,
+   "mem_load_used_memory_rss": 244879000.0,
+   "mem_load_allocator_allocated": 236985000.0,
+   "mem_load_allocator_resident": 256573000.0,
+   "mem_load_mem_fragmentation_ratio": 1.06,
+   "mem_run_used_memory": 230829000.0,
+   "mem_run_used_memory_rss": 243905000.0,
+   "mem_run_allocator_allocated": 231516000.0,
+   "mem_run_allocator_resident": 256397000.0,
+   "mem_run_mem_fragmentation_ratio": 1.06
+  }
+ ],
+ "reproduce": "git clone https://github.com/valkey-io/valkey-perf-benchmark vpb && cd vpb && git checkout dd5187a94f0fd77b190f2dca0ff453cce7d90a79 && git clone https://github.com/xdk-amz/valkey ../valkey && git -C ../valkey checkout faa60ac72d1cf2a4315242284884e5674059a5ef && make -C ../valkey -j && python matrix_runner.py --scenario command-throughput --config t1-set-p1-iot8,t1-get-p16-iot8,t1-r80w20-p64-iot8,t2-zrange-p1-iot8,t2-lpush-p16-iot8,t2-sadd-p16-iot8,t2-lrange-p64-iot8,t3-size131072-set-p1-iot8,t3-zipf-r80w20-p1-iot8,t3-size1024-set-p16-iot8,t3-cluster-set-p16-iot8,t3-evict-r50w50-p16-iot8 --build faa60ac72=faa60ac72d1cf2a4315242284884e5674059a5ef:../valkey/src/valkey-server --results-dir results --server-host <ssh target> --server-bind <server-ip> --target-ip <server-ip> --generator-hosts <ssh targets>",
+ "key_names": null,
+ "derived": {
+  "keyspace": "default@099004d8d0b23a79fcbb30314d153b4babd894c5..28d86bb7a3c7302c46840ae7aa7880a7800d7950 (unchanged)"
+ }
+}
