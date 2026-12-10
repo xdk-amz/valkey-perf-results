@@ -1,0 +1,94 @@
+{
+ "schema": "vpb-result/2",
+ "cell": {
+  "scenario": "set commands",
+  "identity": {
+   "workload": "listpack128.none.sadd_new.P1",
+   "command": "sadd_new",
+   "data_size": 128,
+   "pipeline": 1,
+   "clients": 50,
+   "keyspace": 200000,
+   "io_threads": 4,
+   "ttl": "none"
+  },
+  "key": "11f1fddcdab0",
+  "label": "listpack128.none.sadd_new.P1 · sadd_new · size 128 · pipeline 1 · clients 50 · keyspace 200000 · io-threads 4 · ttl none"
+ },
+ "rundef": {
+  "cell": "11f1fddcdab0",
+  "binary": "d1c1b8ca7155",
+  "host": "052c185a1fa0",
+  "inputs": {
+   "server_config": {
+    "io-threads": "4",
+    "save": "",
+    "appendonly": "no",
+    "maxmemory-policy": "noeviction",
+    "protected-mode": "no",
+    "enable-debug-command": "yes"
+   },
+   "setup": {
+    "pinning": "server CPUs 0-3, client CPUs not recorded",
+    "cores": 4
+   },
+   "config": "305803031977",
+   "load_generator": "valkey-benchmark 255.255.255 (git:8c82072a)",
+   "network_path": "network, separate hosts",
+   "harness": "62a3d6f99ef658ed57afa36d975d40058f529148"
+  },
+  "fingerprint": "563683198306a8ffa2f3196961dde882c1db362df694ed460770f7361e248352"
+ },
+ "metrics": {},
+ "missing": "preload check: 1562 of 'set:a:' keys 0..1561 are not listpack; first is 'set:a:000000000000 hashtable 147' (key, encoding, members)",
+ "reps": [
+  {
+   "rep": 1,
+   "t": "2026-11-19T18:39:31+00:00",
+   "ok": false,
+   "why": "preload check: 1562 of 'set:a:' keys 0..1561 are not listpack; first is 'set:a:000000000000 hashtable 147' (key, encoding, members)",
+   "data_set": "curated:xdk-amz",
+   "series": true,
+   "series_match": "time-order"
+  },
+  {
+   "rep": 2,
+   "t": "2026-11-19T18:40:58+00:00",
+   "ok": false,
+   "why": "preload check: 1562 of 'set:a:' keys 0..1561 are not listpack; first is 'set:a:000000000000 hashtable 142' (key, encoding, members)",
+   "data_set": "curated:xdk-amz",
+   "series": true,
+   "series_match": "time-order"
+  },
+  {
+   "rep": 3,
+   "t": "2026-11-19T18:41:28+00:00",
+   "ok": false,
+   "why": "preload check: 1562 of 'set:a:' keys 0..1561 are not listpack; first is 'set:a:000000000000 hashtable 147' (key, encoding, members)",
+   "data_set": "curated:xdk-amz",
+   "series": true,
+   "series_match": "time-order"
+  },
+  {
+   "rep": 4,
+   "t": "2026-11-19T18:42:55+00:00",
+   "ok": false,
+   "why": "preload check: 1562 of 'set:a:' keys 0..1561 are not listpack; first is 'set:a:000000000000 hashtable 151' (key, encoding, members)",
+   "data_set": "curated:xdk-amz",
+   "series": true,
+   "series_match": "time-order"
+  },
+  {
+   "rep": 5,
+   "t": "2026-11-19T18:43:25+00:00",
+   "ok": false,
+   "why": "preload check: 1562 of 'set:a:' keys 0..1561 are not listpack; first is 'set:a:000000000000 hashtable 145' (key, encoding, members)",
+   "data_set": "curated:xdk-amz",
+   "series": true,
+   "series_match": "time-order"
+  }
+ ],
+ "reproduce": "git clone https://github.com/xdk-amz/valkey-perf-benchmark vpb && cd vpb && git checkout 62a3d6f99ef658ed57afa36d975d40058f529148 && pip install -r requirements.txt && git clone https://github.com/valkey-io/valkey ../valkey && git -C ../valkey checkout 8c82072a62679690717b130c6674a782157e1465 && python scripts/resolve_set_matrix.py --config configs/set-commands.json --overrides '{\"set_matrix\":{\"shapes\":{\"listpack16\":{\"population\":4000000},\"intset512\":{\"population\":400000}}}}' --out set-config.json && python benchmark.py --mode client --use-running-server --target-ip <server-ip> --valkey-path ../valkey --config set-config.json --commits 8c82072a62679690717b130c6674a782157e1465 --repository valkey-io/valkey --scenarios <cell id> --runs 1 (server: valkey-server on CPUs 0-3 with fingerprint.server_config, restarted before each rep)",
+ "key_names": null,
+ "series_file": "series.json"
+}

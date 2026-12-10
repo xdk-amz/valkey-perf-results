@@ -1,0 +1,168 @@
+{
+ "schema": "vpb-result/2",
+ "cell": {
+  "scenario": "set commands",
+  "identity": {
+   "workload": "hashtable100k.exp_half.sdiffstore.P1",
+   "command": "sdiffstore",
+   "data_size": 100000,
+   "pipeline": 1,
+   "clients": 50,
+   "keyspace": 1000,
+   "io_threads": 4,
+   "ttl": "exp_half"
+  },
+  "key": "f1433caf8535",
+  "label": "hashtable100k.exp_half.sdiffstore.P1 · sdiffstore · size 100000 · pipeline 1 · clients 50 · keyspace 1000 · io-threads 4 · ttl exp_half"
+ },
+ "rundef": {
+  "cell": "f1433caf8535",
+  "binary": "4f4a1a20010e",
+  "host": "052c185a1fa0",
+  "inputs": {
+   "server_config": {
+    "io-threads": "4",
+    "save": "",
+    "appendonly": "no",
+    "maxmemory-policy": "noeviction",
+    "protected-mode": "no",
+    "enable-debug-command": "yes"
+   },
+   "setup": {
+    "pinning": "server CPUs 0-3, client CPUs not recorded",
+    "cores": 4
+   },
+   "config": "305803031977",
+   "load_generator": "valkey-benchmark 255.255.255 (git:8c82072a)",
+   "network_path": "network, separate hosts",
+   "harness": "62a3d6f99ef658ed57afa36d975d40058f529148"
+  },
+  "fingerprint": "428d6f013ac0afdb70e0e11a66f41275cdb4d9f473e447cc357dfba674bc949d"
+ },
+ "metrics": {
+  "ops": {
+   "n": 5,
+   "median": 117.31,
+   "min": 117.24,
+   "max": 118.28,
+   "cv": 0.00414789,
+   "spread_pct": 0.88654
+  },
+  "avg_ms": {
+   "n": 5,
+   "median": 418.572,
+   "min": 417.285,
+   "max": 420.924,
+   "cv": 0.00372068,
+   "spread_pct": 0.869384
+  },
+  "p50_ms": {
+   "n": 5,
+   "median": 422.655,
+   "min": 420.607,
+   "max": 426.239,
+   "cv": 0.00515417,
+   "spread_pct": 1.33253
+  },
+  "p95_ms": {
+   "n": 5,
+   "median": 436.735,
+   "min": 427.519,
+   "max": 495.359,
+   "cv": 0.0657499,
+   "spread_pct": 15.5334
+  },
+  "p99_ms": {
+   "n": 5,
+   "median": 526.847,
+   "min": 447.487,
+   "max": 670.207,
+   "cv": 0.140137,
+   "spread_pct": 42.2741
+  },
+  "server_ops": {
+   "n": 5,
+   "median": 118.12,
+   "min": 117.11,
+   "max": 118.84,
+   "cv": 0.00555451,
+   "spread_pct": 1.46461
+  }
+ },
+ "missing": null,
+ "reps": [
+  {
+   "rep": 1,
+   "t": "2026-11-19T19:03:39+00:00",
+   "ok": true,
+   "data_set": "curated:xdk-amz",
+   "ops": 117.24,
+   "avg_ms": 420.924,
+   "p50_ms": 425.471,
+   "p95_ms": 436.735,
+   "p99_ms": 447.487,
+   "server_ops": 117.11,
+   "series": true,
+   "series_match": "rate"
+  },
+  {
+   "rep": 2,
+   "t": "2026-11-19T19:04:14+00:00",
+   "ok": true,
+   "data_set": "curated:xdk-amz",
+   "ops": 118.28,
+   "avg_ms": 417.285,
+   "p50_ms": 421.631,
+   "p95_ms": 495.359,
+   "p99_ms": 670.207,
+   "server_ops": 118.33,
+   "series": true,
+   "series_match": "rate"
+  },
+  {
+   "rep": 3,
+   "t": "2026-11-19T19:04:50+00:00",
+   "ok": true,
+   "data_set": "curated:xdk-amz",
+   "ops": 118.25,
+   "avg_ms": 417.399,
+   "p50_ms": 422.655,
+   "p95_ms": 427.519,
+   "p99_ms": 526.847,
+   "server_ops": 118.12,
+   "series": true,
+   "series_match": "rate"
+  },
+  {
+   "rep": 4,
+   "t": "2026-11-19T19:05:26+00:00",
+   "ok": true,
+   "data_set": "curated:xdk-amz",
+   "ops": 117.26,
+   "avg_ms": 418.572,
+   "p50_ms": 420.607,
+   "p95_ms": 488.959,
+   "p99_ms": 606.719,
+   "server_ops": 118.84,
+   "series": true,
+   "series_match": "rate"
+  },
+  {
+   "rep": 5,
+   "t": "2026-11-19T19:06:01+00:00",
+   "ok": true,
+   "data_set": "curated:xdk-amz",
+   "ops": 117.31,
+   "avg_ms": 420.663,
+   "p50_ms": 426.239,
+   "p95_ms": 430.079,
+   "p99_ms": 513.279,
+   "server_ops": 117.26,
+   "series": true,
+   "series_match": "rate"
+  }
+ ],
+ "reproduce": "git clone https://github.com/xdk-amz/valkey-perf-benchmark vpb && cd vpb && git checkout 62a3d6f99ef658ed57afa36d975d40058f529148 && pip install -r requirements.txt && git clone https://github.com/xdk-amz/valkey ../valkey && git -C ../valkey checkout 2605393f29180e98d82e8c2dc1377a92c23df432 && python scripts/resolve_set_matrix.py --config configs/set-commands.json --overrides '{\"set_matrix\":{\"shapes\":{\"listpack16\":{\"population\":4000000},\"intset512\":{\"population\":400000}}}}' --out set-config.json && python benchmark.py --mode client --use-running-server --target-ip <server-ip> --valkey-path ../valkey --config set-config.json --commits 2605393f29180e98d82e8c2dc1377a92c23df432 --repository xdk-amz/valkey --scenarios <cell id> --runs 1 (server: valkey-server on CPUs 0-3 with fingerprint.server_config, restarted before each rep)",
+ "key_names": null,
+ "series_file": "series.json"
+}

@@ -1,0 +1,139 @@
+{
+ "schema": "vpb-result/2",
+ "cell": {
+  "scenario": "continuous",
+  "identity": {
+   "workload": "SET-d16-p10-c1600",
+   "command": "set",
+   "data_size": 16,
+   "keyspace": 3000000,
+   "pipeline": 10,
+   "clients": 1600,
+   "io_threads": 1
+  },
+  "key": "55d22afb1fb7",
+  "label": "SET-d16-p10-c1600 · set · size 16 · keyspace 3000000 · pipeline 10 · clients 1600 · io-threads 1"
+ },
+ "rundef": {
+  "cell": "55d22afb1fb7",
+  "binary": "cd96d4b9370d",
+  "host": "5fd0641ed7ca",
+  "inputs": {
+   "server_config": null,
+   "setup": {
+    "pinning": "server CPUs 0-8, client CPUs 96-191",
+    "cores": 9
+   },
+   "config": "a309401549b7",
+   "load_generator": "valkey-benchmark 255.255.255 (git:6357e3dc)",
+   "network_path": "same host, non-loopback address",
+   "harness": "fb105b12913f568f6a4a4ecceb7a65aba33a8db5"
+  },
+  "fingerprint": "309bb295073fca1f1f1cb2872c282c32457a1391d7cf62f70308f6702d899a2b"
+ },
+ "metrics": {
+  "ops": {
+   "n": 5,
+   "median": 1010160.0,
+   "min": 1001770.0,
+   "max": 1014860.0,
+   "cv": 0.00536932,
+   "spread_pct": 1.29583
+  },
+  "avg_ms": {
+   "n": 5,
+   "median": 15.834,
+   "min": 15.76,
+   "max": 15.967,
+   "cv": 0.00539418,
+   "spread_pct": 1.30731
+  },
+  "p50_ms": {
+   "n": 5,
+   "median": 15.199,
+   "min": 15.119,
+   "max": 15.327,
+   "cv": 0.00553512,
+   "spread_pct": 1.36851
+  },
+  "p95_ms": {
+   "n": 5,
+   "median": 16.159,
+   "min": 16.015,
+   "max": 16.367,
+   "cv": 0.00817999,
+   "spread_pct": 2.17835
+  },
+  "p99_ms": {
+   "n": 5,
+   "median": 30.495,
+   "min": 30.335,
+   "max": 30.751,
+   "cv": 0.00563698,
+   "spread_pct": 1.36416
+  }
+ },
+ "missing": null,
+ "reps": [
+  {
+   "rep": 1,
+   "t": null,
+   "ok": true,
+   "data_set": "official-ci",
+   "ops": 1001980.0,
+   "avg_ms": 15.963,
+   "p50_ms": 15.319,
+   "p95_ms": 16.327,
+   "p99_ms": 30.751
+  },
+  {
+   "rep": 2,
+   "t": null,
+   "ok": true,
+   "data_set": "official-ci",
+   "ops": 1014860.0,
+   "avg_ms": 15.76,
+   "p50_ms": 15.119,
+   "p95_ms": 16.111,
+   "p99_ms": 30.335
+  },
+  {
+   "rep": 3,
+   "t": null,
+   "ok": true,
+   "data_set": "official-ci",
+   "ops": 1001770.0,
+   "avg_ms": 15.967,
+   "p50_ms": 15.327,
+   "p95_ms": 16.367,
+   "p99_ms": 30.751
+  },
+  {
+   "rep": 4,
+   "t": null,
+   "ok": true,
+   "data_set": "official-ci",
+   "ops": 1012480.0,
+   "avg_ms": 15.797,
+   "p50_ms": 15.159,
+   "p95_ms": 16.015,
+   "p99_ms": 30.415
+  },
+  {
+   "rep": 5,
+   "t": null,
+   "ok": true,
+   "data_set": "official-ci",
+   "ops": 1010160.0,
+   "avg_ms": 15.834,
+   "p50_ms": 15.199,
+   "p95_ms": 16.159,
+   "p99_ms": 30.495
+  }
+ ],
+ "reproduce": "git clone https://github.com/valkey-io/valkey-perf-benchmark vpb && cd vpb && git checkout fb105b12913f568f6a4a4ecceb7a65aba33a8db5 && pip install -r requirements.txt && git clone https://github.com/valkey-io/valkey ../valkey && git -C ../valkey checkout 6357e3dc4397b966341cc01a5cfbdff95a0932e9 && python benchmark.py --commits 6357e3dc4397b966341cc01a5cfbdff95a0932e9 --repository valkey-io/valkey --valkey-path ../valkey --config configs/benchmark-config-arm.json --runs 1",
+ "key_names": null,
+ "derived": {
+  "keyspace": "config@fb105b12913f568f6a4a4ecceb7a65aba33a8db5"
+ }
+}
