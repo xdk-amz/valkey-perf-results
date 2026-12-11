@@ -1,0 +1,107 @@
+{
+ "schema": "vpb-result/2",
+ "cell": {
+  "scenario": "set commands",
+  "identity": {
+   "workload": "listpack128.exp_half.sdiffstore.P1",
+   "command": "sdiffstore",
+   "data_size": 128,
+   "pipeline": 1,
+   "clients": 50,
+   "keyspace": 400000,
+   "io_threads": 1,
+   "ttl": "exp_half"
+  },
+  "key": "53a2fd3223f1",
+  "label": "listpack128.exp_half.sdiffstore.P1 · sdiffstore · size 128 · pipeline 1 · clients 50 · keyspace 400000 · io-threads 1 · ttl exp_half"
+ },
+ "rundef": {
+  "cell": "53a2fd3223f1",
+  "binary": "37c629fc5763",
+  "host": "0f4282d467a7",
+  "inputs": {
+   "server_config": {
+    "enable-debug-command": "yes",
+    "maxmemory-policy": "noeviction"
+   },
+   "setup": {
+    "pinning": "server CPUs 1-9, client CPUs 16-95",
+    "cores": 9
+   },
+   "config": "82ee0cf525e9",
+   "load_generator": "valkey-benchmark 255.255.255",
+   "network_path": "network, separate hosts",
+   "harness": "aca36188713e199076782fdded3163655a041bc9"
+  },
+  "fingerprint": "cc8d5dc8a4d3754f8e45d851e2663dfd2910413c0cefa46ad4372e7498f85e6a"
+ },
+ "metrics": {
+  "ops": {
+   "n": 1,
+   "median": 23932.9,
+   "min": 23932.9,
+   "max": 23932.9,
+   "cv": null,
+   "spread_pct": 0.0
+  },
+  "avg_ms": {
+   "n": 1,
+   "median": 2.05,
+   "min": 2.05,
+   "max": 2.05,
+   "cv": null,
+   "spread_pct": 0.0
+  },
+  "p50_ms": {
+   "n": 1,
+   "median": 2.047,
+   "min": 2.047,
+   "max": 2.047,
+   "cv": null,
+   "spread_pct": 0.0
+  },
+  "p95_ms": {
+   "n": 1,
+   "median": 2.159,
+   "min": 2.159,
+   "max": 2.159,
+   "cv": null,
+   "spread_pct": 0.0
+  },
+  "p99_ms": {
+   "n": 1,
+   "median": 2.191,
+   "min": 2.191,
+   "max": 2.191,
+   "cv": null,
+   "spread_pct": 0.0
+  },
+  "server_ops": {
+   "n": 1,
+   "median": 23935.2,
+   "min": 23935.2,
+   "max": 23935.2,
+   "cv": null,
+   "spread_pct": 0.0
+  }
+ },
+ "missing": null,
+ "reps": [
+  {
+   "rep": 1,
+   "t": null,
+   "ok": true,
+   "data_set": "pr-valkey-4959-2026-12-10",
+   "unit": "v101-P1",
+   "pair": "b1",
+   "ops": 23932.9,
+   "avg_ms": 2.05,
+   "p50_ms": 2.047,
+   "p95_ms": 2.159,
+   "p99_ms": 2.191,
+   "server_ops": 23935.2
+  }
+ ],
+ "reproduce": "git clone https://github.com/valkey-io/valkey-perf-benchmark vpb && cd vpb && git checkout aca36188713e199076782fdded3163655a041bc9 && pip install -r requirements.txt && git clone https://github.com/xdk-amz/valkey ../valkey && git -C ../valkey checkout 89c8dfd6315e82eb913f4bb5b11dd4e858ec6410 && python benchmark.py --commits 89c8dfd6315e82eb913f4bb5b11dd4e858ec6410 --repository xdk-amz/valkey --valkey-path ../valkey --config config.json --runs 1 --mode client --use-running-server --target-ip <server-ip> (harness.config_inline saved as config.json)",
+ "key_names": null
+}
